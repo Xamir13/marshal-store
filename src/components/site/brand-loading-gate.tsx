@@ -1,20 +1,19 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { BrandLoadingScreen } from "@/components/site/brand-loading-screen";
 
-const MINIMUM_LOADING_TIME = 6300;
+const MINIMUM_LOADING_TIME = 6000;
 
-function TimedBrandLoadingScreen() {
+/**
+ * This component lives in the persistent storefront layout.
+ * It appears once per full document load, not on client-side route changes.
+ */
+export function BrandLoadingGate() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      setVisible(false);
-    }, MINIMUM_LOADING_TIME);
-
+    const timeoutId = window.setTimeout(() => setVisible(false), MINIMUM_LOADING_TIME);
     return () => window.clearTimeout(timeoutId);
   }, []);
 
@@ -22,6 +21,7 @@ function TimedBrandLoadingScreen() {
 
   return (
     <div
+      role="status"
       aria-label="در حال آماده‌سازی فروشگاه مارشال"
       style={{
         position: "fixed",
@@ -34,10 +34,4 @@ function TimedBrandLoadingScreen() {
       <BrandLoadingScreen />
     </div>
   );
-}
-
-export function BrandLoadingGate() {
-  const pathname = usePathname();
-
-  return <TimedBrandLoadingScreen key={pathname || "/"} />;
 }

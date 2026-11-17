@@ -129,7 +129,7 @@ export function BrandLoadingScreen() {
 
         <div className={styles.logoWrap}>
           <Image
-            src="/brand/marshal-loading-logo.png"
+            src="/brand/marshal-logo.png"
             alt="لوگوی فروشگاه مارشال"
             width={256}
             height={94}
@@ -141,7 +141,7 @@ export function BrandLoadingScreen() {
 
         <div className={styles.visualStage} aria-hidden="true">
           <div className={`${styles.orbit} ${styles.orbitOne}`} />
-<div className={`${styles.orbit} ${styles.orbitTwo}`} />
+          <div className={`${styles.orbit} ${styles.orbitTwo}`} />
           <span className={`${styles.orbitDot} ${styles.orbitDotBlue}`} />
           <span className={`${styles.orbitDot} ${styles.orbitDotRed}`} />
           <span className={styles.sparkleOne}>✦</span>
@@ -164,13 +164,40 @@ export function BrandLoadingScreen() {
         </div>
 
         <div className={styles.messageBlock}>
-          <div className={styles.loadingTitle}>تجربه‌ای تازه برای خانه شما</div>
+          <div className={styles.loadingTitle}>دنیای کامل لوازم خانه، در مارشال</div>
           <div className={styles.loadingSubtitle}>
-            در حال آماده‌سازی فروشگاه مارشال
+            از انتخاب هوشمند تا خریدی مطمئن؛ همه‌چیز برای خانه‌ای بهتر
           </div>
           <div className={styles.currentAppliance} key={activeAppliance.label}>
             <span className={`${styles.currentDot} ${isBlue ? styles.dotBlue : styles.dotRed}`} />
-            {activeAppliance.label}
+            در حال نمایش: {activeAppliance.label}
+          </div>
+        </div>
+
+        <div className={styles.categoryShowcase} aria-label="دسته‌بندی محصولات مارشال">
+          {appliances.map((item, index) => (
+            <div
+              key={item.id}
+              className={`${styles.categoryItem} ${index === activeIndex ? styles.categoryItemActive : ""} ${index % 2 === 0 ? styles.categoryBlue : styles.categoryRed}`}
+            >
+              <span className={styles.categoryNumber}>{String(index + 1).padStart(2, "0")}</span>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.benefitStrip}>
+          <div className={styles.benefitItem}>
+            <span className={styles.benefitIcon}>✓</span>
+            <span>انتخاب مطمئن</span>
+          </div>
+          <div className={styles.benefitItem}>
+            <span className={styles.benefitIcon}>✦</span>
+            <span>تنوع لوازم خانه</span>
+          </div>
+          <div className={styles.benefitItem}>
+            <span className={styles.benefitIcon}>⌁</span>
+            <span>همراه خرید شما</span>
           </div>
         </div>
 

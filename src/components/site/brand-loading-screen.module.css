@@ -309,3 +309,133 @@
     transition: none !important;
   }
 }
+
+/* Expanded brand content: all major appliance families are visible together. */
+.content {
+  width: min(100%, 650px);
+  padding: clamp(22px, 3.4vw, 34px) clamp(18px, 4vw, 42px) 25px;
+}
+.visualStage {
+  width: clamp(205px, 35vw, 228px);
+  margin-top: 2px;
+}
+.categoryShowcase {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 21px;
+}
+.categoryItem {
+  display: flex;
+  min-width: 0;
+  min-height: 43px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  background: rgba(255,255,255,.78);
+  color: #405675;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: border-color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.categoryNumber {
+  flex: 0 0 auto;
+  color: #a0aec1;
+  font: 800 9px/1 Arial, sans-serif;
+}
+.categoryBlue .categoryNumber { color: var(--loader-blue); }
+.categoryRed .categoryNumber { color: var(--loader-red); }
+.categoryItemActive {
+  transform: translateY(-2px);
+  border-color: rgba(21,87,216,.25);
+  background: #f5f8ff;
+  box-shadow: 0 5px 15px rgba(21,87,216,.08);
+}
+.categoryItemActive.categoryRed {
+  border-color: rgba(225,38,47,.25);
+  background: #fff7f7;
+  box-shadow: 0 5px 15px rgba(225,38,47,.07);
+}
+.benefitStrip {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 13px;
+  padding: 12px 8px;
+  border: 1px solid rgba(222,230,242,.9);
+  border-radius: 15px;
+  background: linear-gradient(110deg, rgba(241,247,255,.8), rgba(255,247,247,.72));
+}
+.benefitItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #64758e;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.benefitIcon {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--loader-blue);
+  font-size: 11px;
+  font-weight: 900;
+}
+.benefitItem:nth-child(2) .benefitIcon {
+  background: #fff0f0;
+  color: var(--loader-red);
+}
+.progressArea { margin-top: 17px; }
+
+@media (max-width: 600px) {
+  .screen {
+    overflow-y: auto;
+    align-items: start;
+    padding-top: max(15px, env(safe-area-inset-top));
+    padding-bottom: max(58px, env(safe-area-inset-bottom));
+  }
+  .content {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 19px 13px 17px;
+    border-radius: 25px;
+  }
+  .logoWrap { min-height: 72px; margin-top: 7px; }
+  .logo { width: clamp(170px, 52vw, 215px); }
+  .visualStage { width: clamp(176px, 51vw, 205px); margin-top: 0; }
+  .messageBlock { margin-top: 0; }
+  .loadingTitle { font-size: clamp(16px, 4.8vw, 19px); }
+  .loadingSubtitle { max-width: 310px; font-size: 10px; line-height: 1.9; }
+  .currentAppliance { margin-top: 9px; }
+  .categoryShowcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 15px; }
+  .categoryItem { min-height: 38px; padding: 6px 8px; font-size: 10px; }
+  .benefitStrip { gap: 4px; margin-top: 9px; padding: 10px 4px; }
+  .benefitItem { gap: 4px; font-size: 9px; }
+  .benefitIcon { width: 17px; height: 17px; }
+  .progressArea { margin-top: 14px; }
+  .footerLine { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-height: 760px) and (min-width: 601px) {
+  .screen { overflow-y: auto; padding-top: 14px; padding-bottom: 42px; }
+  .content { padding-top: 17px; padding-bottom: 17px; }
+  .logoWrap { min-height: 70px; margin-top: 5px; }
+  .visualStage { width: 178px; }
+  .categoryShowcase { margin-top: 12px; }
+  .categoryItem { min-height: 37px; }
+  .benefitStrip { margin-top: 8px; padding: 9px 6px; }
+  .progressArea { margin-top: 12px; }
+}
