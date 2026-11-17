@@ -31,12 +31,23 @@ export function MultiImageManager({ value, onChange }: MultiImageManagerProps) {
     event.target.value = "";
     if (files.length === 0) return;
 
+    const tooLarge = files.filter((file) => file.size > 4 * 1024 * 1024);
+    const acceptedFiles = files.filter((file) => file.size <= 4 * 1024 * 1024);
+    if (tooLarge.length > 0) {
+      toast({
+        title: "بعضی تصاویر بیش از حد بزرگ هستند",
+        description: "حجم هر تصویر باید حداکثر ۴ مگابایت باشد",
+        variant: "destructive",
+      });
+    }
+    if (acceptedFiles.length === 0) return;
+
     setUploading(true);
     const uploaded: string[] = [];
-    const progress = toast({ title: "در حال بارگذاری...", description: `${files.length} فایل` });
+    const progress = toast({ title: "در حال بارگذاری...", description: `${acceptedFiles.length} فایل` });
 
     try {
-      for (const file of files) {
+      for (const file of acceptedFiles) {
         const formData = new FormData();
         formData.append("file", file);
         const res = await fetch("/api/upload", { method: "POST", body: formData });
@@ -132,7 +143,7 @@ export function MultiImageManager({ value, onChange }: MultiImageManagerProps) {
       />
 
       <p className="text-caption">
-        فرمت‌های مجاز: JPG، PNG، WebP و GIF؛ حداکثر حجم هر تصویر ۵ مگابایت. تصویر اول به‌عنوان
+        فرمت‌های مجاز: JPG، PNG، WebP و GIF؛ حداکثر حجم هر تصویر ۴ مگابایت. تصویر اول به‌عنوان
         تصویر اصلی ثبت می‌شود.
       </p>
     </div>
