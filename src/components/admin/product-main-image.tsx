@@ -46,6 +46,12 @@ export function ProductMainImageManager({
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file || uploading) return;
+    if (file.size > 4 * 1024 * 1024) {
+      const message = "حجم تصویر حداکثر ۴ مگابایت است";
+      setNotice({ type: "error", message });
+      toast({ title: "حجم تصویر زیاد است", description: message, variant: "destructive" });
+      return;
+    }
 
     setUploading(true);
     setNotice({ type: "info", message: "در حال بارگذاری تصویر محصول..." });
@@ -188,7 +194,7 @@ export function ProductMainImageManager({
       />
 
       <p className="text-caption">
-        JPG، PNG یا WebP تا ۵ مگابایت. تصویر اصلی محصول بدون هیچ تغییری حفظ می‌شود و به‌صورت
+        JPG، PNG یا WebP تا ۴ مگابایت. تصویر اصلی محصول بدون هیچ تغییری حفظ می‌شود و به‌صورت
         یکنواخت روی پس‌زمینه استاندارد فروشگاه (قالب برند مارشال) در سراسر سایت نمایش داده می‌شود.
       </p>
     </div>
