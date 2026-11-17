@@ -140,8 +140,8 @@ export function BrandLoadingScreen() {
         </div>
 
         <div className={styles.visualStage} aria-hidden="true">
-          <div className={styles.orbit orbitOne} />
-          <div className={styles.orbit orbitTwo} />
+          <div className={`${styles.orbit} ${styles.orbitOne}`} />
+<div className={`${styles.orbit} ${styles.orbitTwo}`} />
           <span className={`${styles.orbitDot} ${styles.orbitDotBlue}`} />
           <span className={`${styles.orbitDot} ${styles.orbitDotRed}`} />
           <span className={styles.sparkleOne}>✦</span>
