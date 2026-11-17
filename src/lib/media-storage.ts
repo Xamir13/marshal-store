@@ -2,16 +2,18 @@ import "server-only";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { put } from "@vercel/blob";
 
 /**
- * Public media storage for site content (product photos, brand logos,
- * banners, videos...). Files live under /public/uploads/<folder>/<uuid>.<ext>
- * and are served as static catalog assets — unlike support attachments which
- * stay private under /storage with authorized-only routes.
+ * Public media storage for product galleries, category images, brand logos,
+ * banners, stories and videos. Production files are stored in Vercel Blob;
+ * local development uses public/uploads as before.
  */
 
-export const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 MB
-export const MAX_VIDEO_SIZE = 60 * 1024 * 1024; // 60 MB
+// Vercel server uploads are limited to 4.5 MB per request. Keep images below
+// that limit with room for multipart/form-data overhead.
+export const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
+export const MAX_VIDEO_SIZE = 4 * 1024 * 1024;
 
 const IMAGE_TYPES: Record<string, string> = {
   jpg: "image/jpeg",
@@ -46,11 +48,10 @@ function sniffMatches(bytes: Uint8Array, ext: string): boolean {
     case "gif":
       return startsWith(0x47, 0x49, 0x46);
     case "mp4":
-      // ftyp box at offset 4 (ISO base media), tolerate other variants
       return bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
     case "webm":
     case "mov":
-      return true; // container signatures vary; MIME + size already checked
+      return true;
     default:
       return false;
   }
@@ -65,7 +66,6 @@ export interface MediaValidation {
   kind?: MediaKind;
 }
 
-/** Validate an uploaded media file: extension + declared MIME + size + magic bytes. */
 export async function validateMedia(
   file: File,
   accept: "image" | "video" | "both"
@@ -84,7 +84,7 @@ export async function validateMedia(
   if (accept === "video" && !isVideo) return { ok: false, error: "فقط فایل ویدیویی پذیرفته می‌شود" };
 
   const max = isImage ? MAX_IMAGE_SIZE : MAX_VIDEO_SIZE;
-  const maxLabel = isImage ? "۵ مگابایت" : "۶۰ مگابایت";
+  const maxLabel = "۴ مگابایت";
   if (file.size > max) return { ok: false, error: `حجم فایل حداکثر ${maxLabel} است` };
 
   const mime = (file.type || "").toLowerCase();
@@ -98,38 +98,51 @@ export async function validateMedia(
       return { ok: false, error: "محتوای فایل با فرمت اعلام‌شده هم‌خوانی ندارد" };
     }
   } catch {
-    // strict checks above already passed
+    // The extension, MIME and size checks above already passed.
   }
 
   return { ok: true, ext, kind: isImage ? "image" : "video" };
 }
 
-/** Persist a validated media file and return its public URL. */
+function getContentType(ext: string, kind: MediaKind): string {
+  return kind === "image"
+    ? IMAGE_TYPES[ext] ?? "application/octet-stream"
+    : VIDEO_TYPES[ext] ?? "application/octet-stream";
+}
+
+/** Persist validated public media and return the public URL. */
 export async function saveMedia(
   buffer: Buffer,
   ext: string,
   kind: MediaKind
 ): Promise<{ url: string; storedPath: string }> {
   const folder = kind === "video" ? "videos" : "images";
+  const storedName = `${randomUUID()}.${ext}`;
+
+  if (process.env.VERCEL) {
+    const blob = await put(`uploads/${folder}/${storedName}`, buffer, {
+      access: "public",
+      contentType: getContentType(ext, kind),
+      addRandomSuffix: false,
+      cacheControlMaxAge: 60 * 60 * 24 * 30,
+    });
+    // storedPath is retained for call-site compatibility; it is a Blob pathname,
+    // not a local filesystem path, when running on Vercel.
+    return { url: blob.url, storedPath: blob.pathname };
+  }
+
   const dir = path.join(process.cwd(), "public", "uploads", folder);
   await mkdir(dir, { recursive: true });
-
-  const storedName = `${randomUUID()}.${ext}`;
   const storedPath = path.join(dir, storedName);
   await writeFile(storedPath, buffer);
-
   return { url: `/uploads/${folder}/${storedName}`, storedPath };
 }
 
-/** Resolve an on-disk public uploads path for a previously returned URL. */
+/** Resolve a legacy local /uploads URL; Blob URLs are already absolute URLs. */
 export function publicUploadPath(url: string): string | null {
   if (typeof url !== "string" || !url.startsWith("/uploads/")) return null;
-  // path.basename defends against traversal even though URLs are server-generated
-  const relative = url.replace("/uploads/", "");
-  if (relative.includes("..") || relative.includes("/")) {
-    // allow one nested folder (products/original, products/processed, ...)
-    const parts = relative.split("/");
-    if (parts.some((p) => p === ".." || p.trim() === "")) return null;
-  }
+  const relative = url.slice("/uploads/".length);
+  const parts = relative.split("/");
+  if (parts.some((part) => part === ".." || part.trim() === "")) return null;
   return path.join(process.cwd(), "public", "uploads", relative);
 }
