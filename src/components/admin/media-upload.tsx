@@ -24,10 +24,10 @@ const ACCEPT_ATTR: Record<MediaAccept, string> = {
 };
 
 const LIMIT_HINT: Record<MediaAccept, string> = {
-  image: "فرمت‌های مجاز: JPG، PNG، WebP و GIF؛ حداکثر حجم ۵ مگابایت",
-  video: "فرمت‌های مجاز: MP4، WebM و MOV؛ حداکثر حجم ۶۰ مگابایت و حداکثر طول ۶۰ ثانیه",
+  image: "فرمت‌های مجاز: JPG، PNG، WebP و GIF؛ حداکثر حجم ۴ مگابایت",
+  video: "فرمت‌های مجاز: MP4، WebM و MOV؛ حداکثر حجم ۴ مگابایت",
   both:
-    "تصویر (JPG، PNG، WebP، GIF تا ۵ مگابایت) یا ویدیو (MP4، WebM، MOV تا ۶۰ مگابایت)",
+    "تصویر (JPG، PNG، WebP، GIF تا ۴ مگابایت) یا ویدیو (MP4، WebM، MOV تا ۴ مگابایت)",
 };
 
 /**
@@ -53,6 +53,14 @@ export function MediaUpload({
     const file = event.target.files?.[0];
     event.target.value = ""; // allow re-selecting the same file
     if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      toast({
+        title: "حجم فایل زیاد است",
+        description: "در حال حاضر حجم هر فایل حداکثر ۴ مگابایت است",
+        variant: "destructive",
+      });
+      return;
+    }
 
     setUploading(true);
     const progress = toast({ title: "در حال بارگذاری...", description: file.name });
