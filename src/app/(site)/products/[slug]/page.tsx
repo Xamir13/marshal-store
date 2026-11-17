@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -114,8 +115,9 @@ export default async function ProductDetailPage({
 
   const availability = AVAILABILITY[detail.availability] ?? AVAILABILITY.IN_STOCK;
   const outOfStock = detail.availability === "OUT_OF_STOCK";
+
   // Blank lines separate paragraphs; single line breaks are preserved inside
-  // each paragraph via `whitespace-pre-line` (important for Persian copy).
+  // each paragraph via whitespace-pre-line (important for Persian copy).
   const descriptionParagraphs = (detail.description ?? "")
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -148,7 +150,8 @@ export default async function ProductDetailPage({
     category: detail.categoryTitle || undefined,
     offers: {
       "@type": "Offer",
-      availability: SCHEMA_AVAILABILITY[detail.availability] ?? SCHEMA_AVAILABILITY.IN_STOCK,
+      availability:
+        SCHEMA_AVAILABILITY[detail.availability] ?? SCHEMA_AVAILABILITY.IN_STOCK,
       url: `/products/${detail.slug}`,
       priceCurrency: "IRR",
     },
@@ -161,7 +164,10 @@ export default async function ProductDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="مسیر صفحه" className="mb-5 flex flex-wrap items-center gap-1 text-caption">
+      <nav
+        aria-label="مسیر صفحه"
+        className="mb-5 flex flex-wrap items-center gap-1 text-caption"
+      >
         <Link href="/" className="hover:text-primary">
           خانه
         </Link>
@@ -172,13 +178,19 @@ export default async function ProductDetailPage({
         {detail.categorySlug && detail.categoryTitle && (
           <>
             <ChevronLeft className="size-3.5" aria-hidden />
-            <Link href={`/categories/${detail.categorySlug}`} className="hover:text-primary">
+            <Link
+              href={`/categories/${detail.categorySlug}`}
+              className="hover:text-primary"
+            >
               {detail.categoryTitle}
             </Link>
           </>
         )}
         <ChevronLeft className="size-3.5" aria-hidden />
-        <span aria-current="page" className="line-clamp-1 font-medium text-foreground">
+        <span
+          aria-current="page"
+          className="line-clamp-1 font-medium text-foreground"
+        >
           {detail.title}
         </span>
       </nav>
@@ -200,13 +212,16 @@ export default async function ProductDetailPage({
               </Link>
             </p>
           )}
+
           <h1 className="text-page-title text-start">{detail.title}</h1>
+
           {product.model && (
             <p className="text-caption">
               مدل:
               <LtrCode value={product.model} className="ms-1 text-foreground" />
             </p>
           )}
+
           {detail.shortDescription && (
             <p className="text-start leading-8 text-muted-foreground">
               <BidiText text={detail.shortDescription} />
@@ -214,16 +229,24 @@ export default async function ProductDetailPage({
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <p className={cn("flex items-center gap-1.5 text-sm font-medium", availability.className)}>
+            <p
+              className={cn(
+                "flex items-center gap-1.5 text-sm font-medium",
+                availability.className
+              )}
+            >
               <span
                 className={cn(
                   "size-2 rounded-full",
-                  detail.availability === "IN_STOCK" ? "bg-emerald-500" : "bg-muted-foreground/50"
+                  detail.availability === "IN_STOCK"
+                    ? "bg-emerald-500"
+                    : "bg-muted-foreground/50"
                 )}
                 aria-hidden
               />
               {availability.label}
             </p>
+
             {detail.discountLabel && (
               <Badge className="bg-brand-red text-white hover:bg-brand-red">
                 {detail.discountLabel}
@@ -254,34 +277,43 @@ export default async function ProductDetailPage({
           </div>
 
           <p className="rounded-xl bg-muted px-4 py-3 text-helper text-start leading-7">
-            برای استعلام قیمت روز، گارانتی و شرایط خرید با فروشگاه تماس بگیرید؛ کارشناسان مارشال راهنمای انتخاب مناسب را به شما ارائه می‌دهند.
+            برای استعلام قیمت روز، گارانتی و شرایط خرید با فروشگاه تماس
+            بگیرید؛ کارشناسان مارشال راهنمای انتخاب مناسب را به شما ارائه
+            می‌دهند.
           </p>
         </div>
       </div>
 
       <Card className="mt-10">
         <CardContent className="px-4 sm:px-6">
-          <Tabs defaultValue="specs">
-            {/* Reference A layout: a clean, text-only RTL navigation bar.
-                No icons, no icon wrappers, no icon spacing — the first
-                section (مشخصات فنی) starts at the RIGHT side and the four
-                sections follow sequentially from right to left. The active
-                tab keeps its pill indicator behind the label. */}
+          <Tabs defaultValue="specs" dir="rtl">
             <TabsList
               dir="rtl"
               aria-label="بخش‌های اطلاعات محصول"
-              className="marshall-scrollbar flex h-11 w-full justify-start overflow-x-auto rounded-xl bg-muted p-1 sm:h-auto sm:max-w-2xl sm:overflow-visible"
+              className="grid h-auto w-full grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-muted/70 p-2 shadow-sm sm:grid-cols-4"
             >
-              <TabsTrigger value="specs" className="shrink-0 px-4 text-sm sm:flex-1 sm:px-4">
+              <TabsTrigger
+                value="specs"
+                className="h-11 w-full rounded-xl border border-transparent px-3 text-sm font-semibold text-muted-foreground transition-all focus-visible:ring-2 focus-visible:ring-primary/30 data-[state=active]:border-primary/20 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-md data-[state=active]:ring-1 data-[state=active]:ring-primary/10"
+              >
                 مشخصات فنی
               </TabsTrigger>
-              <TabsTrigger value="description" className="shrink-0 px-4 text-sm sm:flex-1 sm:px-4">
+              <TabsTrigger
+                value="description"
+                className="h-11 w-full rounded-xl border border-transparent px-3 text-sm font-semibold text-muted-foreground transition-all focus-visible:ring-2 focus-visible:ring-primary/30 data-[state=active]:border-primary/20 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-md data-[state=active]:ring-1 data-[state=active]:ring-primary/10"
+              >
                 توضیحات
               </TabsTrigger>
-              <TabsTrigger value="features" className="shrink-0 px-4 text-sm sm:flex-1 sm:px-4">
+              <TabsTrigger
+                value="features"
+                className="h-11 w-full rounded-xl border border-transparent px-3 text-sm font-semibold text-muted-foreground transition-all focus-visible:ring-2 focus-visible:ring-primary/30 data-[state=active]:border-primary/20 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-md data-[state=active]:ring-1 data-[state=active]:ring-primary/10"
+              >
                 امکانات
               </TabsTrigger>
-              <TabsTrigger value="compare" className="shrink-0 px-4 text-sm sm:flex-1 sm:px-4">
+              <TabsTrigger
+                value="compare"
+                className="h-11 w-full rounded-xl border border-transparent px-3 text-sm font-semibold text-muted-foreground transition-all focus-visible:ring-2 focus-visible:ring-primary/30 data-[state=active]:border-primary/20 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-md data-[state=active]:ring-1 data-[state=active]:ring-primary/10"
+              >
                 مقایسه
               </TabsTrigger>
             </TabsList>
@@ -291,7 +323,11 @@ export default async function ProductDetailPage({
                 <>
                   {/* Mobile: each specification row is a collapsible section */}
                   <div className="md:hidden" dir="rtl">
-                    <Accordion type="single" collapsible className="rounded-lg border px-4">
+                    <Accordion
+                      type="single"
+                      collapsible
+                      className="rounded-lg border px-4"
+                    >
                       {detail.specs.map((row, index) => (
                         <AccordionItem
                           key={`${row.key}-${index}`}
@@ -344,7 +380,10 @@ export default async function ProductDetailPage({
 
             <TabsContent value="description" className="mt-4">
               {descriptionParagraphs.length > 0 ? (
-                <div className="space-y-4 text-start leading-8 text-foreground/90" dir="rtl">
+                <div
+                  className="space-y-4 text-start leading-8 text-foreground/90"
+                  dir="rtl"
+                >
                   {descriptionParagraphs.map((paragraph, index) => (
                     <p key={index} className="whitespace-pre-line">
                       <BidiText text={paragraph} />
@@ -366,7 +405,10 @@ export default async function ProductDetailPage({
                       key={index}
                       className="flex items-start gap-2 rounded-lg bg-muted/60 px-3 py-2.5 text-sm leading-7"
                     >
-                      <Check className="mt-1 size-4 shrink-0 text-emerald-600" aria-hidden />
+                      <Check
+                        className="mt-1 size-4 shrink-0 text-emerald-600"
+                        aria-hidden
+                      />
                       <span className="min-w-0 text-start break-words">
                         <BidiText text={feature} />
                       </span>
@@ -379,6 +421,7 @@ export default async function ProductDetailPage({
                 </p>
               )}
             </TabsContent>
+
             <TabsContent value="compare" className="mt-4">
               {detail.categorySlug ? (
                 <ComparisonSection
@@ -410,7 +453,11 @@ export default async function ProductDetailPage({
         <section aria-label="محصولات مرتبط" className="mt-12">
           <SectionHeading
             title="محصولات مرتبط"
-            subtitle={detail.categoryTitle ? `سایر کالاهای دسته ${detail.categoryTitle}` : undefined}
+            subtitle={
+              detail.categoryTitle
+                ? `سایر کالاهای دسته ${detail.categoryTitle}`
+                : undefined
+            }
           />
           <ProductGrid products={relatedProducts} />
         </section>
@@ -429,10 +476,17 @@ export default async function ProductDetailPage({
               />
             </div>
             <p className="flex-1 text-start text-sm leading-7 text-accent-foreground">
-              سایر محصولات دسته‌بندی {detail.categoryTitle} را ببینید یا برای دریافت مشاوره خرید با کارشناسان فروشگاه تماس بگیرید.
+              سایر محصولات دسته‌بندی {detail.categoryTitle} را ببینید یا
+              برای دریافت مشاوره خرید با کارشناسان فروشگاه تماس بگیرید.
             </p>
-            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link href={`/categories/${detail.categorySlug}`} aria-label={`مشاهده دسته‌بندی ${detail.categoryTitle}`}>
+            <Button
+              asChild
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              <Link
+                href={`/categories/${detail.categorySlug}`}
+                aria-label={`مشاهده دسته‌بندی ${detail.categoryTitle}`}
+              >
                 مشاهده دسته‌بندی
               </Link>
             </Button>
