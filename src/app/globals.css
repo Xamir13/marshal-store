@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   MARSHALL Brand Typography — IRANYekan (FaNum) local font
+   Only the Regular weight file was supplied by the store owner; heavier
+   weights are synthesized by the browser (font-synthesis) until additional
+   weight files are provided.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanXFaNum-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "IRANYekanX", "IRANYekan", Vazirmatn, Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-soft: var(--brand-red-soft);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-soft: var(--brand-blue-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #1c2433;
+  --card: #ffffff;
+  --card-foreground: #1c2433;
+  --popover: #ffffff;
+  --popover-foreground: #1c2433;
+  /* MARSHALL brand blue */
+  --primary: #1a56db;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #1c2433;
+  --muted: #f5f7fa;
+  --muted-foreground: #5c6b80;
+  --accent: #eaf1fd;
+  --accent-foreground: #123c8f;
+  /* MARSHALL brand red */
+  --destructive: #dc2626;
+  --brand-red: #dc2626;
+  --brand-red-soft: #fdecec;
+  --brand-blue: #1a56db;
+  --brand-blue-soft: #eaf1fd;
+  --border: #e4e9f0;
+  --input: #e4e9f0;
+  --ring: #1a56db;
+  --chart-1: #1a56db;
+  --chart-2: #dc2626;
+  --chart-3: #0e9f6e;
+  --chart-4: #d97706;
+  --chart-5: #6b7a90;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #1c2433;
+  --sidebar-primary: #1a56db;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf1fd;
+  --sidebar-accent-foreground: #123c8f;
+  --sidebar-border: #e4e9f0;
+  --sidebar-ring: #1a56db;
+}
+
+.dark {
+  --background: #0d1117;
+  --foreground: #e6eaf2;
+  --card: #131a24;
+  --card-foreground: #e6eaf2;
+  --popover: #131a24;
+  --popover-foreground: #e6eaf2;
+  --primary: #3b76f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1a2230;
+  --secondary-foreground: #e6eaf2;
+  --muted: #1a2230;
+  --muted-foreground: #94a3b8;
+  --accent: #16243d;
+  --accent-foreground: #9db9f0;
+  --destructive: #ef4444;
+  --brand-red: #ef4444;
+  --brand-red-soft: #2a1215;
+  --brand-blue: #3b76f6;
+  --brand-blue-soft: #16243d;
+  --border: #232d3f;
+  --input: #232d3f;
+  --ring: #3b76f6;
+  --sidebar: #131a24;
+  --sidebar-foreground: #e6eaf2;
+  --sidebar-primary: #3b76f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #16243d;
+  --sidebar-accent-foreground: #9db9f0;
+  --sidebar-border: #232d3f;
+  --sidebar-ring: #3b76f6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IRANYekanX", "IRANYekan", Vazirmatn, Tahoma, Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  /* Stronger synthetic bold for the single supplied font weight */
+  b, strong, th {
+    font-synthesis-weight: auto;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+  ::selection {
+    background: var(--brand-blue-soft);
+    color: var(--accent-foreground);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Typography scale utilities (centralized for consistency)
+--------------------------------------------------------------------------- */
+.text-page-title { font-size: 1.75rem; line-height: 1.45; font-weight: 700; }     /* h1 */
+.text-section-title { font-size: 1.375rem; line-height: 1.5; font-weight: 700; }  /* h2 */
+.text-card-title { font-size: 1rem; line-height: 1.65; font-weight: 700; }
+.text-caption { font-size: 0.75rem; line-height: 1.6; font-weight: 400; color: var(--muted-foreground); }
+.text-helper { font-size: 0.8125rem; line-height: 1.7; color: var(--muted-foreground); }
+
+/* Thin elegant scrollbar for long lists / horizontal scrollers */
+.marshall-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c3cfdf transparent;
+}
+.marshall-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.marshall-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.marshall-scrollbar::-webkit-scrollbar-thumb {
+  background: #c3cfdf;
+  border-radius: 999px;
+}
+.marshall-scrollbar::-webkit-scrollbar-thumb:hover { background: #9fb0c6; }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Story ring gradient (blue -> red brand accent) */
+.story-ring {
+  background: linear-gradient(135deg, #1a56db 0%, #dc2626 100%);
+}
+
+/* Safe area helper for fixed floating elements */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Hero slide track must slide left-to-right regardless of RTL */
+.slider-track { direction: ltr; }
+.slider-track > * { direction: rtl; }

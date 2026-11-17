@@ -1,0 +1,76 @@
+import { NextRequest } from "next/server";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireApiAdmin, logAudit } from "@/lib/auth";
+import { assertSameOrigin, fail, ok } from "@/lib/api";
+
+type Ctx = { params: Promise<{ id: string }> };
+
+const STATUS_VALUES = ["NEW", "IN_PROGRESS", "ANSWERED", "CLOSED"] as const;
+
+const patchSchema = z.object({
+  status: z.enum(STATUS_VALUES).optional(),
+  sellerNote: z.string().trim().max(2000).optional(),
+});
+
+const noteSchema = z.object({
+  body: z.string().trim().min(2, "متن یادداشت باید حداقل ۲ حرف باشد").max(1000),
+});
+
+/** POST: add an internal note to the request. */
+export async function POST(req: NextRequest, ctx: Ctx) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+  const admin = await requireApiAdmin();
+  if (!admin) return fail("دسترسی غیرمجاز", 403);
+  const { id } = await ctx.params;
+
+  const request = await db.contactRequest.findUnique({ where: { id } });
+  if (!request) return fail("درخواست یافت نشد", 404);
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return fail("اطلاعات ارسالی معتبر نیست", 400);
+  }
+  const parsed = noteSchema.safeParse(body);
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "اطلاعات نامعتبر است", 422);
+
+  const note = await db.requestNote.create({
+    data: {
+      body: parsed.data.body,
+      contactRequestId: id,
+      authorId: admin.id,
+    },
+  });
+  await logAudit(admin.id, "add_note", "contactRequest", id);
+  return ok(note, 201);
+}
+
+/** PATCH: change status and/or seller note. */
+export async function PATCH(req: NextRequest, ctx: Ctx) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+  const admin = await requireApiAdmin();
+  if (!admin) return fail("دسترسی غیرمجاز", 403);
+  const { id } = await ctx.params;
+
+  const request = await db.contactRequest.findUnique({ where: { id } });
+  if (!request) return fail("درخواست یافت نشد", 404);
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return fail("اطلاعات ارسالی معتبر نیست", 400);
+  }
+  const parsed = patchSchema.safeParse(body);
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "اطلاعات نامعتبر است", 422);
+
+  const updated = await db.contactRequest.update({
+    where: { id },
+    data: parsed.data,
+    include: { notes: { orderBy: { createdAt: "desc" }, take: 10 } },
+  });
+  await logAudit(admin.id, "update_contact_request", "contactRequest", id, parsed.data);
+  return ok(updated);
+}

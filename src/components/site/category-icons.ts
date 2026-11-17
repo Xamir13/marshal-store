@@ -1,0 +1,180 @@
+import {
+  AirVent,
+  AudioLines,
+  Blend,
+  Bot,
+  Brush,
+  ChefHat,
+  Citrus,
+  Cog,
+  Coffee,
+  Columns2,
+  CookingPot,
+  Croissant,
+  CupSoda,
+  Drumstick,
+  Droplet,
+  Droplets,
+  EggFried,
+  Fan,
+  Flame,
+  GlassWater,
+  Gauge,
+  Hammer,
+  Heater,
+  Microwave,
+  MonitorPlay,
+  PersonStanding,
+  RefreshCw,
+  Refrigerator,
+  Shirt,
+  ShowerHead,
+  Snowflake,
+  Soup,
+  Speaker,
+  Sparkle,
+  Sparkles,
+  SunDim,
+  Sandwich,
+  ThermometerSnowflake,
+  Timer,
+  Tv,
+  Utensils,
+  Volume2,
+  WandSparkles,
+  WashingMachine,
+  Waves,
+  Wind,
+  WindArrowDown,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+/**
+ * Curated lucide icon registry for store categories.
+ *
+ * Every icon name stored in the database (Category.icon) must exist here so
+ * storefront and admin UIs render real glyphs instead of guessing dynamic
+ * imports. All names below are verified against the installed lucide-react.
+ */
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  refrigerator: Refrigerator,
+  snowflake: Snowflake,
+  "columns-2": Columns2,
+  "cup-soda": CupSoda,
+  "washing-machine": WashingMachine,
+  "refresh-cw": RefreshCw,
+  "sun-dim": SunDim,
+  utensils: Utensils,
+  tv: Tv,
+  "audio-lines": AudioLines,
+  speaker: Speaker,
+  "volume-2": Volume2,
+  "monitor-play": MonitorPlay,
+  flame: Flame,
+  zap: Zap,
+  "cooking-pot": CookingPot,
+  microwave: Microwave,
+  "air-vent": AirVent,
+  "glass-water": GlassWater,
+  sandwich: Sandwich,
+  croissant: Croissant,
+  "chef-hat": ChefHat,
+  blend: Blend,
+  "egg-fried": EggFried,
+  hammer: Hammer,
+  citrus: Citrus,
+  "wind-arrow-down": WindArrowDown,
+  soup: Soup,
+  gauge: Gauge,
+  timer: Timer,
+  drumstick: Drumstick,
+  coffee: Coffee,
+  cog: Cog,
+  "thermometer-snowflake": ThermometerSnowflake,
+  fan: Fan,
+  waves: Waves,
+  heater: Heater,
+  "shower-head": ShowerHead,
+  sparkle: Sparkle,
+  "wand-sparkles": WandSparkles,
+  bot: Bot,
+  droplets: Droplets,
+  brush: Brush,
+  "person-standing": PersonStanding,
+  shirt: Shirt,
+  droplet: Droplet,
+  wind: Wind,
+};
+
+export type CategoryIconName = keyof typeof CATEGORY_ICONS;
+
+/** Resolves a stored icon name to a lucide component; falls back to Sparkles. */
+export function getCategoryIcon(name?: string | null): LucideIcon {
+  if (name && CATEGORY_ICONS[name]) return CATEGORY_ICONS[name];
+  return Sparkles;
+}
+
+/** Human-readable Persian labels for the admin icon picker. */
+export const CATEGORY_ICON_OPTIONS: { value: string; label: string }[] = [
+  { value: "refrigerator", label: "یخچال" },
+  { value: "snowflake", label: "فریزر و سرما" },
+  { value: "columns-2", label: "ساید بای ساید" },
+  { value: "cup-soda", label: "یخچال کوچک و بار" },
+  { value: "washing-machine", label: "ماشین لباسشویی" },
+  { value: "refresh-cw", label: "شست‌وشو و چرخه" },
+  { value: "sun-dim", label: "خشک‌کن و آفتاب" },
+  { value: "utensils", label: "ظروف و قاشق‌چنگال" },
+  { value: "tv", label: "تلویزیون" },
+  { value: "monitor-play", label: "پروژکتور و نمایش" },
+  { value: "speaker", label: "اسپیکر" },
+  { value: "audio-lines", label: "سیستم صوتی" },
+  { value: "volume-2", label: "صدا" },
+  { value: "flame", label: "شعله" },
+  { value: "zap", label: "برق و انرژی" },
+  { value: "cooking-pot", label: "فر و قابلمه" },
+  { value: "microwave", label: "مایکروویو" },
+  { value: "air-vent", label: "هود و تهویه" },
+  { value: "glass-water", label: "کتری برقی" },
+  { value: "sandwich", label: "توستر" },
+  { value: "croissant", label: "ساندویچ‌ساز" },
+  { value: "chef-hat", label: "غذاساز" },
+  { value: "blend", label: "مخلوط‌کن" },
+  { value: "egg-fried", label: "همزن" },
+  { value: "hammer", label: "گوشت‌کوب" },
+  { value: "citrus", label: "آبمیوه‌گیری" },
+  { value: "wind-arrow-down", label: "سرخ‌کن بدون روغن" },
+  { value: "soup", label: "پلوپز" },
+  { value: "gauge", label: "زودپز و فشار" },
+  { value: "timer", label: "آرام‌پز و زمان‌سنج" },
+  { value: "drumstick", label: "سرخ‌کن" },
+  { value: "coffee", label: "قهوه‌ساز" },
+  { value: "cog", label: "آسیاب قهوه" },
+  { value: "thermometer-snowflake", label: "کولر گازی" },
+  { value: "fan", label: "کولر پرتابل" },
+  { value: "waves", label: "کولر آبی" },
+  { value: "heater", label: "بخاری" },
+  { value: "shower-head", label: "آبگرمکن" },
+  { value: "sparkle", label: "تصفیه هوا" },
+  { value: "wand-sparkles", label: "جاروبرقی" },
+  { value: "bot", label: "جاروبرقی رباتیک" },
+  { value: "droplets", label: "جاروبرقی بخار" },
+  { value: "brush", label: "نظافت زمین" },
+  { value: "person-standing", label: "لوازم شخصی" },
+  { value: "shirt", label: "اتو" },
+  { value: "droplet", label: "اتو بخار" },
+  { value: "wind", label: "سشوار و جریان هوا" },
+];
+
+/**
+ * Shared classes for the alternating category icon tiles.
+ * positionIndex % 2 === 0 → blue, 1 → red (1st blue, 2nd red, 3rd blue...).
+ */
+export const CATEGORY_TILE_STYLES = {
+  blue: "bg-brand-blue-soft text-brand-blue",
+  red: "bg-brand-red-soft text-brand-red",
+} as const;
+
+export function getCategoryTileClasses(positionIndex: number): string {
+  return positionIndex % 2 === 0 ? CATEGORY_TILE_STYLES.blue : CATEGORY_TILE_STYLES.red;
+}

@@ -1,0 +1,81 @@
+import { NextRequest } from "next/server";
+import { db } from "@/lib/db";
+import { getCurrentUser } from "@/lib/session";
+import { assertSameOrigin, fail, firstIssueMessage, ok } from "@/lib/api";
+import { inquiryCreateSchema } from "@/lib/validations";
+import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { generateRequestCode } from "@/lib/password";
+
+/** GET: the current customer's purchase inquiries (My Requests). */
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) return fail("ابتدا وارد حساب کاربری شوید", 401);
+
+  const inquiries = await db.purchaseInquiry.findMany({
+    where: { userId: user.id },
+    include: { items: { orderBy: { id: "asc" } } },
+    orderBy: { createdAt: "desc" },
+    take: 50,
+  });
+  return ok({ inquiries });
+}
+
+/**
+ * POST: submit a purchase/price-inquiry request built from the user's cart.
+ * The store has no online prices, so the cart turns into a quote request.
+ */
+export async function POST(req: NextRequest) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+  const user = await getCurrentUser();
+  if (!user) return fail("برای ثبت درخواست خرید ابتدا وارد حساب شوید", 401);
+
+  const rl = rateLimit(`inquiry:${user.id}`, RATE_LIMITS.inquiry.limit, RATE_LIMITS.inquiry.windowMs);
+  if (!rl.ok) return fail(`درخواست‌های مکرر؛ ${rl.retryAfterSec} ثانیه دیگر تلاش کنید`, 429);
+
+  let body: { note?: string; phone?: string } = {};
+  try {
+    body = await req.json();
+  } catch {
+    body = {};
+  }
+  const parsed = inquiryCreateSchema.safeParse(body);
+  if (!parsed.success) return fail(firstIssueMessage(parsed.error), 422);
+
+  const cart = await db.cart.findUnique({
+    where: { userId: user.id },
+    include: {
+      items: {
+        include: { product: { select: { id: true, title: true, isActive: true } } },
+      },
+    },
+  });
+  if (!cart || cart.items.length === 0) {
+    return fail("سبد خرید شما خالی است", 400);
+  }
+
+  const inquiry = await db.purchaseInquiry.create({
+    data: {
+      code: generateRequestCode("INQ"),
+      userId: user.id,
+      customerName: `${user.firstName} ${user.lastName}`,
+      phone: parsed.data.phone?.trim() || user.phone,
+      note: parsed.data.note?.trim() || null,
+      status: "NEW",
+      items: {
+        create: cart.items
+          .filter((item) => item.product && item.product.isActive)
+          .map((item) => ({
+            productId: item.productId,
+            productTitle: item.product.title,
+            quantity: item.quantity,
+          })),
+      },
+    },
+    include: { items: true },
+  });
+
+  // The cart has been converted into a request → clear it.
+  await db.cartItem.deleteMany({ where: { cartId: cart.id } });
+
+  return ok({ code: inquiry.code, id: inquiry.id }, 201);
+}

@@ -1,0 +1,513 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Loader2,
+  MessageSquareText,
+  ClipboardList,
+  Heart,
+  RefreshCcw,
+  Search,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
+import { REQUEST_STATUS } from "@/lib/types";
+import { faDate, faDateTime, toFaDigits } from "@/lib/format";
+
+interface CustomerRow {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  role: string;
+  isDisabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+  _count: { favorites: number; inquiries: number; contactRequests: number };
+}
+
+interface CustomerDetail extends CustomerRow {
+  inquiries: { id: string; code: string; status: string; createdAt: string }[];
+  contactRequests: { id: string; code: string; subject: string; status: string; createdAt: string }[];
+}
+
+interface ListResponse {
+  items: CustomerRow[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
+function statusInfo(status: string) {
+  return REQUEST_STATUS[status] ?? { label: status, className: "bg-muted text-muted-foreground" };
+}
+
+const scrollClass =
+  "max-h-64 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-track]:bg-transparent";
+
+export function CustomersManager() {
+  const { toast } = useToast();
+  const [queryInput, setQueryInput] = useState("");
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [data, setData] = useState<ListResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [disableTarget, setDisableTarget] = useState<CustomerRow | null>(null);
+  const [savingDisabledId, setSavingDisabledId] = useState<string | null>(null);
+  const [detailCustomer, setDetailCustomer] = useState<CustomerRow | null>(null);
+  const [detail, setDetail] = useState<CustomerDetail | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+
+  // Debounced search (400ms) resets to the first page.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setQuery(queryInput.trim());
+      setPage(1);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [queryInput]);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const params = new URLSearchParams({ page: String(page), pageSize: "20" });
+      if (query) params.set("q", query);
+      const res = await fetch(`/api/admin/customers?${params.toString()}`, { cache: "no-store" });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(payload?.error ?? "خطا در دریافت فهرست مشتریان");
+      setData(payload as ListResponse);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در دریافت فهرست مشتریان");
+    } finally {
+      setLoading(false);
+    }
+  }, [page, query]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const loadDetail = useCallback(async (customerId: string) => {
+    setDetailLoading(true);
+    setDetail(null);
+    try {
+      const res = await fetch(`/api/admin/customers/${customerId}`, { cache: "no-store" });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(payload?.error ?? "خطا در دریافت اطلاعات مشتری");
+      setDetail(payload as CustomerDetail);
+    } catch {
+      setDetail(null);
+    } finally {
+      setDetailLoading(false);
+    }
+  }, []);
+
+  /** Enable/disable a customer account with optimistic update + rollback. */
+  const setDisabled = useCallback(
+    async (customer: CustomerRow, isDisabled: boolean) => {
+      setSavingDisabledId(customer.id);
+      const previous = customer.isDisabled;
+      setData((prev) =>
+        prev
+          ? { ...prev, items: prev.items.map((c) => (c.id === customer.id ? { ...c, isDisabled } : c)) }
+          : prev
+      );
+      setDetail((prev) =>
+        prev && prev.id === customer.id ? { ...prev, isDisabled } : prev
+      );
+      try {
+        const res = await fetch(`/api/admin/customers/${customer.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isDisabled }),
+        });
+        const payload = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(payload?.error ?? "تغییر وضعیت حساب ناموفق بود");
+        toast({
+          title: isDisabled ? "دسترسی مشتری قطع شد" : "دسترسی مشتری فعال شد",
+          description: `${customer.firstName} ${customer.lastName}`,
+        });
+      } catch (err) {
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                items: prev.items.map((c) =>
+                  c.id === customer.id ? { ...c, isDisabled: previous } : c
+                ),
+              }
+            : prev
+        );
+        setDetail((prev) =>
+          prev && prev.id === customer.id ? { ...prev, isDisabled: previous } : prev
+        );
+        toast({
+          title: "خطا",
+          description: err instanceof Error ? err.message : "تغییر وضعیت حساب ناموفق بود",
+          variant: "destructive",
+        });
+      } finally {
+        setSavingDisabledId(null);
+      }
+    },
+    [toast]
+  );
+
+  const items = data?.items ?? [];
+  const totalPages = data?.totalPages ?? 1;
+  const currentPage = data?.page ?? page;
+  const total = data?.total ?? 0;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="py-6">
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search
+                className="text-muted-foreground pointer-events-none absolute top-1/2 end-3 size-4 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <Input
+                value={queryInput}
+                onChange={(e) => setQueryInput(e.target.value)}
+                placeholder="جستجو بر اساس نام یا شماره موبایل"
+                aria-label="جستجوی مشتری"
+                className="pe-9"
+              />
+            </div>
+            <Button variant="outline" size="sm" onClick={() => void load()} className="shrink-0">
+              <RefreshCcw aria-hidden="true" />
+              بازخوانی
+            </Button>
+          </div>
+
+          {loading ? (
+            <div className="flex flex-col gap-2" aria-busy="true" aria-label="در حال بارگذاری مشتریان">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Skeleton key={i} className="h-12 w-full" />
+              ))}
+            </div>
+          ) : error ? (
+            <div className="flex flex-col items-center gap-3 py-10 text-center">
+              <p className="text-muted-foreground text-sm">{error}</p>
+              <Button variant="outline" size="sm" onClick={() => void load()}>
+                <RefreshCcw aria-hidden="true" />
+                تلاش دوباره
+              </Button>
+            </div>
+          ) : items.length === 0 ? (
+            <div className="text-muted-foreground rounded-lg border border-dashed px-4 py-10 text-center text-sm">
+              {query ? "مشتری‌ای با این مشخصات یافت نشد" : "مشتری‌ای یافت نشد"}
+            </div>
+          ) : (
+            <>
+              <div className="overflow-x-auto">
+                <Table className="min-w-[680px]">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="text-right">نام و نام خانوادگی</TableHead>
+                      <TableHead className="text-right">شماره موبایل</TableHead>
+                      <TableHead className="text-right">تاریخ عضویت</TableHead>
+                      <TableHead className="text-right">فعالیت</TableHead>
+                      <TableHead className="text-right">وضعیت</TableHead>
+                      <TableHead className="text-right">اکشن</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {items.map((customer) => (
+                      <TableRow key={customer.id}>
+                        <TableCell className="max-w-48 truncate font-medium">
+                          {customer.firstName} {customer.lastName}
+                        </TableCell>
+                        <TableCell>
+                          <span dir="ltr" className="inline-block tabular-nums">
+                            {customer.phone}
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground text-xs">
+                          {faDate(customer.createdAt)}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground text-xs">
+                          {toFaDigits(customer._count.favorites)} علاقه‌مندی •{" "}
+                          {toFaDigits(customer._count.inquiries)} استعلام •{" "}
+                          {toFaDigits(customer._count.contactRequests)} تماس
+                        </TableCell>
+                        <TableCell>
+                          {customer.isDisabled ? (
+                            <Badge className="border-transparent bg-brand-red-soft text-red-700">
+                              غیرفعال
+                            </Badge>
+                          ) : (
+                            <Badge className="border-transparent bg-emerald-50 text-emerald-700">
+                              فعال
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-9"
+                              aria-label={`مشاهده جزئیات ${customer.firstName} ${customer.lastName}`}
+                              onClick={() => {
+                                setDetailCustomer(customer);
+                                void loadDetail(customer.id);
+                              }}
+                            >
+                              <Eye aria-hidden="true" />
+                            </Button>
+                            <Switch
+                              checked={!customer.isDisabled}
+                              disabled={savingDisabledId === customer.id}
+                              onCheckedChange={(next) => {
+                                if (next) {
+                                  void setDisabled(customer, false);
+                                } else {
+                                  setDisableTarget(customer);
+                                }
+                              }}
+                              aria-label={`قطع یا فعال‌سازی دسترسی ${customer.firstName} ${customer.lastName}`}
+                            />
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <span className="text-muted-foreground text-xs">
+                  صفحه {toFaDigits(currentPage)} از {toFaDigits(totalPages)} • مجموع {toFaDigits(total)} مشتری
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="size-9"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
+                    aria-label="صفحه بعد"
+                  >
+                    <ChevronLeft aria-hidden="true" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="size-9"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage((p) => Math.max(p - 1, 1))}
+                    aria-label="صفحه قبلی"
+                  >
+                    <ChevronRight aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Confirm dialog for disabling access */}
+      <AlertDialog
+        open={!!disableTarget}
+        onOpenChange={(open) => {
+          if (!open) setDisableTarget(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>قطع دسترسی مشتری</AlertDialogTitle>
+            <AlertDialogDescription>
+              با غیرفعال‌سازی، دسترسی مشتری فوراً قطع می‌شود و همه نشست‌های فعال او بسته خواهند شد.
+              آیا از قطع دسترسی «{disableTarget?.firstName} {disableTarget?.lastName}» مطمئن هستید؟
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>انصراف</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={() => {
+                if (disableTarget) void setDisabled(disableTarget, true);
+                setDisableTarget(null);
+              }}
+            >
+              قطع دسترسی
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Customer details */}
+      <Dialog
+        open={!!detailCustomer}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDetailCustomer(null);
+            setDetail(null);
+          }
+        }}
+      >
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader className="text-right">
+            <DialogTitle>
+              {detailCustomer ? `${detailCustomer.firstName} ${detailCustomer.lastName}` : "جزئیات مشتری"}
+            </DialogTitle>
+            <DialogDescription>پروفایل مشتری و فعالیت‌های اخیر او</DialogDescription>
+          </DialogHeader>
+
+          {detailLoading ? (
+            <div className="flex items-center justify-center py-10" aria-busy="true">
+              <Loader2 className="text-muted-foreground size-6 animate-spin" aria-hidden="true" />
+            </div>
+          ) : detail ? (
+            <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 gap-3 rounded-lg border p-4 sm:grid-cols-2">
+                <div>
+                  <span className="text-muted-foreground block text-xs">نام و نام خانوادگی</span>
+                  <span className="text-sm font-medium">
+                    {detail.firstName} {detail.lastName}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-xs">شماره موبایل</span>
+                  <span dir="ltr" className="inline-block text-sm font-medium tabular-nums">
+                    {detail.phone}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-xs">تاریخ عضویت</span>
+                  <span className="text-sm">{faDate(detail.createdAt)}</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-xs">وضعیت حساب</span>
+                  <span className="mt-1 block">
+                    {detail.isDisabled ? (
+                      <Badge className="border-transparent bg-brand-red-soft text-red-700">غیرفعال</Badge>
+                    ) : (
+                      <Badge className="border-transparent bg-emerald-50 text-emerald-700">فعال</Badge>
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div className="flex flex-col items-center gap-1 rounded-lg bg-muted p-3 text-center">
+                  <Heart className="text-brand-red size-4" aria-hidden="true" />
+                  <span className="text-lg font-bold">{toFaDigits(detail._count.favorites)}</span>
+                  <span className="text-muted-foreground text-xs">علاقه‌مندی‌ها</span>
+                </div>
+                <div className="flex flex-col items-center gap-1 rounded-lg bg-muted p-3 text-center">
+                  <ClipboardList className="text-brand-red size-4" aria-hidden="true" />
+                  <span className="text-lg font-bold">{toFaDigits(detail._count.inquiries)}</span>
+                  <span className="text-muted-foreground text-xs">استعلام خرید</span>
+                </div>
+                <div className="flex flex-col items-center gap-1 rounded-lg bg-muted p-3 text-center">
+                  <MessageSquareText className="text-brand-red size-4" aria-hidden="true" />
+                  <span className="text-lg font-bold">{toFaDigits(detail._count.contactRequests)}</span>
+                  <span className="text-muted-foreground text-xs">درخواست تماس</span>
+                </div>
+              </div>
+
+              <Separator />
+
+              <section aria-label="استعلام‌های خرید مشتری">
+                <h3 className="mb-2 text-sm font-semibold">استعلام‌های خرید</h3>
+                {detail.inquiries.length === 0 ? (
+                  <p className="text-muted-foreground text-xs">استعلام خریدی ثبت نشده است</p>
+                ) : (
+                  <div className={`rounded-lg border ${scrollClass}`}>
+                    {detail.inquiries.map((inquiry) => {
+                      const status = statusInfo(inquiry.status);
+                      return (
+                        <div
+                          key={inquiry.id}
+                          className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 last:border-b-0"
+                        >
+                          <span dir="ltr" className="text-sm font-bold">
+                            {inquiry.code}
+                          </span>
+                          <Badge variant="secondary" className={`border-transparent ${status.className}`}>
+                            {status.label}
+                          </Badge>
+                          <span className="text-muted-foreground text-xs">{faDateTime(inquiry.createdAt)}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
+              <section aria-label="درخواست‌های تماس مشتری">
+                <h3 className="mb-2 text-sm font-semibold">درخواست‌های تماس</h3>
+                {detail.contactRequests.length === 0 ? (
+                  <p className="text-muted-foreground text-xs">درخواست تماسی ثبت نشده است</p>
+                ) : (
+                  <div className={`rounded-lg border ${scrollClass}`}>
+                    {detail.contactRequests.map((request) => {
+                      const status = statusInfo(request.status);
+                      return (
+                        <div
+                          key={request.id}
+                          className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 last:border-b-0"
+                        >
+                          <span className="line-clamp-1 text-sm font-medium">{request.subject}</span>
+                          <Badge variant="secondary" className={`border-transparent ${status.className}`}>
+                            {status.label}
+                          </Badge>
+                          <span className="text-muted-foreground text-xs">{faDateTime(request.createdAt)}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            </div>
+          ) : (
+            <p className="text-muted-foreground py-6 text-center text-sm">
+              اطلاعات مشتری در دسترس نیست
+            </p>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
