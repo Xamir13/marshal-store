@@ -6,7 +6,12 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 
-export const metadata: Metadata = { title: "پیشنهادهای ویژه" };
+export const metadata: Metadata = {
+  title: "پیشنهادهای ویژه",
+  description:
+    "محصولات منتخب و پیشنهادهای ویژه فروشگاه مارشال را ببینید؛ برای آگاهی از قیمت، موجودی و شرایط فروش با کارشناسان فروش تماس بگیرید.",
+  alternates: { canonical: "/offers" },
+};
 
 export default async function OffersPage({
   searchParams,
