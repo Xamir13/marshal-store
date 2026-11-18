@@ -32,6 +32,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/site-url";
 
 async function getProduct(slug: string) {
   return db.product.findUnique({
@@ -52,12 +53,45 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = await db.product.findUnique({
     where: { slug },
-    select: { title: true, shortDescription: true, description: true, isActive: true },
+    select: {
+      slug: true,
+      title: true,
+      shortDescription: true,
+      description: true,
+      mainImage: true,
+      isActive: true,
+    },
   });
-  if (!product || !product.isActive) return { title: "محصول یافت نشد" };
-  const description =
-    product.shortDescription || product.description?.slice(0, 155) || undefined;
-  return { title: product.title, description };
+  if (!product || !product.isActive) {
+    return { title: "محصول یافت نشد", robots: { index: false, follow: true } };
+  }
+
+  const description = (
+    product.shortDescription ||
+    product.description?.replace(/\\s+/g, " ").slice(0, 155) ||
+    `مشاهده مشخصات و تصاویر ${product.title} در فروشگاه مارشال؛ برای استعلام قیمت و موجودی تماس بگیرید.`
+  ).slice(0, 160);
+  const canonical = `/products/${product.slug}`;
+  const socialImage = product.mainImage || "/brand/marshal-og.png";
+
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: `${product.title} | فروشگاه مارشال`,
+      description,
+      url: absoluteUrl(canonical),
+      images: [{ url: socialImage, alt: product.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.title} | فروشگاه مارشال`,
+      description,
+      images: [socialImage],
+    },
+  };
 }
 
 const SCHEMA_AVAILABILITY: Record<string, string> = {
@@ -140,21 +174,23 @@ export default async function ProductDetailPage({
 
   const relatedProducts = related.map(toCardData);
 
+  const productUrl = absoluteUrl(`/products/${detail.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${productUrl}#product`,
+    url: productUrl,
     name: detail.title,
     description: detail.shortDescription || detail.description || undefined,
-    image: images.length > 0 ? images : undefined,
+    image:
+      images.length > 0
+        ? images.map((image) =>
+            image.startsWith("http") ? image : absoluteUrl(image)
+          )
+        : undefined,
     brand: detail.brandTitle ? { "@type": "Brand", name: detail.brandTitle } : undefined,
     category: detail.categoryTitle || undefined,
-    offers: {
-      "@type": "Offer",
-      availability:
-        SCHEMA_AVAILABILITY[detail.availability] ?? SCHEMA_AVAILABILITY.IN_STOCK,
-      url: `/products/${detail.slug}`,
-      priceCurrency: "IRR",
-    },
+    // The store confirms prices by phone; do not publish fabricated Offer/price data.
   };
 
   return (
