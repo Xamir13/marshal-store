@@ -4,11 +4,11 @@ import Image from "next/image";
 export function WebsiteBrandIcon({ className }: { className?: string }) {
   return (
     <Image
-      src="/brand/marshal-logo-icon.png"
+      src="/brand/icon-192.png"
       alt=""
       aria-hidden
-      width={24}
-      height={24}
+      width={192}
+      height={192}
       sizes="24px"
       className={className ?? "size-5 object-contain"}
     />
