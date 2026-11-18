@@ -69,7 +69,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                   {/* Mobile image (falls back to the main image) */}
                   <Image
                     src={slide.mobileImageUrl || slide.imageUrl}
-                    alt={slide.title}
+                    alt={slide.id === "fallback" ? "آشپزخانه مدرن با لوازم خانگی استیل" : slide.title}
                     fill
                     priority={index === 0}
                     sizes="100vw"
@@ -78,7 +78,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                   {/* Desktop image */}
                   <Image
                     src={slide.imageUrl}
-                    alt={slide.title}
+                    alt={slide.id === "fallback" ? "آشپزخانه مدرن با لوازم خانگی استیل" : slide.title}
                     fill
                     priority={index === 0}
                     sizes="(max-width: 1280px) 100vw, 1280px"
