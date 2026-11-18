@@ -6,7 +6,12 @@ import { ContactDialog } from "@/components/site/floating-contact";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-export const metadata: Metadata = { title: "درباره ما" };
+export const metadata: Metadata = {
+  title: "درباره فروشگاه مارشال",
+  description:
+    "با فروشگاه مارشال، خدمات، رویکرد فروش و راه‌های دریافت مشاوره و استعلام قیمت لوازم خانگی و الکترونیکی آشنا شوید.",
+  alternates: { canonical: "/about" },
+};
 
 const FALLBACK_ABOUT =
   "فروشگاه مارشال فروشنده لوازم خانگی و کالاهای الکترونیک است؛ هدف ما انتخاب آسان، اطلاعات شفاف و پاسخ‌گویی سریع به شماست.";
