@@ -12,7 +12,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SortSelect } from "./sort-select";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "محصولات" };
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Params>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const hasRefinements = Boolean(
+    sp.q?.trim() || sp.category || sp.brand || sp.flag || sp.sort || (sp.page && sp.page !== "1")
+  );
+
+  return {
+    title: "محصولات لوازم خانگی و الکترونیکی",
+    description:
+      "فهرست محصولات فروشگاه مارشال را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
+    alternates: { canonical: "/products" },
+    ...(hasRefinements ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 const VALID_FLAGS: ProductFlag[] = [
   "featured",
