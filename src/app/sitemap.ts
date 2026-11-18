@@ -1,81 +1,92 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+const SITE_URL = getSiteUrl();
 
 const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
-  { path: "/products", priority: 0.7 },
-  { path: "/categories", priority: 0.7 },
-  { path: "/brands", priority: 0.7 },
-  { path: "/offers", priority: 0.7 },
+  { path: "/products", priority: 0.9 },
+  { path: "/categories", priority: 0.85 },
+  { path: "/brands", priority: 0.75 },
+  { path: "/offers", priority: 0.75 },
   { path: "/best-sellers", priority: 0.7 },
   { path: "/new-arrivals", priority: 0.7 },
   { path: "/daily-deals", priority: 0.7 },
-  { path: "/buying-guide", priority: 0.7 },
-  { path: "/about", priority: 0.7 },
-  { path: "/contact", priority: 0.7 },
-  { path: "/login", priority: 0.7 },
-  { path: "/register", priority: 0.7 },
+  { path: "/buying-guide", priority: 0.85 },
+  { path: "/about", priority: 0.5 },
+  { path: "/contact", priority: 0.5 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
+  // Never publish localhost or a preview URL as the production sitemap origin.
+  if (!SITE_URL) return [];
 
   const entries: MetadataRoute.Sitemap = STATIC_ROUTES.map(({ path, priority }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified,
-    changeFrequency: "weekly",
+    url: `${SITE_URL}${path}`,
+    changeFrequency: path === "" ? "daily" : "weekly",
     priority,
   }));
 
   try {
     const [products, categories, brands, guides] = await Promise.all([
-      db.product.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-      db.category.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-      db.brand.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-      db.buyingGuide.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
+      db.product.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      db.category.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      db.brand.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      db.buyingGuide.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
     ]);
 
     products.forEach((product) => {
       entries.push({
-        url: `${BASE_URL}/products/${product.slug}`,
+        url: `${SITE_URL}/products/${product.slug}`,
         lastModified: product.updatedAt,
         changeFrequency: "weekly",
-        priority: 0.6,
+        priority: 0.65,
       });
     });
 
     categories.forEach((category) => {
       entries.push({
-        url: `${BASE_URL}/categories/${category.slug}`,
+        url: `${SITE_URL}/categories/${category.slug}`,
         lastModified: category.updatedAt,
         changeFrequency: "weekly",
-        priority: 0.6,
+        priority: 0.65,
       });
     });
 
     brands.forEach((brand) => {
       entries.push({
-        url: `${BASE_URL}/brands/${brand.slug}`,
+        url: `${SITE_URL}/brands/${brand.slug}`,
         lastModified: brand.updatedAt,
         changeFrequency: "weekly",
-        priority: 0.6,
+        priority: 0.55,
       });
     });
 
     guides.forEach((guide) => {
       entries.push({
-        url: `${BASE_URL}/buying-guide/${guide.slug}`,
+        url: `${SITE_URL}/buying-guide/${guide.slug}`,
         lastModified: guide.updatedAt,
         changeFrequency: "monthly",
-        priority: 0.6,
+        priority: 0.7,
       });
     });
   } catch {
-    // Database unavailable: sitemap falls back to static routes only.
+    // Keep the public static routes available if the database is temporarily down.
   }
 
   return entries;
