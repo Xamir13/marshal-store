@@ -6,7 +6,12 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 
-export const metadata: Metadata = { title: "جدیدترین محصولات" };
+export const metadata: Metadata = {
+  title: "جدیدترین محصولات",
+  description:
+    "تازه‌ترین لوازم خانگی و کالاهای الکترونیکی اضافه‌شده به فروشگاه مارشال را ببینید؛ برای استعلام قیمت و موجودی تماس بگیرید.",
+  alternates: { canonical: "/new-arrivals" },
+};
 
 export default async function NewArrivalsPage({
   searchParams,
