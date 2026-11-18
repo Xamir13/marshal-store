@@ -13,6 +13,7 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 import { cn } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/site-url";
 
 const VALID_SORTS = ["newest", "oldest", "title", "popular"] as const;
 type SortKey = (typeof VALID_SORTS)[number];
@@ -39,11 +40,31 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = await getCategory(slug);
   if (!category) return { title: "دسته‌بندی یافت نشد" };
+  const title = `${category.title} — خرید با استعلام قیمت`;
+  const description = (
+    category.description ||
+    `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
+  ).slice(0, 160);
+  const canonical = `/categories/${category.slug}`;
+  const socialImage = category.image || "/brand/marshal-og.png";
+
   return {
-    title: `${category.title} — خرید با استعلام قیمت`,
-    description:
-      category.description ||
-      `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`,
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: `${title} | فروشگاه مارشال`,
+      description,
+      url: absoluteUrl(canonical),
+      images: [{ url: socialImage, alt: category.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | فروشگاه مارشال`,
+      description,
+      images: [socialImage],
+    },
   };
 }
 
