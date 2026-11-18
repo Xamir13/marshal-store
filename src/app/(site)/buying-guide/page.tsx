@@ -51,7 +51,7 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<Params>;
 }): Promise<Metadata> {
-  const { q, cat } = parseParams(await searchParams);
+  const { q, cat, page } = parseParams(await searchParams);
   let title = "راهنمای خرید";
   let description =
     "مقالات و راهنماهای کاربردی برای انتخاب لوازم خانگی؛ از یخچال و لباسشویی تا کولر و تلویزیون، پیش از خرید بخوانید.";
@@ -64,10 +64,11 @@ export async function generateMetadata({
     description = `نتایج جستجوی «${q}» میان راهنماهای خرید لوازم خانگی.`;
   }
   const hasRefinements = Boolean(q || cat);
+  const canonical = `/buying-guide${!hasRefinements && page > 1 ? `?page=${page}` : ""}`;
   return {
     title,
     description,
-    alternates: { canonical: "/buying-guide" },
+    alternates: { canonical },
     ...(hasRefinements ? { robots: { index: false, follow: true } } : {}),
   };
 }
