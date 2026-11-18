@@ -11,6 +11,7 @@ const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   whatsapp: MessageCircle,
   aparat: PlayCircle,
   website: WebsiteBrandIcon,
+  site: WebsiteBrandIcon,
   email: Mail,
 };
 
