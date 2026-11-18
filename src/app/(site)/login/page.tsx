@@ -2,7 +2,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Logo } from "@/components/site/logo";
 import { LoginForm } from "@/components/auth/login-form";
 
-export const metadata = { title: "ورود به حساب" };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "ورود به حساب",
+  robots: { index: false, follow: true },
+};
 
 export default async function LoginPage({
   searchParams,

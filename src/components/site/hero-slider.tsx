@@ -22,8 +22,12 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
             subtitle: "انتخاب آسودگی برای خانه شما",
             description:
               "مجموعه‌ای کامل از کالاهای الکترونیک و لوازم خانگی؛ برای استعلام قیمت با ما تماس بگیرید.",
-            imageUrl: "",
-            mobileImageUrl: null,
+            // Editorial kitchen photo from Clay Banks on Unsplash.
+            // The source page lists it as free to use under the Unsplash License.
+            imageUrl:
+              "https://images.unsplash.com/photo-1770063817031-f3b98dff347f?auto=format&fit=crop&w=1800&q=85",
+            mobileImageUrl:
+              "https://images.unsplash.com/photo-1770063817031-f3b98dff347f?auto=format&fit=crop&w=900&q=80",
             linkUrl: "/products",
             buttonText: "مشاهده محصولات",
           },
@@ -65,7 +69,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                   {/* Mobile image (falls back to the main image) */}
                   <Image
                     src={slide.mobileImageUrl || slide.imageUrl}
-                    alt={slide.title}
+                    alt={slide.id === "fallback" ? "آشپزخانه مدرن با لوازم خانگی استیل" : slide.title}
                     fill
                     priority={index === 0}
                     sizes="100vw"
@@ -74,7 +78,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                   {/* Desktop image */}
                   <Image
                     src={slide.imageUrl}
-                    alt={slide.title}
+                    alt={slide.id === "fallback" ? "آشپزخانه مدرن با لوازم خانگی استیل" : slide.title}
                     fill
                     priority={index === 0}
                     sizes="(max-width: 1280px) 100vw, 1280px"
@@ -88,6 +92,17 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                 className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent"
                 aria-hidden
               />
+              {slide.id === "fallback" && (
+                <a
+                  href="https://unsplash.com/photos/modern-kitchen-with-stainless-steel-appliances-and-white-cabinets-j1XuL3mwi8U"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-2 start-3 z-10 text-[10px] text-white/80 underline underline-offset-2"
+                  aria-label="اعتبار عکس پس‌زمینه: Clay Banks در Unsplash"
+                >
+                  عکس: Clay Banks / Unsplash
+                </a>
+              )}
               <div className="absolute inset-0 flex flex-col justify-center gap-2 p-6 sm:p-10 lg:p-14">
                 {slide.subtitle && (
                   <p className="text-sm font-bold text-brand-red sm:text-lg">{slide.subtitle}</p>

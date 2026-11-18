@@ -7,6 +7,7 @@ import { faDate, toFaDigits } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GuideCard, type GuideSummary } from "@/components/site/guide-card";
+import { absoluteUrl } from "@/lib/site-url";
 
 /** Splits raw content into renderable blocks (headings, lists, paragraphs). */
 type Block =
@@ -149,7 +150,27 @@ export async function generateMetadata({
         .map((k) => k.trim())
         .filter(Boolean)
     : undefined;
-  return { title: guide.title, description, keywords };
+  const canonical = `/buying-guide/${guide.slug}`;
+  const socialDescription = description.slice(0, 160);
+  return {
+    title: guide.title,
+    description: socialDescription,
+    keywords,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      title: `${guide.title} | راهنمای خرید مارشال`,
+      description: socialDescription,
+      url: absoluteUrl(canonical),
+      images: ["/brand/marshal-og.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: socialDescription,
+      images: ["/brand/marshal-og.png"],
+    },
+  };
 }
 
 export default async function BuyingGuideDetailPage({

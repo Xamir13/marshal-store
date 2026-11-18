@@ -170,7 +170,9 @@ or `prisma db push --accept-data-loss` against the production database.
 | `ADMIN_PASSWORD` | Unique initial admin password, at least 12 characters. Must be changed on first login. |
 | `SEED_DEMO_CUSTOMER` | Optional; set to `true` only when a demo customer is intentionally required in production. |
 | `COOKIE_SECURE` | Keep `true` on HTTPS deployments. |
-| `NEXT_PUBLIC_APP_URL` | Canonical public URL used for metadata and sitemap. |
+| `NEXT_PUBLIC_APP_URL` | Canonical public HTTPS origin used for metadata, canonical links, robots.txt, and sitemap.xml. |
+
+For production, set `NEXT_PUBLIC_APP_URL` to the site's primary HTTPS domain (for example, `https://shop.example.com`, without a path). If it is not set on Vercel, the app falls back to Vercel's production URL environment variable and then the deployment URL. On other production hosts, set this variable explicitly so canonical URLs and the sitemap never point to localhost.
 
 The app also recognizes legacy Vercel/Neon variable names (`POSTGRES_URL_NON_POOLING`,
 `POSTGRES_URL`, `POSTGRES_PRISMA_URL`, and `PRISMA_DATABASE_URL`) as fallbacks. For a

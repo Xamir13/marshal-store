@@ -9,6 +9,7 @@ import { BrandLogoTile } from "@/components/site/brand-directory";
 import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
+import { absoluteUrl } from "@/lib/site-url";
 
 const VALID_SORTS = ["newest", "oldest", "title", "popular"] as const;
 type SortKey = (typeof VALID_SORTS)[number];
@@ -19,17 +20,42 @@ async function getBrand(slug: string) {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string; sort?: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const page = Math.max(1, Number(sp.page) || 1);
+  const hasSort = Boolean(sp.sort && sp.sort !== "newest");
   const brand = await getBrand(slug);
   if (!brand) return { title: "برند یافت نشد" };
+  const title = `${brand.title} — محصولات با استعلام قیمت`;
+  const description = (
+    brand.description ||
+    `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
+  ).slice(0, 160);
+  const canonical = hasSort ? `/brands/${brand.slug}` : `/brands/${brand.slug}${page > 1 ? `?page=${page}` : ""}`;
+  const socialImage = brand.logo || "/brand/marshal-og.png";
+
   return {
-    title: `${brand.title} — محصولات با استعلام قیمت`,
-    description:
-      brand.description ||
-      `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`,
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: `${title} | فروشگاه مارشال`,
+      description,
+      url: absoluteUrl(canonical),
+      images: [{ url: socialImage, alt: `برند ${brand.title}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | فروشگاه مارشال`,
+      description,
+      images: [socialImage],
+    },
+    ...(hasSort ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

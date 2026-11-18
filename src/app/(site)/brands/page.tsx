@@ -6,7 +6,8 @@ import { EmptyState } from "@/components/shop/empty-state";
 export const metadata: Metadata = {
   title: "برندها",
   description:
-    "برندهای مطرح لوازم خانگی در فروشگاه مارشال؛ از برندهای ایرانی مانند اسنوا و پارس خزر تا برندهای جهانی مانند سامسونگ و بوش.",
+    "برندهای لوازم خانگی و الکترونیکی موجود در فروشگاه مارشال را بررسی کنید؛ محصولات هر برند و اطلاعات خرید را یک‌جا ببینید.",
+  alternates: { canonical: "/brands" },
 };
 
 export default async function BrandsPage() {

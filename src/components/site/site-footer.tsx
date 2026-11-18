@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, PhoneCall, PlayCircle, Send } from "lucide-react";
-import { Instagram, MessageCircle, Globe } from "lucide-react";
+import { Instagram, MessageCircle, Store } from "lucide-react";
+import { WebsiteBrandIcon } from "@/components/site/website-brand-icon";
 import { Logo } from "@/components/site/logo";
 import { getSiteSettings, getSocialLinks } from "@/lib/settings";
 
@@ -9,7 +10,8 @@ const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   telegram: Send,
   whatsapp: MessageCircle,
   aparat: PlayCircle,
-  website: Globe,
+  website: WebsiteBrandIcon,
+  site: WebsiteBrandIcon,
   email: Mail,
 };
 
@@ -70,7 +72,7 @@ export async function SiteFooter() {
           {social.length > 0 ? (
             <ul className="flex flex-wrap gap-2">
               {social.map((link) => {
-                const Icon = SOCIAL_ICONS[link.icon ?? ""] ?? SOCIAL_ICONS[link.platform] ?? Globe;
+                const Icon = SOCIAL_ICONS[link.icon ?? ""] ?? SOCIAL_ICONS[link.platform] ?? Store;
                 return (
                   <li key={link.id}>
                     <a

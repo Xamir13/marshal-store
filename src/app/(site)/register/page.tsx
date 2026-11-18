@@ -2,7 +2,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Logo } from "@/components/site/logo";
 import { RegisterForm } from "@/components/auth/register-form";
 
-export const metadata = { title: "ثبت‌نام مشتری" };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "ثبت‌نام مشتری",
+  robots: { index: false, follow: true },
+};
 
 export default async function RegisterPage({
   searchParams,
