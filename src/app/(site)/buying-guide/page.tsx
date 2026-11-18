@@ -63,7 +63,13 @@ export async function generateMetadata({
     title = `جستجوی «${q}» در راهنمای خرید`;
     description = `نتایج جستجوی «${q}» میان راهنماهای خرید لوازم خانگی.`;
   }
-  return { title, description };
+  const hasRefinements = Boolean(q || cat);
+  return {
+    title,
+    description,
+    alternates: { canonical: "/buying-guide" },
+    ...(hasRefinements ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function BuyingGuidePage({
