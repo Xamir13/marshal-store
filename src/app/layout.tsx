@@ -1,40 +1,65 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { getSiteUrl } from "@/lib/site-url";
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  applicationName: "فروشگاه مارشال",
   title: {
-    default: "مارشال | فروشگاه لوازم خانگی و الکترونیک",
+    default: "مارشال | خرید لوازم خانگی و لوازم الکترونیکی",
     template: "%s | فروشگاه مارشال",
   },
   description:
-    "فروشگاه مارشال؛ مرجع خرید لوازم خانگی و الکترونیک با راهنمای خرید تخصصی، استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
+    "در فروشگاه مارشال انواع لوازم خانگی و کالاهای الکترونیکی را بررسی و مقایسه کنید؛ راهنمای خرید تخصصی بخوانید و برای اطلاع از قیمت و موجودی با فروشگاه تماس بگیرید.",
   keywords: [
+    "فروشگاه مارشال",
     "مارشال",
     "لوازم خانگی",
-    "کالای الکترونیک",
     "خرید لوازم خانگی",
-    "فروشگاه مارشال",
+    "لوازم برقی",
+    "لوازم آشپزخانه",
+    "کالای الکترونیکی",
+    "راهنمای خرید لوازم خانگی",
+    "استعلام قیمت لوازم خانگی",
   ],
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    url: appUrl,
+    ...(siteUrl ? { url: siteUrl } : {}),
     siteName: "فروشگاه مارشال",
-    title: "مارشال | فروشگاه لوازم خانگی و الکترونیک",
+    title: "مارشال | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
-      "مرجع خرید لوازم خانگی و الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
-    images: [{ url: "/brand/marshal-og.png", width: 1200, height: 630, alt: "فروشگاه مارشال" }],
+      "بررسی محصولات، مقایسه کالاها و مطالعه راهنمای خرید لوازم خانگی و الکترونیکی؛ استعلام قیمت و موجودی از فروشگاه مارشال.",
+    images: [
+      {
+        url: "/brand/marshal-og.png",
+        width: 1200,
+        height: 630,
+        alt: "فروشگاه مارشال؛ لوازم خانگی و الکترونیکی",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "مارشال | فروشگاه لوازم خانگی و الکترونیک",
+    title: "مارشال | فروشگاه لوازم خانگی و لوازم الکترونیکی",
+    description:
+      "بررسی محصولات و راهنمای خرید لوازم خانگی؛ استعلام قیمت و موجودی از فروشگاه مارشال.",
     images: ["/brand/marshal-og.png"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/brand/icon-48.png", type: "image/png", sizes: "48x48" },
