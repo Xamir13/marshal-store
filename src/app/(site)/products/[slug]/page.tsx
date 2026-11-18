@@ -68,7 +68,7 @@ export async function generateMetadata({
 
   const description = (
     product.shortDescription ||
-    product.description?.replace(/\\s+/g, " ").slice(0, 155) ||
+    product.description?.replace(/\s+/g, " ").slice(0, 155) ||
     `مشاهده مشخصات و تصاویر ${product.title} در فروشگاه مارشال؛ برای استعلام قیمت و موجودی تماس بگیرید.`
   ).slice(0, 160);
   const canonical = `/products/${product.slug}`;
