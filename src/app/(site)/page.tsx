@@ -57,7 +57,7 @@ const websiteJsonLd = {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: absoluteUrl("/products?q={search_term_string}"),
+      urlTemplate: `${absoluteUrl("/products?q=")}{search_term_string}`,
     },
     "query-input": "required name=search_term_string",
   },
