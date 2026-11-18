@@ -35,11 +35,9 @@ export function getSiteUrl(): string {
 
 export function absoluteUrl(path: string): string {
   const origin = getSiteUrl();
-  if (!origin) {
-    throw new Error(
-      "Missing public site URL. Set NEXT_PUBLIC_APP_URL to the canonical HTTPS origin."
-    );
-  }
+  // When running outside Vercel, set NEXT_PUBLIC_APP_URL in production.
+  // Without it, keep paths relative rather than emitting localhost as canonical.
+  if (!origin) return path.startsWith("/") ? path : `/${path}`;
 
   return new URL(path.startsWith("/") ? path : `/${path}`, origin).toString();
 }
