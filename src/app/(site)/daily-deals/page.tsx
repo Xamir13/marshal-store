@@ -6,12 +6,22 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 
-export const metadata: Metadata = {
-  title: "پیشنهادهای شگفت‌انگیز",
-  description:
-    "پیشنهادهای شگفت‌انگیز و محصولات منتخب فروشگاه مارشال را دنبال کنید؛ شرایط، قیمت و موجودی هر کالا را تلفنی استعلام بگیرید.",
-  alternates: { canonical: "/daily-deals" },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+
+  return {
+    title: "پیشنهادهای شگفت‌انگیز",
+    description: "پیشنهادهای شگفت‌انگیز و محصولات منتخب فروشگاه مارشال را دنبال کنید؛ شرایط، قیمت و موجودی هر کالا را تلفنی استعلام بگیرید.",
+    alternates: {
+      canonical: page > 1 ? `/daily-deals?page=${page}` : "/daily-deals",
+    },
+  };
+}
 
 export default async function DailyDealsPage({
   searchParams,
