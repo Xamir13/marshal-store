@@ -6,7 +6,12 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 
-export const metadata: Metadata = { title: "پرفروش‌ترین‌ها" };
+export const metadata: Metadata = {
+  title: "پرفروش‌ترین لوازم خانگی",
+  description:
+    "محصولات پرفروش فروشگاه مارشال را بررسی کنید و با دیدن مشخصات و ویژگی‌ها، انتخاب مناسب‌تری برای خانه داشته باشید.",
+  alternates: { canonical: "/best-sellers" },
+};
 
 export default async function BestSellersPage({
   searchParams,
