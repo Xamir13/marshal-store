@@ -34,10 +34,14 @@ async function getCategory(slug: string) {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string; sort?: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const page = Math.max(1, Number(sp.page) || 1);
+  const hasSort = Boolean(sp.sort && sp.sort !== "newest");
   const category = await getCategory(slug);
   if (!category) return { title: "دسته‌بندی یافت نشد" };
   const title = `${category.title} — خرید با استعلام قیمت`;
@@ -45,7 +49,7 @@ export async function generateMetadata({
     category.description ||
     `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
-  const canonical = `/categories/${category.slug}`;
+  const canonical = hasSort ? `/categories/${category.slug}` : `/categories/${category.slug}${page > 1 ? `?page=${page}` : ""}`;
   const socialImage = category.image || "/brand/marshal-og.png";
 
   return {
@@ -65,6 +69,7 @@ export async function generateMetadata({
       description,
       images: [socialImage],
     },
+    ...(hasSort ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
