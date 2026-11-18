@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   AtSign,
   ChevronLeft,
-  Globe,
+  Store,
   Instagram,
   Mail,
   MapPin,
@@ -19,8 +19,14 @@ import { ContactDialog } from "@/components/site/floating-contact";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { WebsiteBrandIcon } from "@/components/site/website-brand-icon";
 
-export const metadata: Metadata = { title: "تماس با ما" };
+export const metadata: Metadata = {
+  title: "تماس با ما",
+  description:
+    "راه‌های ارتباط با فروشگاه مارشال برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها.",
+  alternates: { canonical: "/contact" },
+};
 
 const PLATFORM_ICONS: Record<string, LucideIcon> = {
   instagram: Instagram,
@@ -28,8 +34,6 @@ const PLATFORM_ICONS: Record<string, LucideIcon> = {
   whatsapp: MessageCircle,
   aparat: PlayCircle,
   eitaa: Send,
-  website: Globe,
-  site: Globe,
 };
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -43,7 +47,7 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 function platformIcon(platform: string): LucideIcon {
-  return PLATFORM_ICONS[platform.trim().toLowerCase()] ?? Globe;
+  return PLATFORM_ICONS[platform.trim().toLowerCase()] ?? Store;
 }
 
 function platformLabel(platform: string): string {
@@ -130,6 +134,8 @@ export default async function ContactPage() {
               {socialLinks.length > 0 ? (
                 <ul className="flex flex-wrap gap-2">
                   {socialLinks.map((link) => {
+                    const normalizedPlatform = link.platform.trim().toLowerCase();
+                    const isWebsite = normalizedPlatform === "website" || normalizedPlatform === "site";
                     const Icon = platformIcon(link.platform);
                     const label = platformLabel(link.platform);
                     return (
@@ -141,7 +147,11 @@ export default async function ContactPage() {
                           aria-label={`صفحه ${label} فروشگاه مارشال`}
                           className="flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                         >
-                          <Icon className="size-4 text-primary" aria-hidden />
+                          {isWebsite ? (
+                            <WebsiteBrandIcon className="size-4 object-contain" />
+                          ) : (
+                            <Icon className="size-4 text-primary" aria-hidden />
+                          )}
                           {label}
                         </a>
                       </li>
