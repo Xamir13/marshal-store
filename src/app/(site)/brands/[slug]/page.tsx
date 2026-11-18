@@ -20,10 +20,14 @@ async function getBrand(slug: string) {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string; sort?: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const page = Math.max(1, Number(sp.page) || 1);
+  const hasSort = Boolean(sp.sort && sp.sort !== "newest");
   const brand = await getBrand(slug);
   if (!brand) return { title: "برند یافت نشد" };
   const title = `${brand.title} — محصولات با استعلام قیمت`;
@@ -31,7 +35,7 @@ export async function generateMetadata({
     brand.description ||
     `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
-  const canonical = `/brands/${brand.slug}`;
+  const canonical = hasSort ? `/brands/${brand.slug}` : `/brands/${brand.slug}${page > 1 ? `?page=${page}` : ""}`;
   const socialImage = brand.logo || "/brand/marshal-og.png";
 
   return {
@@ -51,6 +55,7 @@ export async function generateMetadata({
       description,
       images: [socialImage],
     },
+    ...(hasSort ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
