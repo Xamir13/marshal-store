@@ -6,12 +6,22 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 
-export const metadata: Metadata = {
-  title: "جدیدترین محصولات",
-  description:
-    "تازه‌ترین لوازم خانگی و کالاهای الکترونیکی اضافه‌شده به فروشگاه مارشال را ببینید؛ برای استعلام قیمت و موجودی تماس بگیرید.",
-  alternates: { canonical: "/new-arrivals" },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+
+  return {
+    title: "جدیدترین محصولات",
+    description: "تازه‌ترین لوازم خانگی و کالاهای الکترونیکی اضافه‌شده به فروشگاه مارشال را ببینید؛ برای استعلام قیمت و موجودی تماس بگیرید.",
+    alternates: {
+      canonical: page > 1 ? `/new-arrivals?page=${page}` : "/new-arrivals",
+    },
+  };
+}
 
 export default async function NewArrivalsPage({
   searchParams,
