@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 async function getProduct(slug: string) {
   return db.product.findUnique({
@@ -169,12 +170,12 @@ export default async function ProductDetailPage({
   const relatedProducts = related.map(toCardData);
 
   const productUrl = absoluteUrl(`/products/${detail.slug}`);
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const productJsonLd = {
     "@type": "Product",
     "@id": `${productUrl}#product`,
     url: productUrl,
     name: detail.title,
+    model: product.model || undefined,
     description: detail.shortDescription || detail.description || undefined,
     image:
       images.length > 0
@@ -184,14 +185,36 @@ export default async function ProductDetailPage({
         : undefined,
     brand: detail.brandTitle ? { "@type": "Brand", name: detail.brandTitle } : undefined,
     category: detail.categoryTitle || undefined,
+    additionalProperty:
+      detail.specs.length > 0
+        ? detail.specs.map((spec) => ({
+            "@type": "PropertyValue",
+            name: spec.key,
+            value: spec.value,
+          }))
+        : undefined,
     // The store confirms prices by phone; do not publish fabricated Offer/price data.
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      productJsonLd,
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "محصولات", url: absoluteUrl("/products") },
+        ...(detail.categorySlug && detail.categoryTitle
+          ? [{ name: detail.categoryTitle, url: absoluteUrl(`/categories/${detail.categorySlug}`) }]
+          : []),
+        { name: detail.title, url: productUrl },
+      ]),
+    ],
   };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <nav

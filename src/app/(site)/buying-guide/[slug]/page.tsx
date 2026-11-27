@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GuideCard, type GuideSummary } from "@/components/site/guide-card";
 import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 /** Splits raw content into renderable blocks (headings, lists, paragraphs). */
 type Block =
@@ -212,8 +213,39 @@ export default async function BuyingGuideDetailPage({
 
   const blocks = parseContent(guide.content);
 
+  const articleUrl = absoluteUrl(`/buying-guide/${guide.slug}`);
+  const articleKeywords = guide.keywords
+    ? guide.keywords.split(/[,،]/).map((keyword) => keyword.trim()).filter(Boolean)
+    : undefined;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${articleUrl}#article`,
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+        headline: guide.title,
+        description:
+          guide.excerpt?.trim() || guide.content.replace(/\s+/g, " ").slice(0, 160),
+        datePublished: guide.publishedAt.toISOString(),
+        dateModified: guide.updatedAt.toISOString(),
+        inLanguage: "fa-IR",
+        ...(guide.category ? { articleSection: guide.category } : {}),
+        ...(articleKeywords?.length ? { keywords: articleKeywords } : {}),
+        wordCount: guide.content.trim().split(/\s+/).filter(Boolean).length,
+        publisher: { "@id": absoluteUrl("/#organization") },
+      },
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "راهنمای خرید", url: absoluteUrl("/buying-guide") },
+        { name: guide.title, url: articleUrl },
+      ]),
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <nav aria-label="مسیر صفحه" className="mb-5">
         <ol className="flex flex-wrap items-center gap-1.5 text-caption text-muted-foreground">
           <li>

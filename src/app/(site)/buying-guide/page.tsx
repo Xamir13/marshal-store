@@ -11,6 +11,8 @@ import {
   FeaturedGuideCard,
   GuideFilterBar,
 } from "@/components/site/guide-card";
+import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, createItemListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 const PAGE_SIZE = 12;
 
@@ -125,8 +127,36 @@ export default async function BuyingGuidePage({
     .filter(Boolean)
     .join(" ");
 
+  const guideListUrl = absoluteUrl("/buying-guide");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${guideListUrl}#collection`,
+        url: guideListUrl,
+        name: "راهنمای خرید لوازم خانگی | فروشگاه مارشال",
+        description:
+          "مقالات و راهنماهای کاربردی برای انتخاب لوازم خانگی و کالاهای الکترونیکی؛ نکات مهم پیش از خرید را بخوانید.",
+        inLanguage: "fa-IR",
+        mainEntity: createItemListJsonLd(
+          guides.map((guide) => ({
+            name: guide.title,
+            url: absoluteUrl(`/buying-guide/${guide.slug}`),
+            type: "Article" as const,
+          }))
+        ),
+      },
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "راهنمای خرید", url: guideListUrl },
+      ]),
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <header className="mb-8 flex flex-wrap items-center gap-4 rounded-xl border bg-card p-5 sm:p-6">
         <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary shadow-sm">
           <BookOpenCheck className="size-7" aria-hidden />

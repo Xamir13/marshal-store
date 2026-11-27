@@ -2,12 +2,35 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { getSiteUrl } from "@/lib/site-url";
+import { serializeJsonLd } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
+
+const organizationJsonLd = siteUrl
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "فروشگاه مارشال",
+      url: siteUrl,
+      description:
+        "فروشگاه آنلاین مارشال؛ معرفی و بررسی لوازم خانگی و کالاهای الکترونیکی همراه با امکان استعلام قیمت و موجودی.",
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/brand/icon-192.png`,
+        width: 192,
+        height: 192,
+      },
+      image: `${siteUrl}/brand/marshal-og.png`,
+      inLanguage: "fa-IR",
+    }
+  : null;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   applicationName: "فروشگاه مارشال",
+  creator: "فروشگاه مارشال",
+  publisher: "فروشگاه مارشال",
   title: {
     default: "مارشال | خرید لوازم خانگی و لوازم الکترونیکی",
     template: "%s | فروشگاه مارشال",
@@ -85,6 +108,12 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="antialiased bg-background text-foreground">
+        {organizationJsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
+          />
+        ) : null}
         {children}
         <Toaster />
       </body>

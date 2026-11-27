@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SortSelect } from "./sort-select";
 import { cn } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, createItemListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   searchParams,
@@ -90,6 +92,33 @@ export default async function ProductsPage({
     }),
     queryProducts({ q, categorySlug: category, brandSlug: brand, flag, sort, page }),
   ]);
+
+  const catalogueUrl = absoluteUrl("/products");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${catalogueUrl}#collection`,
+        url: catalogueUrl,
+        name: "محصولات لوازم خانگی و الکترونیکی | فروشگاه مارشال",
+        description:
+          "فهرست محصولات فروشگاه مارشال را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
+        inLanguage: "fa-IR",
+        mainEntity: createItemListJsonLd(
+          result.items.map((item) => ({
+            name: item.title,
+            url: absoluteUrl(`/products/${item.slug}`),
+            type: "Product" as const,
+          }))
+        ),
+      },
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "محصولات", url: catalogueUrl },
+      ]),
+    ],
+  };
 
   /** Builds /products hrefs preserving every active filter except overridden keys. */
   const buildHref = (overrides: Record<string, string | null> = {}) => {
@@ -220,6 +249,7 @@ export default async function ProductsPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <header className="mb-6 space-y-3">
         <nav aria-label="مسیر صفحه" className="flex items-center gap-1 text-caption">
           <Link href="/" className="hover:text-primary">

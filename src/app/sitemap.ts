@@ -6,6 +6,15 @@ export const dynamic = "force-dynamic";
 
 const SITE_URL = getSiteUrl();
 
+function toSitemapImageUrl(image?: string | null): string | undefined {
+  if (!image || !SITE_URL) return undefined;
+  try {
+    return new URL(image, SITE_URL).toString();
+  } catch {
+    return undefined;
+  }
+}
+
 const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: "/products", priority: 0.9 },
@@ -34,15 +43,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [products, categories, brands, guides] = await Promise.all([
       db.product.findMany({
         where: { isActive: true },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, mainImage: true },
       }),
       db.category.findMany({
         where: { isActive: true },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, image: true },
       }),
       db.brand.findMany({
         where: { isActive: true },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, logo: true },
       }),
       db.buyingGuide.findMany({
         where: { isActive: true },
@@ -56,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: product.updatedAt,
         changeFrequency: "weekly",
         priority: 0.65,
+        ...(toSitemapImageUrl(product.mainImage) ? { images: [toSitemapImageUrl(product.mainImage)!] } : {}),
       });
     });
 
@@ -65,6 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: category.updatedAt,
         changeFrequency: "weekly",
         priority: 0.65,
+        ...(toSitemapImageUrl(category.image) ? { images: [toSitemapImageUrl(category.image)!] } : {}),
       });
     });
 
@@ -74,6 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: brand.updatedAt,
         changeFrequency: "weekly",
         priority: 0.55,
+        ...(toSitemapImageUrl(brand.logo) ? { images: [toSitemapImageUrl(brand.logo)!] } : {}),
       });
     });
 

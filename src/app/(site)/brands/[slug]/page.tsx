@@ -10,6 +10,7 @@ import { ProductGrid } from "@/components/shop/product-card";
 import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, createItemListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 const VALID_SORTS = ["newest", "oldest", "title", "popular"] as const;
 type SortKey = (typeof VALID_SORTS)[number];
@@ -81,6 +82,35 @@ export default async function BrandPage({
     page,
   });
 
+  const brandUrl = absoluteUrl(`/brands/${brand.slug}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${brandUrl}#collection`,
+        url: brandUrl,
+        name: `${brand.title} | محصولات برند در فروشگاه مارشال`,
+        description:
+          brand.description ||
+          `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`,
+        inLanguage: "fa-IR",
+        mainEntity: createItemListJsonLd(
+          result.items.map((item) => ({
+            name: item.title,
+            url: absoluteUrl(`/products/${item.slug}`),
+            type: "Product" as const,
+          }))
+        ),
+      },
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "برندها", url: absoluteUrl("/brands") },
+        { name: brand.title, url: brandUrl },
+      ]),
+    ],
+  };
+
   const makePageHref = (p: number) => {
     const search = new URLSearchParams();
     if (p > 1) search.set("page", String(p));
@@ -91,6 +121,7 @@ export default async function BrandPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <nav aria-label="مسیر صفحه" className="mb-5 flex flex-wrap items-center gap-1 text-caption">
         <Link href="/" className="hover:text-primary">
           خانه

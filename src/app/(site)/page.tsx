@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { queryProducts } from "@/lib/products";
 import { getQuickLinks } from "@/lib/settings";
 import { absoluteUrl } from "@/lib/site-url";
+import { serializeJsonLd } from "@/lib/seo";
 import { HeroSlider } from "@/components/site/hero-slider";
 import { StoryCircle } from "@/components/site/story-circle";
 import { QuickLinksSection } from "@/components/site/quick-links";
@@ -52,6 +53,7 @@ const websiteJsonLd = {
   "@id": absoluteUrl("/#website"),
   url: absoluteUrl("/"),
   name: "فروشگاه مارشال",
+  publisher: { "@id": absoluteUrl("/#organization") },
   inLanguage: "fa-IR",
   potentialAction: {
     "@type": "SearchAction",
@@ -128,7 +130,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(websiteJsonLd),
         }}
       />
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:space-y-14 sm:py-10">

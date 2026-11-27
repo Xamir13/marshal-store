@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/shop/empty-state";
 import { Pagination } from "@/components/shop/pagination";
 import { cn } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-url";
+import { createBreadcrumbListJsonLd, createItemListJsonLd, serializeJsonLd } from "@/lib/seo";
 
 const VALID_SORTS = ["newest", "oldest", "title", "popular"] as const;
 type SortKey = (typeof VALID_SORTS)[number];
@@ -122,6 +123,39 @@ export default async function CategoryPage({
   const items = products.map((product) => toCardData(product));
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
+  const categoryUrl = absoluteUrl(`/categories/${category.slug}`);
+  const categoryDescription =
+    category.description ||
+    `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${categoryUrl}#collection`,
+        url: categoryUrl,
+        name: `${category.title} | فروشگاه مارشال`,
+        description: categoryDescription,
+        inLanguage: "fa-IR",
+        mainEntity: createItemListJsonLd(
+          items.map((item) => ({
+            name: item.title,
+            url: absoluteUrl(`/products/${item.slug}`),
+            type: "Product" as const,
+          }))
+        ),
+      },
+      createBreadcrumbListJsonLd([
+        { name: "خانه", url: absoluteUrl("/") },
+        { name: "دسته‌بندی‌ها", url: absoluteUrl("/categories") },
+        ...(category.parent
+          ? [{ name: category.parent.title, url: absoluteUrl(`/categories/${category.parent.slug}`) }]
+          : []),
+        { name: category.title, url: categoryUrl },
+      ]),
+    ],
+  };
+
   const makePageHref = (p: number) => {
     const search = new URLSearchParams();
     if (p > 1) search.set("page", String(p));
@@ -132,6 +166,7 @@ export default async function CategoryPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <nav aria-label="مسیر صفحه" className="mb-5 flex flex-wrap items-center gap-1 text-caption">
         <Link href="/" className="hover:text-primary">
           خانه
