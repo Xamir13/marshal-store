@@ -895,3 +895,115 @@
     transition: none;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   MARSHALL homepage quick-link hover microinteractions
+   One-shot hover accents inspired by IconiMotion commerce icons:
+   pop, nudge-up-right, swing, tilt and beat. Kept subtle and motion-safe.
+--------------------------------------------------------------------------- */
+.quick-link-icon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes marshall-quick-link-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.12) rotate(-8deg); }
+  70% { transform: scale(0.98) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes marshall-quick-link-rise {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(1.5px, -1.5px); }
+}
+
+@keyframes marshall-quick-link-swing {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(11deg); }
+  48% { transform: rotate(-7deg); }
+  72% { transform: rotate(3deg); }
+}
+
+@keyframes marshall-quick-link-twinkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  32% { transform: rotate(14deg) scale(1.14); }
+  68% { transform: rotate(-5deg) scale(0.98); }
+}
+
+@keyframes marshall-quick-link-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-12deg); }
+}
+
+@keyframes marshall-quick-link-beat {
+  0%, 100% { transform: scale(1); }
+  22% { transform: scale(1.12); }
+  42% { transform: scale(0.98); }
+  62% { transform: scale(1.06); }
+}
+
+@media (hover: hover) {
+  .quick-link-card:hover .quick-link-icon--flash {
+    animation: marshall-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quick-link-card:hover .quick-link-icon--bestseller {
+    animation: marshall-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quick-link-card:hover .quick-link-icon--offer {
+    transform-origin: 50% 0%;
+    animation: marshall-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quick-link-card:hover .quick-link-icon--new {
+    animation: marshall-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quick-link-card:hover .quick-link-icon--discount {
+    animation: marshall-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quick-link-card:hover .quick-link-icon--popular {
+    animation: marshall-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.quick-link-card:focus-visible .quick-link-icon--flash {
+  animation: marshall-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-link-card:focus-visible .quick-link-icon--bestseller {
+  animation: marshall-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-link-card:focus-visible .quick-link-icon--offer {
+  transform-origin: 50% 0%;
+  animation: marshall-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-link-card:focus-visible .quick-link-icon--new {
+  animation: marshall-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-link-card:focus-visible .quick-link-icon--discount {
+  animation: marshall-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-link-card:focus-visible .quick-link-icon--popular {
+  animation: marshall-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-link-icon,
+  .quick-link-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .quick-link-card:hover {
+    transform: none !important;
+  }
+}
