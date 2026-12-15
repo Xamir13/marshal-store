@@ -37,17 +37,16 @@ export function InitialLoadingScreen() {
           <span className="marshall-dual-ring__glow" />
           <svg
             className="marshall-dual-ring__mark"
-            viewBox="0 0 1345 547"
+            viewBox="0 0 68 37"
             aria-hidden="true"
           >
             <path
               className="marshall-dual-ring__letter"
-              d="M 206 1 L 207 401 L 322 344 L 407 309 L 409 157 L 514 267 L 672 216 L 468 0 Z M 1119 176 L 1016 196 L 918 221 L 918 480 L 1120 480 Z M 1120 1 L 886 1 L 701 207 L 828 174 L 947 149 L 1058 134 L 1120 130 Z M 408 402 L 406 401 L 372 416 L 316 436 L 261 451 L 208 462 L 207 480 L 408 480 Z"
-              fillRule="nonzero"
+              d="M12 7 L21 7 L32 17 L32 18 L25 20 L20 16 L19 17 L19 23 L14 26 L12 26 Z M39 16 L49 7 L59 7 L59 13 L46 14 L45 15 Z M50 20 L53 19 L59 19 L59 31 L58 32 L51 32 L50 31 Z"
             />
             <path
               className="marshall-dual-ring__swoosh"
-              d="M 1342 149 L 1280 141 L 1200 137 L 1115 139 L 1054 144 L 942 160 L 866 175 L 782 195 L 675 225 L 565 260 L 470 294 L 356 340 L 291 370 L 209 411 L 106 470 L 37 516 L 2 544 L 69 507 L 122 485 L 167 471 L 294 441 L 342 426 L 632 305 L 750 262 L 859 227 L 988 192 L 1133 163 L 1242 150 Z"
+              d="M8 32.5 C14 28.5 19 25.5 24 23.2 C29 20.9 31 20.5 34 20 C37 19.5 42.5 17 47 16.5 C52 16 60 14.8 67 15 L67 16 C62 16.1 56 16.7 52 17.2 C48 17.7 41 20 34 23 C27 26 22 30 17 31.7 C13 33.1 10 33.3 8 33.4 Z"
             />
           </svg>
         </div>
