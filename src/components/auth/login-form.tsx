@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { KeyRound, Loader2, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FloatingLabelInput } from "@/components/auth/floating-label-input";
 import { EV_AUTH_UPDATED, dispatchEvent } from "@/lib/events";
 
 function safePath(value?: string | null): string | null {
@@ -65,15 +64,14 @@ export function LoginForm({ next }: { next?: string }) {
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor="login-phone">شماره موبایل</Label>
-        <Input
+        <FloatingLabelInput
           id="login-phone"
+          label="شماره موبایل"
           dir="ltr"
           inputMode="numeric"
           autoComplete="tel"
           value={form.phone}
           onChange={(e) => set("phone", e.target.value)}
-          placeholder="09123456789"
           className="text-left"
           aria-invalid={Boolean(fieldErrors.phone)}
           required
@@ -84,15 +82,14 @@ export function LoginForm({ next }: { next?: string }) {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="login-password">رمز عبور</Label>
-        <Input
+        <FloatingLabelInput
           id="login-password"
+          label="رمز عبور"
           type="password"
           dir="ltr"
           autoComplete="current-password"
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
-          placeholder="••••••••"
           className="text-left"
           aria-invalid={Boolean(fieldErrors.password)}
           required
