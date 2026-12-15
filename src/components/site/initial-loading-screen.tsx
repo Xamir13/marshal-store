@@ -12,8 +12,8 @@ export function InitialLoadingScreen() {
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    const closeTimer = window.setTimeout(() => setClosing(true), 4000);
-    const removeTimer = window.setTimeout(() => setMounted(false), 4450);
+    const closeTimer = window.setTimeout(() => setClosing(true), 3000);
+    const removeTimer = window.setTimeout(() => setMounted(false), 3450);
 
     return () => {
       window.clearTimeout(closeTimer);
