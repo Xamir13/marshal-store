@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CircleCheck, Loader2, ShieldCheck, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FloatingLabelInput } from "@/components/auth/floating-label-input";
 import { EV_AUTH_UPDATED, dispatchEvent } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
@@ -92,12 +91,11 @@ export function RegisterForm({ next }: { next?: string }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="reg-first">نام</Label>
-          <Input
+          <FloatingLabelInput
             id="reg-first"
+            label="نام"
             value={form.firstName}
             onChange={(e) => set("firstName", e.target.value)}
-            placeholder="مثلاً علی"
             aria-invalid={Boolean(fieldErrors.firstName)}
             required
           />
@@ -106,12 +104,11 @@ export function RegisterForm({ next }: { next?: string }) {
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="reg-last">نام خانوادگی</Label>
-          <Input
+          <FloatingLabelInput
             id="reg-last"
+            label="نام خانوادگی"
             value={form.lastName}
             onChange={(e) => set("lastName", e.target.value)}
-            placeholder="مثلاً رضایی"
             aria-invalid={Boolean(fieldErrors.lastName)}
             required
           />
@@ -122,15 +119,14 @@ export function RegisterForm({ next }: { next?: string }) {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="reg-phone">شماره موبایل</Label>
-        <Input
+        <FloatingLabelInput
           id="reg-phone"
+          label="شماره موبایل"
           dir="ltr"
           inputMode="numeric"
           autoComplete="tel"
           value={form.phone}
           onChange={(e) => set("phone", e.target.value)}
-          placeholder="09123456789"
           className="text-left"
           aria-invalid={Boolean(fieldErrors.phone)}
           required
@@ -141,15 +137,14 @@ export function RegisterForm({ next }: { next?: string }) {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="reg-password">رمز عبور</Label>
-        <Input
+        <FloatingLabelInput
           id="reg-password"
+          label="رمز عبور"
           type="password"
           dir="ltr"
           autoComplete="new-password"
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
-          placeholder="••••••••"
           className="text-left"
           aria-invalid={Boolean(fieldErrors.password)}
           required
@@ -199,15 +194,14 @@ export function RegisterForm({ next }: { next?: string }) {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="reg-confirm">تکرار رمز عبور</Label>
-        <Input
+        <FloatingLabelInput
           id="reg-confirm"
+          label="تکرار رمز عبور"
           type="password"
           dir="ltr"
           autoComplete="new-password"
           value={form.confirmPassword}
           onChange={(e) => set("confirmPassword", e.target.value)}
-          placeholder="••••••••"
           className="text-left"
           aria-invalid={Boolean(fieldErrors.confirmPassword) || mismatch}
           required
