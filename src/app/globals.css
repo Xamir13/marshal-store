@@ -408,3 +408,138 @@
     transform: none;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   MARSHALL initial storefront loader — dual aurora half-rings
+   Large outer arc: brand blue. Smaller inner arc: brand red.
+--------------------------------------------------------------------------- */
+.marshall-initial-loader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgb(26 86 219 / 4%), transparent 34%),
+    #fff;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 450ms ease;
+}
+
+.marshall-initial-loader.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.marshall-initial-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.marshall-dual-ring {
+  position: relative;
+  display: grid;
+  width: 9.5rem;
+  height: 9.5rem;
+  place-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.marshall-dual-ring__arc {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness) - 1px),
+    #000 calc(100% - var(--ring-thickness))
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness) - 1px),
+    #000 calc(100% - var(--ring-thickness))
+  );
+  will-change: transform;
+}
+
+.marshall-dual-ring__arc--outer {
+  --ring-thickness: 8px;
+  inset: 0;
+  background-image: conic-gradient(
+    from 0deg,
+    transparent 0deg 90deg,
+    #1a56db 90deg 270deg,
+    transparent 270deg 360deg
+  );
+  filter: drop-shadow(0 0 7px rgb(26 86 219 / 42%));
+  animation: marshall-ring-clockwise 3.6s linear infinite;
+}
+
+.marshall-dual-ring__arc--inner {
+  --ring-thickness: 7px;
+  inset: 1.35rem;
+  background-image: conic-gradient(
+    from 0deg,
+    transparent 0deg 90deg,
+    #dc2626 90deg 270deg,
+    transparent 270deg 360deg
+  );
+  filter: drop-shadow(0 0 7px rgb(220 38 38 / 38%));
+  animation: marshall-ring-clockwise 2.8s linear infinite;
+}
+
+.marshall-dual-ring__glow {
+  position: absolute;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(26 86 219 / 16%) 0%,
+    rgb(220 38 38 / 7%) 48%,
+    transparent 74%
+  );
+  filter: blur(5px);
+}
+
+@keyframes marshall-ring-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.marshall-initial-loader__brand {
+  color: #1c2433;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.marshall-initial-loader__caption {
+  margin: 0;
+  color: #5c6b80;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marshall-dual-ring__arc--outer,
+  .marshall-dual-ring__arc--inner {
+    animation: none;
+  }
+
+  .marshall-initial-loader {
+    transition-duration: 1ms;
+  }
+}
