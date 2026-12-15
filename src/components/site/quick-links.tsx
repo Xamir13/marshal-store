@@ -25,6 +25,17 @@ const ICONS: Record<string, LucideIcon> = {
 
 const PROMO_KEYWORDS = ["offer", "deal", "discount", "percent", "zap"];
 
+function getQuickLinkMotionClass(href: string): string | undefined {
+  if (href.includes("/daily-deals")) return "quick-link-icon--flash";
+  if (href.includes("/best-sellers")) return "quick-link-icon--bestseller";
+  if (href.includes("/offers")) return "quick-link-icon--offer";
+  if (href.includes("/new-arrivals")) return "quick-link-icon--new";
+  if (href.includes("flag=discount")) return "quick-link-icon--discount";
+  if (href.includes("flag=popular")) return "quick-link-icon--popular";
+  return undefined;
+}
+
+
 export function QuickLinksSection({ links }: { links: QuickLink[] }) {
   if (links.length === 0) return null;
 
@@ -39,7 +50,7 @@ export function QuickLinksSection({ links }: { links: QuickLink[] }) {
             <Link
               key={`${link.title}-${link.href}`}
               href={link.href}
-              className="group flex touch-manipulation flex-col items-center gap-1.5 rounded-xl border bg-card p-2 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md sm:gap-2 sm:p-3"
+              className="quick-link-card group flex touch-manipulation flex-col items-center gap-1.5 rounded-xl border bg-card p-2 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md sm:gap-2 sm:p-3"
             >
               <span
                 className={cn(
@@ -49,7 +60,7 @@ export function QuickLinksSection({ links }: { links: QuickLink[] }) {
                     : "bg-brand-blue-soft text-primary group-hover:bg-primary group-hover:text-white"
                 )}
               >
-                <Icon className="size-4.5 sm:size-5" aria-hidden />
+                <Icon className={cn("quick-link-icon size-4.5 sm:size-5", getQuickLinkMotionClass(link.href))} aria-hidden />
               </span>
               <span className="text-[11px] font-bold leading-4 sm:text-xs">{link.title}</span>
             </Link>
