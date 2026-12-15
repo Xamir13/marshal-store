@@ -35,12 +35,24 @@ export function InitialLoadingScreen() {
           <span className="marshall-dual-ring__arc marshall-dual-ring__arc--outer" />
           <span className="marshall-dual-ring__arc marshall-dual-ring__arc--inner" />
           <span className="marshall-dual-ring__glow" />
+          <svg
+            className="marshall-dual-ring__mark"
+            viewBox="0 0 68 36"
+            role="img"
+            aria-hidden="true"
+          >
+            <path
+              className="marshall-dual-ring__letter"
+              d="M5 32 V4 L34 25 L63 4 V32"
+              pathLength="100"
+            />
+            <path
+              className="marshall-dual-ring__swoosh"
+              d="M6 31 C21 23 43 13 65 8"
+              pathLength="100"
+            />
+          </svg>
         </div>
-
-        <div className="marshall-initial-loader__brand">مارشال</div>
-        <p className="marshall-initial-loader__caption">
-          در حال آماده‌سازی فروشگاه...
-        </p>
       </div>
     </div>
   );
