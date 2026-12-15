@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  AtSign,
   ChevronLeft,
-  Store,
-  Instagram,
   MessageCircle,
-  PlayCircle,
+  PhoneCall,
   Search,
   Send,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { getSiteSettings, getSocialLinks } from "@/lib/settings";
 import { ContactDialog } from "@/components/site/floating-contact";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -24,38 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const PLATFORM_ICONS: Record<string, LucideIcon> = {
-  instagram: Instagram,
-  telegram: Send,
-  whatsapp: MessageCircle,
-  aparat: PlayCircle,
-  eitaa: Send,
-};
-
-const PLATFORM_LABELS: Record<string, string> = {
-  instagram: "اینستاگرام",
-  telegram: "تلگرام",
-  whatsapp: "واتس‌اپ",
-  aparat: "آپارات",
-  eitaa: "ایتا",
-  website: "وب‌سایت",
-  site: "وب‌سایت",
-};
-
-function platformIcon(platform: string): LucideIcon {
-  return PLATFORM_ICONS[platform.trim().toLowerCase()] ?? Store;
-}
-
-function platformLabel(platform: string): string {
-  return PLATFORM_LABELS[platform.trim().toLowerCase()] ?? platform;
-}
-
-export default async function ContactPage() {
-  const [settings, socialLinks] = await Promise.all([
-    getSiteSettings(),
-    getSocialLinks(),
-  ]);
-
+export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
       <header className="mb-8 space-y-2">
