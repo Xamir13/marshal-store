@@ -631,3 +631,267 @@
     transition: none !important;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Contact seller profile — soft blue/red glass flip card.
+--------------------------------------------------------------------------- */
+.contact-profile {
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.contact-profile__scene {
+  position: relative;
+  min-height: 390px;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.2, 0.78, 0.18, 1);
+}
+
+.contact-profile__scene.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.contact-profile__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(1.35rem, 4vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 1.6rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 22px 55px rgb(34 70 130 / 13%), inset 0 1px 0 rgb(255 255 255 / 60%);
+}
+
+.contact-profile__front {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgb(255 255 255 / 65%), transparent 38%),
+    linear-gradient(135deg, #a9c8ff 0%, #83aef7 48%, #f2a0a5 100%);
+  color: #102b60;
+}
+
+.contact-profile__front-glow {
+  position: absolute;
+  top: -5rem;
+  inset-inline-end: -4rem;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgb(255 255 255 / 9%), 0 0 0 48px rgb(255 255 255 / 6%);
+}
+
+.contact-profile__front-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3rem;
+  text-align: center;
+}
+
+.contact-profile__logo-wrap {
+  display: grid;
+  width: 112px;
+  height: 88px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 40%);
+  box-shadow: 0 12px 30px rgb(41 83 150 / 12%), inset 0 1px 0 rgb(255 255 255 / 65%);
+  backdrop-filter: blur(12px);
+}
+
+.contact-profile__mark {
+  display: block;
+  width: 88px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgb(255 255 255 / 30%));
+}
+
+.contact-profile__identity h2 {
+  margin: 0;
+  color: #102b60;
+  font-size: clamp(1.45rem, 4vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.contact-profile__identity p {
+  margin: 0.55rem 0 0;
+  color: #233f70;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.contact-profile__flip-hint {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.55rem;
+  align-self: center;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  background: rgb(255 255 255 / 43%);
+  color: #17366e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  backdrop-filter: blur(10px);
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.contact-profile__flip-hint:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 68%);
+}
+
+.contact-profile__back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgb(255 255 255 / 65%), transparent 36%),
+    linear-gradient(145deg, #91b7f5 0%, #b4cafa 53%, #f2a0a5 100%);
+  color: #142e5d;
+}
+
+.contact-profile__back-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #17366e;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.contact-profile__back-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgb(208 30 33 / 75%), rgb(255 255 255 / 35%));
+}
+
+.contact-profile__phone {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  background: rgb(255 255 255 / 48%);
+  color: #102b60;
+  box-shadow: 0 8px 22px rgb(38 72 130 / 8%), inset 0 1px 0 rgb(255 255 255 / 65%);
+  backdrop-filter: blur(12px);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.contact-profile__phone:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 68%);
+}
+
+.contact-profile__phone-number {
+  flex: 1;
+  text-align: center;
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: 0.035em;
+}
+
+.contact-profile__copy-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: rgb(255 255 255 / 62%);
+  color: #244e99;
+}
+
+.contact-profile__copy-status {
+  min-height: 1.2rem;
+  margin: -0.45rem 0 0;
+  color: #294a80;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.contact-profile__details {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.contact-profile__detail {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  background: rgb(255 255 255 / 34%);
+}
+
+.contact-profile__detail p {
+  margin: 0;
+  color: #1b376a;
+  font-size: 0.85rem;
+  font-weight: 750;
+  line-height: 1.8;
+}
+
+.contact-profile__detail-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 58%);
+  color: #315fa9;
+}
+
+.contact-profile__shine {
+  position: absolute;
+  top: -40%;
+  left: -65%;
+  width: 45%;
+  height: 180%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 25%), transparent);
+  transition: left 900ms ease;
+  pointer-events: none;
+}
+
+.contact-profile__front:hover .contact-profile__shine {
+  left: 125%;
+}
+
+@media (max-width: 640px) {
+  .contact-profile__scene,
+  .contact-profile__face {
+    min-height: 360px;
+  }
+  .contact-profile__face {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-profile__scene,
+  .contact-profile__flip-hint,
+  .contact-profile__phone,
+  .contact-profile__shine {
+    transition: none;
+  }
+}
