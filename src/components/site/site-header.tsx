@@ -551,7 +551,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "marshall-sweep-link rounded-lg px-4 py-1.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+                  "marshall-sweep-link rounded-lg px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
                   active && "bg-accent text-accent-foreground"
                 )}
               >
