@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  AtSign,
   ChevronLeft,
   Store,
   Instagram,
-  Mail,
-  MapPin,
   MessageCircle,
-  PhoneCall,
   PlayCircle,
   Search,
   Send,
@@ -18,8 +14,8 @@ import { getSiteSettings, getSocialLinks } from "@/lib/settings";
 import { ContactDialog } from "@/components/site/floating-contact";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { WebsiteBrandIcon } from "@/components/site/website-brand-icon";
+import { ContactProfileCard } from "@/components/site/contact-profile-card";
 
 export const metadata: Metadata = {
   title: "تماس با ما",
@@ -70,102 +66,7 @@ export default async function ContactPage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardContent className="space-y-5 px-5 sm:px-6">
-            <h2 className="text-card-title">اطلاعات تماس</h2>
-
-            {settings.contactPhone ? (
-              <a
-                href={`tel:${settings.contactPhone}`}
-                aria-label={`تماس تلفنی با شماره ${settings.contactPhone}`}
-                className="flex items-center gap-4 rounded-xl border p-4 transition-colors hover:bg-accent"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
-                  <PhoneCall className="size-6" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-caption">تلفن فروشگاه</span>
-                  <span dir="ltr" className="block text-lg font-black text-primary">
-                    {settings.contactPhone}
-                  </span>
-                </span>
-              </a>
-            ) : (
-              <p className="rounded-xl bg-muted px-4 py-3 text-helper">
-                شماره تلفن فروشگاه به‌زودی در این بخش قرار می‌گیرد؛ تا آن زمان از فرم درخواست تماس استفاده کنید.
-              </p>
-            )}
-
-            {settings.address && (
-              <p className="flex items-start gap-3 rounded-xl border p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
-                  <MapPin className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-caption">نشانی فروشگاه</span>
-                  <span className="mt-1 block leading-7">{settings.address}</span>
-                </span>
-              </p>
-            )}
-
-            {settings.email && (
-              <p className="flex items-start gap-3 rounded-xl border p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
-                  <Mail className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-caption">پست الکترونیک</span>
-                  <a
-                    href={`mailto:${settings.email}`}
-                    dir="ltr"
-                    className="mt-1 block font-bold text-primary hover:underline"
-                    aria-label={`ارسال ایمیل به ${settings.email}`}
-                  >
-                    {settings.email}
-                  </a>
-                </span>
-              </p>
-            )}
-
-            <Separator />
-
-            <div>
-              <h3 className="mb-3 text-sm font-bold">فروشگاه در فضای مجازی</h3>
-              {socialLinks.length > 0 ? (
-                <ul className="flex flex-wrap gap-2">
-                  {socialLinks.map((link) => {
-                    const normalizedPlatform = link.platform.trim().toLowerCase();
-                    const isWebsite = normalizedPlatform === "website" || normalizedPlatform === "site";
-                    const Icon = platformIcon(link.platform);
-                    const label = platformLabel(link.platform);
-                    return (
-                      <li key={link.id}>
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`صفحه ${label} فروشگاه مارشال`}
-                          className="flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-                        >
-                          {isWebsite ? (
-                            <WebsiteBrandIcon className="size-4 object-contain" />
-                          ) : (
-                            <Icon className="size-4 text-primary" aria-hidden />
-                          )}
-                          {label}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p className="text-helper">
-                  هنوز صفحه‌ای در شبکه‌های اجتماعی ثبت نشده است؛ به‌زودی دنبال‌کننده ما در پیام‌رسان‌ها نیز خواهید بود.
-                </p>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+        <ContactProfileCard />
 
         <div className="space-y-6">
           <Card>
