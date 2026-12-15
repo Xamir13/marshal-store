@@ -459,7 +459,7 @@
   fill: #d01e21;
   opacity: 0;
   clip-path: inset(0 100% 0 0);
-  animation: marshall-mark-swoosh 1250ms cubic-bezier(0.35, 0, 0.2, 1) 1020ms forwards;
+  animation: marshall-mark-swoosh 1250ms cubic-bezier(0.35, 0, 0.2, 1) 0ms forwards;
 }
 
 @keyframes marshall-mark-letter {
