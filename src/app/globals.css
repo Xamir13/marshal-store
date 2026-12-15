@@ -338,8 +338,8 @@
 .marshall-dual-ring {
   position: relative;
   display: grid;
-  width: 9.5rem;
-  height: 9.5rem;
+  width: 8rem;
+  height: 8rem;
   place-items: center;
   margin-bottom: 0.45rem;
 }
@@ -377,7 +377,7 @@
 
 .marshall-dual-ring__arc--inner {
   --ring-thickness: 7px;
-  inset: 1.35rem;
+  inset: 1.15rem;
   background-image: conic-gradient(
     from 0deg,
     transparent 0deg 90deg,
