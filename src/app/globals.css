@@ -433,47 +433,65 @@
 }
 
 
-/* Animated Marshall mark centered inside the dual-ring loader. */
+/* High-resolution vector Marshall mark centered safely inside both rings. */
 .marshall-dual-ring__mark {
   position: absolute;
   z-index: 2;
   display: block;
-  width: 4.65rem;
+  width: 3.75rem;
+  max-width: calc(100% - 1rem);
   height: auto;
+  max-height: 2.4rem;
   overflow: visible;
   filter: drop-shadow(0 1px 2px rgb(15 23 42 / 10%));
 }
 
 .marshall-dual-ring__letter {
-  fill: none;
-  stroke: #162b57;
-  stroke-width: 6.5;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: marshall-mark-draw 850ms cubic-bezier(0.45, 0, 0.2, 1) 120ms forwards;
+  fill: #022361;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marshall-mark-letter 850ms cubic-bezier(0.45, 0, 0.2, 1) 120ms forwards;
 }
 
 .marshall-dual-ring__swoosh {
-  fill: none;
-  stroke: #dc2626;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: marshall-mark-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms forwards;
+  fill: #f20000;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: marshall-mark-swoosh 720ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms forwards;
 }
 
-@keyframes marshall-mark-draw {
-  to { stroke-dashoffset: 0; }
+@keyframes marshall-mark-letter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marshall-mark-swoosh {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  10% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marshall-dual-ring__letter,
   .marshall-dual-ring__swoosh {
     animation: none;
-    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
   }
 }
