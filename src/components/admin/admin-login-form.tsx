@@ -7,8 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FloatingLabelInput } from "@/components/auth/floating-label-input";
 import { TriangleAlert } from "lucide-react";
 
 interface LoginResponse {
@@ -85,14 +84,13 @@ export function AdminLoginForm() {
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor="admin-phone">شماره موبایل</Label>
-        <Input
+        <FloatingLabelInput
           id="admin-phone"
+          label="شماره موبایل"
           type="tel"
           dir="ltr"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="09xxxxxxxxx"
           value={phone}
           onChange={(e) => {
             setPhone(e.target.value);
@@ -103,13 +101,12 @@ export function AdminLoginForm() {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="admin-password">رمز عبور</Label>
-        <Input
+        <FloatingLabelInput
           id="admin-password"
+          label="رمز عبور"
           type="password"
           dir="ltr"
           autoComplete="current-password"
-          placeholder="••••••••"
           value={password}
           onChange={(e) => {
             setPassword(e.target.value);
