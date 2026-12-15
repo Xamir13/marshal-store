@@ -431,3 +431,49 @@
     transition-duration: 1ms;
   }
 }
+
+
+/* Animated Marshall mark centered inside the dual-ring loader. */
+.marshall-dual-ring__mark {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 4.65rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgb(15 23 42 / 10%));
+}
+
+.marshall-dual-ring__letter {
+  fill: none;
+  stroke: #162b57;
+  stroke-width: 6.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: marshall-mark-draw 850ms cubic-bezier(0.45, 0, 0.2, 1) 120ms forwards;
+}
+
+.marshall-dual-ring__swoosh {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: marshall-mark-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms forwards;
+}
+
+@keyframes marshall-mark-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marshall-dual-ring__letter,
+  .marshall-dual-ring__swoosh {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
