@@ -135,7 +135,6 @@ export function OverviewDashboard() {
     label: string;
     value: number;
     caption?: string;
-    danger?: boolean;
   }[] = [
     {
       key: "products",
@@ -151,7 +150,6 @@ export function OverviewDashboard() {
       label: "درخواست‌های تماس جدید",
       value: s.newContactRequests,
       caption: `مجموع: ${toFaDigits(s.totalContactRequests)}`,
-      danger: true,
     },
     {
       key: "inquiries",
@@ -159,7 +157,6 @@ export function OverviewDashboard() {
       label: "درخواست‌های خرید در انتظار",
       value: s.pendingInquiries,
       caption: `مجموع: ${toFaDigits(s.totalInquiries)}`,
-      danger: true,
     },
     { key: "stories", icon: CirclePlay, label: "استوری‌ها", value: s.totalStories },
     { key: "videos", icon: Video, label: "ویدیوها", value: s.totalVideos },
@@ -184,24 +181,24 @@ export function OverviewDashboard() {
       {/* Stat cards */}
       <section aria-label="آمار کلی فروشگاه">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-          {cards.map((card) => {
+          {cards.map((card, index) => {
             const Icon = card.icon;
+            const tone = index % 2 === 0 ? "blue" : "red";
             return (
-              <Card key={card.key} className="gap-3 p-4 py-4">
+              <Card
+                key={card.key}
+                className={`marshall-stat-card marshall-stat-card--${tone} gap-3 p-4 py-4`}
+              >
                 <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
-                      card.danger ? "bg-brand-red text-white" : "bg-brand-blue-soft text-accent-foreground"
-                    }`}
-                  >
+                  <span className="marshall-stat-card__icon flex size-10 shrink-0 items-center justify-center rounded-2xl">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="text-2xl font-bold tabular-nums">{toFaDigits(card.value)}</span>
+                  <span className="marshall-stat-card__value text-2xl font-bold tabular-nums">{toFaDigits(card.value)}</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-medium leading-5">{card.label}</span>
+                  <span className="marshall-stat-card__label text-sm font-semibold leading-5">{card.label}</span>
                   {card.caption ? (
-                    <span className="text-muted-foreground text-xs leading-4">{card.caption}</span>
+                    <span className="marshall-stat-card__caption text-xs leading-5">{card.caption}</span>
                   ) : null}
                 </div>
               </Card>
