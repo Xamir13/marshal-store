@@ -421,7 +421,7 @@ export function SiteHeader() {
                       onClick={() => setMobileOpen(false)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "marshall-sweep-link flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                        "flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                         active
                           ? "bg-primary/10 text-primary"
                           : "hover:bg-accent"
@@ -551,7 +551,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "marshall-sweep-link rounded-lg px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+                  "rounded-lg px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
                   active && "bg-accent text-accent-foreground"
                 )}
               >
