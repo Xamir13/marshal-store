@@ -14,7 +14,7 @@ type FloatingLabelInputProps = Omit<
 };
 
 /**
- * Marshall's shared floating-label field.
+ * Blue Home's shared floating-label field.
  * The label stays inside an empty field and glides above the border on focus
  * or whenever the input contains a value.
  */
@@ -25,14 +25,14 @@ export function FloatingLabelInput({
   ...props
 }: FloatingLabelInputProps) {
   return (
-    <div className="marshall-floating-field">
+    <div className="blue-home-floating-field">
       <Input
         {...props}
         id={id}
         placeholder=" "
-        className={cn("marshall-floating-input", className)}
+        className={cn("blue-home-floating-input", className)}
       />
-      <label htmlFor={id} className="marshall-floating-label">
+      <label htmlFor={id} className="blue-home-floating-label">
         {label}
       </label>
     </div>
