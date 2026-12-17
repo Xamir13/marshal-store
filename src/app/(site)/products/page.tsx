@@ -27,7 +27,7 @@ export async function generateMetadata({
   return {
     title: "محصولات لوازم خانگی و الکترونیکی",
     description:
-      "فهرست محصولات فروشگاه مارشال را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
+      "فهرست محصولات فروشگاه بلو هوم را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
     alternates: { canonical: "/products" },
     ...(hasRefinements ? { robots: { index: false, follow: true } } : {}),
   };
@@ -101,9 +101,9 @@ export default async function ProductsPage({
         "@type": "CollectionPage",
         "@id": `${catalogueUrl}#collection`,
         url: catalogueUrl,
-        name: "محصولات لوازم خانگی و الکترونیکی | فروشگاه مارشال",
+        name: "محصولات لوازم خانگی و الکترونیکی | فروشگاه بلو هوم",
         description:
-          "فهرست محصولات فروشگاه مارشال را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
+          "فهرست محصولات فروشگاه بلو هوم را بر اساس دسته‌بندی و برند بررسی کنید؛ مشخصات کالاها را ببینید و برای استعلام قیمت و موجودی تماس بگیرید.",
         inLanguage: "fa-IR",
         mainEntity: createItemListJsonLd(
           result.items.map((item) => ({
