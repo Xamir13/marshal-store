@@ -55,11 +55,11 @@ export function InitialLoadingScreen() {
               />
             </mask>
           </defs>
-          <image href="/brand/blue-home-favicon.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" mask="url(#blue-home-loader-house-mask)" className="blue-home-loader-house" />
-          <image href="/brand/blue-home-favicon.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-fridge-clip)" className="blue-home-loader-fridge" />
-          <image href="/brand/blue-home-favicon.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-washer-clip)" className="blue-home-loader-washer" />
-          <image href="/brand/blue-home-favicon.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-tv-clip)" className="blue-home-loader-tv" />
-          <image href="/brand/blue-home-favicon.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" mask="url(#blue-home-loader-underline-mask)" className="blue-home-loader-underline" />
+          <image href="/brand/blue-home-favicon.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" mask="url(#blue-home-loader-house-mask)" className="blue-home-loader-house" />
+          <image href="/brand/blue-home-favicon.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-fridge-clip)" className="blue-home-loader-fridge" />
+          <image href="/brand/blue-home-favicon.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-washer-clip)" className="blue-home-loader-washer" />
+          <image href="/brand/blue-home-favicon.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" clipPath="url(#blue-home-loader-tv-clip)" className="blue-home-loader-tv" />
+          <image href="/brand/blue-home-favicon.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" mask="url(#blue-home-loader-underline-mask)" className="blue-home-loader-underline" />
         </svg>
         <span className="sr-only">BLUE HOME</span>
       </div>
