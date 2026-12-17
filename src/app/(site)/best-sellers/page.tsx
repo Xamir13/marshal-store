@@ -16,7 +16,7 @@ export async function generateMetadata({
 
   return {
     title: "پرفروش‌ترین لوازم خانگی",
-    description: "محصولات پرفروش فروشگاه مارشال را بررسی کنید و با دیدن مشخصات و ویژگی‌ها، انتخاب مناسب‌تری برای خانه داشته باشید.",
+    description: "محصولات پرفروش فروشگاه بلو هوم را بررسی کنید و با دیدن مشخصات و ویژگی‌ها، انتخاب مناسب‌تری برای خانه داشته باشید.",
     alternates: {
       canonical: page > 1 ? `/best-sellers?page=${page}` : "/best-sellers",
     },
@@ -41,7 +41,7 @@ export default async function BestSellersPage({
         <div>
           <h1 className="text-page-title">پرفروش‌ترین‌ها</h1>
           <p className="mt-1 text-helper">
-            کالاهایی که مشتریان فروشگاه مارشال بیش از همه انتخاب کرده‌اند؛ انتخاب‌های مطمئن برای شما.
+            کالاهایی که مشتریان فروشگاه بلو هوم بیش از همه انتخاب کرده‌اند؛ انتخاب‌های مطمئن برای شما.
           </p>
         </div>
         {result.total > 0 && (
