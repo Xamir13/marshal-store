@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/shop/empty-state";
 export const metadata: Metadata = {
   title: "برندها",
   description:
-    "برندهای لوازم خانگی و الکترونیکی موجود در فروشگاه مارشال را بررسی کنید؛ محصولات هر برند و اطلاعات خرید را یک‌جا ببینید.",
+    "برندهای لوازم خانگی و الکترونیکی موجود در فروشگاه بلو هوم را بررسی کنید؛ محصولات هر برند و اطلاعات خرید را یک‌جا ببینید.",
   alternates: { canonical: "/brands" },
 };
 
@@ -31,7 +31,7 @@ export default async function BrandsPage() {
       <header className="mb-6 space-y-2">
         <h1 className="text-page-title">برندها</h1>
         <p className="text-helper">
-          محصولات اصلی و معتبر بازار را از میان برندهای فروشگاه مارشال انتخاب کنید؛ با جستجو یا
+          محصولات اصلی و معتبر بازار را از میان برندهای فروشگاه بلو هوم انتخاب کنید؛ با جستجو یا
           فیلتر حرف اول، برند مورد نظرتان را پیدا کنید.
         </p>
       </header>
