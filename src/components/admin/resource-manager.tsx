@@ -1109,8 +1109,8 @@ export function ResourceManager({
           </span>
         );
       case "product-image":
-        // Product photos always render on the standardized BLUE HOME brand
-        // template — the same treatment the storefront applies.
+        // Product photos always render on the white product canvas with the BLUE HOME
+        // logo below — the same treatment the storefront applies.
         return (
           <span className="relative block size-10 overflow-hidden rounded-md border border-border bg-white">
             <ProductImage
