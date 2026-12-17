@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "درباره فروشگاه مارشال",
+  title: "درباره فروشگاه بلو هوم",
   description:
-    "با فروشگاه مارشال، خدمات، رویکرد فروش و راه‌های دریافت مشاوره و استعلام قیمت لوازم خانگی و الکترونیکی آشنا شوید.",
+    "با فروشگاه بلو هوم، خدمات، رویکرد فروش و راه‌های دریافت مشاوره و استعلام قیمت لوازم خانگی و الکترونیکی آشنا شوید.",
   alternates: { canonical: "/about" },
 };
 
 const FALLBACK_ABOUT =
-  "فروشگاه مارشال فروشنده لوازم خانگی و کالاهای الکترونیک است؛ هدف ما انتخاب آسان، اطلاعات شفاف و پاسخ‌گویی سریع به شماست.";
+  "فروشگاه بلو هوم فروشنده لوازم خانگی و کالاهای الکترونیک است؛ هدف ما انتخاب آسان، اطلاعات شفاف و پاسخ‌گویی سریع به شماست.";
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();
@@ -29,7 +29,7 @@ export default async function AboutPage() {
       <header className="mb-8">
         <h1 className="text-page-title">درباره ما</h1>
         <p className="mt-2 text-helper">
-          آشنایی با فروشگاه مارشال و تلاش ما برای خریدی ساده و مطمئن
+          آشنایی با فروشگاه بلو هوم و تلاش ما برای خریدی ساده و مطمئن
         </p>
       </header>
 
@@ -42,7 +42,7 @@ export default async function AboutPage() {
       </Card>
 
       <section aria-label="مزایای فروشگاه" className="mt-10">
-        <h2 className="text-section-title mb-5">چرا فروشگاه مارشال؟</h2>
+        <h2 className="text-section-title mb-5">چرا فروشگاه بلو هوم؟</h2>
         <StoreAdvantages />
       </section>
 
