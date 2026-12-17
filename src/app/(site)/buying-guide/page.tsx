@@ -135,7 +135,7 @@ export default async function BuyingGuidePage({
         "@type": "CollectionPage",
         "@id": `${guideListUrl}#collection`,
         url: guideListUrl,
-        name: "راهنمای خرید لوازم خانگی | فروشگاه مارشال",
+        name: "راهنمای خرید لوازم خانگی | فروشگاه بلو هوم",
         description:
           "مقالات و راهنماهای کاربردی برای انتخاب لوازم خانگی و کالاهای الکترونیکی؛ نکات مهم پیش از خرید را بخوانید.",
         inLanguage: "fa-IR",
