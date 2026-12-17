@@ -7,7 +7,7 @@ import { Logo } from "@/components/site/logo";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: { absolute: "ورود مدیر فروشگاه | مارشال" },
+  title: { absolute: "ورود مدیر فروشگاه | بلو هوم" },
   robots: { index: false, follow: false },
 };
 
@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
         <div className="flex flex-col items-center gap-2 text-center">
           <Logo />
           <h1 className="text-xl font-bold">ورود مدیر فروشگاه</h1>
-          <p className="text-helper">پنل مدیریت فروشگاه مارشال</p>
+          <p className="text-helper">پنل مدیریت فروشگاه بلو هوم</p>
         </div>
 
         <Card className="shadow-sm">
