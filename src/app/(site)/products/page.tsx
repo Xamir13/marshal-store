@@ -158,7 +158,7 @@ export default async function ProductsPage({
         <SlidersHorizontal className="size-4 text-primary" aria-hidden />
         <CardTitle className="text-base">فیلترها</CardTitle>
       </CardHeader>
-      <CardContent className="max-h-[70dvh] space-y-5 overflow-y-auto px-4 marshall-scrollbar">
+      <CardContent className="max-h-[70dvh] space-y-5 overflow-y-auto px-4 blue-home-scrollbar">
         {activeChips.length > 0 ? (
           <div className="space-y-2">
             <p className="text-caption">فیلترهای فعال:</p>
