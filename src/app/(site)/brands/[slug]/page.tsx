@@ -34,10 +34,10 @@ export async function generateMetadata({
   const title = `${brand.title} — محصولات با استعلام قیمت`;
   const description = (
     brand.description ||
-    `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
+    `مشاهده محصولات ${brand.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
   const canonical = hasSort ? `/brands/${brand.slug}` : `/brands/${brand.slug}${page > 1 ? `?page=${page}` : ""}`;
-  const socialImage = brand.logo || "/brand/marshal-og.png";
+  const socialImage = brand.logo || "/brand/blue-home-logo.webp";
 
   return {
     title,
@@ -45,14 +45,14 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "website",
-      title: `${title} | فروشگاه مارشال`,
+      title: `${title} | فروشگاه بلو هوم`,
       description,
       url: absoluteUrl(canonical),
       images: [{ url: socialImage, alt: `برند ${brand.title}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | فروشگاه مارشال`,
+      title: `${title} | فروشگاه بلو هوم`,
       description,
       images: [socialImage],
     },
@@ -90,10 +90,10 @@ export default async function BrandPage({
         "@type": "CollectionPage",
         "@id": `${brandUrl}#collection`,
         url: brandUrl,
-        name: `${brand.title} | محصولات برند در فروشگاه مارشال`,
+        name: `${brand.title} | محصولات برند در فروشگاه بلو هوم`,
         description:
           brand.description ||
-          `مشاهده محصولات ${brand.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`,
+          `مشاهده محصولات ${brand.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`,
         inLanguage: "fa-IR",
         mainEntity: createItemListJsonLd(
           result.items.map((item) => ({
