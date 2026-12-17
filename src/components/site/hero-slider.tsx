@@ -18,7 +18,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
       : [
           {
             id: "fallback",
-            title: "فروشگاه لوازم خانگی مارشال",
+            title: "فروشگاه لوازم خانگی بلو هوم",
             subtitle: "انتخاب آسودگی برای خانه شما",
             description:
               "مجموعه‌ای کامل از کالاهای الکترونیک و لوازم خانگی؛ برای استعلام قیمت با ما تماس بگیرید.",
