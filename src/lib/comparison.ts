@@ -1,5 +1,5 @@
 /**
- * MARSHALL comparison engine — pure, client-safe helpers (no server imports).
+ * BLUE HOME comparison engine — pure, client-safe helpers (no server imports).
  *
  * Business rules:
  * - The store sells through phone inquiry: no prices exist anywhere, so the
@@ -386,7 +386,7 @@ export function buildConclusion(
 
   if (objective.length === 0) {
     summary =
-      "در مشخصات ثبت‌شدهٔ این دو محصول، مورد عددی قابل‌مقایسه‌ای یافت نشد؛ انتخاب بهتر به نیاز و اولویت شما بستگی دارد. کارشناسان مارشال در تماس تلفنی شما را راهنمایی می‌کنند.";
+      "در مشخصات ثبت‌شدهٔ این دو محصول، مورد عددی قابل‌مقایسه‌ای یافت نشد؛ انتخاب بهتر به نیاز و اولویت شما بستگی دارد. کارشناسان بلو هوم در تماس تلفنی شما را راهنمایی می‌کنند.";
   } else if (winsA === winsB) {
     summary = `«${labelA}» و «${labelB}» در ${objective.length} مقایسهٔ عینی هم‌اندازه‌اند؛ هیچ‌یک برتری قطعی ندارد و انتخاب مناسب به اولویت‌های شما بستگی دارد.`;
   } else {
