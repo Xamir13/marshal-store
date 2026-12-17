@@ -72,7 +72,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
         <p className="truncate text-caption">
-          {[product.brandTitle, product.categoryTitle].filter(Boolean).join(" • ") || "فروشگاه مارشال"}
+          {[product.brandTitle, product.categoryTitle].filter(Boolean).join(" • ") || "فروشگاه بلو هوم"}
         </p>
         <h3 className="min-h-10 text-sm font-bold leading-6 sm:min-h-12 sm:text-[15px]">
           <Link
