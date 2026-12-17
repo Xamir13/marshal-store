@@ -14,12 +14,6 @@
       "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
-    },
-    {
-      "src": "/brand/blue-home-logo.webp",
-      "sizes": "any",
-      "type": "image/webp",
-      "purpose": "any maskable"
     }
   ]
 }
