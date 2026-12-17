@@ -16,7 +16,7 @@ export async function generateMetadata({
 
   return {
     title: "جدیدترین محصولات",
-    description: "تازه‌ترین لوازم خانگی و کالاهای الکترونیکی اضافه‌شده به فروشگاه مارشال را ببینید؛ برای استعلام قیمت و موجودی تماس بگیرید.",
+    description: "تازه‌ترین لوازم خانگی و کالاهای الکترونیکی اضافه‌شده به فروشگاه بلو هوم را ببینید؛ برای استعلام قیمت و موجودی تماس بگیرید.",
     alternates: {
       canonical: page > 1 ? `/new-arrivals?page=${page}` : "/new-arrivals",
     },
@@ -41,7 +41,7 @@ export default async function NewArrivalsPage({
         <div>
           <h1 className="text-page-title">جدیدترین محصولات</h1>
           <p className="mt-1 text-helper">
-            تازه‌ترین کالاهایی که به فروشگاه مارشال اضافه شده‌اند؛ زودتر از همه جدیدها را ببینید.
+            تازه‌ترین کالاهایی که به فروشگاه بلو هوم اضافه شده‌اند؛ زودتر از همه جدیدها را ببینید.
           </p>
         </div>
         {result.total > 0 && (
