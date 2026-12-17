@@ -70,10 +70,10 @@ export async function generateMetadata({
   const description = (
     product.shortDescription ||
     product.description?.replace(/\s+/g, " ").slice(0, 155) ||
-    `مشاهده مشخصات و تصاویر ${product.title} در فروشگاه مارشال؛ برای استعلام قیمت و موجودی تماس بگیرید.`
+    `مشاهده مشخصات و تصاویر ${product.title} در فروشگاه بلو هوم؛ برای استعلام قیمت و موجودی تماس بگیرید.`
   ).slice(0, 160);
   const canonical = `/products/${product.slug}`;
-  const socialImage = product.mainImage || "/brand/marshal-og.png";
+  const socialImage = product.mainImage || "/brand/blue-home-logo.webp";
 
   return {
     title: product.title,
@@ -81,14 +81,14 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "website",
-      title: `${product.title} | فروشگاه مارشال`,
+      title: `${product.title} | فروشگاه بلو هوم`,
       description,
       url: absoluteUrl(canonical),
       images: [{ url: socialImage, alt: product.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.title} | فروشگاه مارشال`,
+      title: `${product.title} | فروشگاه بلو هوم`,
       description,
       images: [socialImage],
     },
@@ -331,7 +331,7 @@ export default async function ProductDetailPage({
 
           <p className="rounded-xl bg-muted px-4 py-3 text-helper text-start leading-7">
             برای استعلام قیمت روز، گارانتی و شرایط خرید با فروشگاه تماس
-            بگیرید؛ کارشناسان مارشال راهنمای انتخاب مناسب را به شما ارائه
+            بگیرید؛ کارشناسان بلو هوم راهنمای انتخاب مناسب را به شما ارائه
             می‌دهند.
           </p>
         </div>
