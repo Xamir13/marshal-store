@@ -6,7 +6,7 @@ import { put } from "@vercel/blob";
 import sharp from "sharp";
 
 /**
- * MARSHALL product-image ingestion.
+ * BLUE HOME product-image ingestion.
  *
  * Product images are normalized (EXIF orientation + size bound only) and
  * stored in Vercel Blob in production. Local development keeps using
