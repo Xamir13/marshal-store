@@ -13,7 +13,7 @@ const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "public", "uploads", "brands");
 const REPORT_PATH = path.join(ROOT, "tool-results", "brand-logos", "_wiki-report.json");
 
-const UA = "MarshallStoreLogoFetcher/1.0 (e-commerce catalog; contact via store)";
+const UA = "BlueHomeLogoFetcher/1.0 (e-commerce catalog; contact via store)";
 const runCurl = promisify(execFile);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
