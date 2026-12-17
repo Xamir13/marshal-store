@@ -1,7 +1,7 @@
 {
-  "name": "فروشگاه مارشال",
-  "short_name": "مارشال",
-  "description": "فروشگاه مارشال؛ مرجع خرید لوازم خانگی و الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
+  "name": "فروشگاه بلو هوم",
+  "short_name": "بلو هوم",
+  "description": "فروشگاه بلو هوم؛ مرجع خرید لوازم خانگی و الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "/",
@@ -10,15 +10,15 @@
   "theme_color": "#1a56db",
   "icons": [
     {
-      "src": "/brand/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "/brand/blue-home-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "/brand/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "/brand/blue-home-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
       "purpose": "any maskable"
     }
   ]
