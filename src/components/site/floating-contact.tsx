@@ -112,7 +112,7 @@ export function ContactDialog({
         <DialogHeader>
           <DialogTitle>ثبت درخواست تماس</DialogTitle>
           <DialogDescription>
-            فرم زیر را تکمیل کنید؛ کارشناسان فروشگاه مارشال در سریع‌ترین زمان با شما تماس می‌گیرند.
+            فرم زیر را تکمیل کنید؛ کارشناسان فروشگاه بلو هوم در سریع‌ترین زمان با شما تماس می‌گیرند.
           </DialogDescription>
         </DialogHeader>
 
