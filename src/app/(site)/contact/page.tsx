@@ -17,7 +17,7 @@ import { ContactProfileCard } from "@/components/site/contact-profile-card";
 export const metadata: Metadata = {
   title: "تماس با ما",
   description:
-    "راه‌های ارتباط با فروشگاه مارشال برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها.",
+    "راه‌های ارتباط با فروشگاه بلو هوم برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها.",
   alternates: { canonical: "/contact" },
 };
 
@@ -27,7 +27,7 @@ export default function ContactPage() {
       <header className="mb-8 space-y-2">
         <h1 className="text-page-title">تماس با ما</h1>
         <p className="text-helper">
-          برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها با فروشگاه مارشال در ارتباط باشید.
+          برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها با فروشگاه بلو هوم در ارتباط باشید.
         </p>
       </header>
 
