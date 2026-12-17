@@ -1,5 +1,5 @@
 /**
- * MARSHALL buying-guides seed (Task 10) — idempotent.
+ * BLUE HOME buying-guides seed (Task 10) — idempotent.
  *
  * - Ensures the BuyingGuide table ends up with EXACTLY 80 active guides:
  *   the 3 original seeded guides (rahnamaye-kharid-1/2/3) are preserved and
