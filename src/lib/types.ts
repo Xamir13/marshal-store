@@ -1,4 +1,4 @@
-/** Shared client/server types for the MARSHALL storefront. */
+/** Shared client/server types for the BLUE HOME storefront. */
 
 export interface ProductFlags {
   isFeatured: boolean;
