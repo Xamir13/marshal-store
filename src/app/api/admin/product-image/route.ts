@@ -10,7 +10,7 @@ import { getExtension, validateMedia } from "@/lib/media-storage";
  * POST multipart/form-data (field "file"):
  *   the original upload is archived untouched (orientation + size bound
  *   only — no AI background removal, no cutout) and returned for admin
- *   preview. The MARSHALL brand template is applied automatically at
+ *   preview. The BLUE HOME brand template is applied automatically at
  *   display time by the reusable <ProductImage> component, so the stored
  *   product photo always keeps its original appearance.
  */
