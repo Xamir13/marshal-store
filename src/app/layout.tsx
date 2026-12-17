@@ -17,9 +17,9 @@ const organizationJsonLd = siteUrl
         "فروشگاه آنلاین بلو هوم؛ معرفی و بررسی لوازم خانگی و کالاهای الکترونیکی همراه با امکان استعلام قیمت و موجودی.",
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/brand/icon-192.png`,
-        width: 192,
-        height: 192,
+        url: `${siteUrl}/brand/blue-home-logo.webp`,
+        width: 256,
+        height: 172,
       },
       image: `${siteUrl}/brand/blue-home-logo.webp`,
       inLanguage: "fa-IR",
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/brand/blue-home-logo.webp",
-        width: 1529,
-        height: 1029,
+        width: 256,
+        height: 172,
         alt: "فروشگاه بلو هوم؛ لوازم خانگی و الکترونیکی",
       },
     ],
@@ -85,11 +85,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
-      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
-      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
+      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "256x172" },
     ],
-    apple: [{ url: "/brand/blue-home-logo.webp", sizes: "1529x1029" }],
+    apple: [{ url: "/brand/blue-home-logo.webp", sizes: "256x172" }],
   },
   manifest: "/manifest.webmanifest",
 };
