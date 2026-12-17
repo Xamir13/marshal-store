@@ -192,7 +192,7 @@ function FeatureList({ items, label }: { items: string[]; label: string }) {
 
 function DesktopTable({ a, b, rows }: { a: ComparisonProduct; b: ComparisonProduct; rows: ComparisonRow[] }) {
   return (
-    <div className="marshall-scrollbar hidden overflow-x-auto pb-1 md:block" dir="rtl">
+    <div className="blue-home-scrollbar hidden overflow-x-auto pb-1 md:block" dir="rtl">
       <Table className="min-w-[640px]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
@@ -485,7 +485,7 @@ function ConclusionBlock({
 
       <p className="mt-3 flex items-start gap-1.5 text-caption">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-        این تحلیل به‌صورت خودکار و تنها بر اساس مشخصات ثبت‌شده تولید می‌شود و جایگزین مشاوره تخصصی فروشگاه مارشال نیست.
+        این تحلیل به‌صورت خودکار و تنها بر اساس مشخصات ثبت‌شده تولید می‌شود و جایگزین مشاوره تخصصی فروشگاه بلو هوم نیست.
       </p>
     </div>
   );
