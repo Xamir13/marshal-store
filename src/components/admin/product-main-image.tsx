@@ -100,7 +100,7 @@ export function ProductMainImageManager({
         {/* Current image preview — exactly as shoppers see it (on the brand template) */}
         {processedUrl ? (
           <figure className="overflow-hidden rounded-xl border-2 border-primary/40 bg-muted/60">
-            <div className="relative aspect-square">
+            <div className="relative aspect-[2/3] max-w-[300px]">
               <ProductImage src={processedUrl} alt="تصویر اصلی محصول" sizes="300px" />
               {uploading && (
                 <div className="absolute inset-0 grid place-items-center bg-background/70">
