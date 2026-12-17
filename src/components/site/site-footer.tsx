@@ -59,9 +59,6 @@ export async function SiteFooter() {
               {settings.email}
             </a>
           )}
-          {!settings.contactPhone && !settings.address && !settings.email && (
-            <p className="text-caption">اطلاعات تماس به‌زودی توسط فروشگاه تکمیل می‌شود.</p>
-          )}
         </div>
 
         {/* Left column: social + quick links */}
