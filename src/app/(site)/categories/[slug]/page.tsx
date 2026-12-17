@@ -48,10 +48,10 @@ export async function generateMetadata({
   const title = `${category.title} — خرید با استعلام قیمت`;
   const description = (
     category.description ||
-    `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
+    `مشاهده و مقایسه انواع ${category.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
   const canonical = hasSort ? `/categories/${category.slug}` : `/categories/${category.slug}${page > 1 ? `?page=${page}` : ""}`;
-  const socialImage = category.image || "/brand/marshal-og.png";
+  const socialImage = category.image || "/brand/blue-home-logo.webp";
 
   return {
     title,
@@ -59,14 +59,14 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "website",
-      title: `${title} | فروشگاه مارشال`,
+      title: `${title} | فروشگاه بلو هوم`,
       description,
       url: absoluteUrl(canonical),
       images: [{ url: socialImage, alt: category.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | فروشگاه مارشال`,
+      title: `${title} | فروشگاه بلو هوم`,
       description,
       images: [socialImage],
     },
@@ -126,7 +126,7 @@ export default async function CategoryPage({
   const categoryUrl = absoluteUrl(`/categories/${category.slug}`);
   const categoryDescription =
     category.description ||
-    `مشاهده و مقایسه انواع ${category.title} در فروشگاه مارشال؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`;
+    `مشاهده و مقایسه انواع ${category.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -134,7 +134,7 @@ export default async function CategoryPage({
         "@type": "CollectionPage",
         "@id": `${categoryUrl}#collection`,
         url: categoryUrl,
-        name: `${category.title} | فروشگاه مارشال`,
+        name: `${category.title} | فروشگاه بلو هوم`,
         description: categoryDescription,
         inLanguage: "fa-IR",
         mainEntity: createItemListJsonLd(
