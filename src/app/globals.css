@@ -443,7 +443,6 @@
 
 .contact-profile__scene {
   position: relative;
-  min-height: 390px;
   height: 390px;
   min-height: 390px;
   -webkit-transform-style: preserve-3d;
