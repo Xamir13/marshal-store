@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Blue Home appliance mark</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#0878ef"/>
+      <stop offset="0.55" stop-color="#0750b6"/>
+      <stop offset="1" stop-color="#082f78"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b91fa"/>
+      <stop offset="1" stop-color="#062d80"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#blue)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 258 247 108q9-7 18 0l219 150" stroke-width="34"/>
+    <path d="M70 235v132M442 235v132" stroke-width="22"/>
+  </g>
+  <path d="M384 139h48q10 0 10 10v103l-58-39z" fill="url(#blue)"/>
+  <g>
+    <rect x="119" y="230" width="91" height="129" rx="8" fill="url(#blue)"/>
+    <path d="M164 232v125" stroke="#eaf4ff" stroke-width="5"/>
+    <path d="M151 273v24M151 314v24M181 273v24M181 314v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="218" y="258" width="101" height="102" rx="10" fill="url(#blue)"/>
+    <path d="M219 282h99" stroke="#fff" stroke-width="6"/>
+    <circle cx="238" cy="271" r="4" fill="#fff"/>
+    <circle cx="289" cy="271" r="5" fill="#fff"/>
+    <circle cx="305" cy="271" r="5" fill="#fff"/>
+    <circle cx="269" cy="319" r="33" fill="url(#glass)" stroke="#fff" stroke-width="9"/>
+    <circle cx="269" cy="319" r="23" fill="none" stroke="#78b8ff" stroke-width="3"/>
+    <rect x="329" y="269" width="111" height="82" rx="8" fill="url(#glass)" stroke="#0750b6" stroke-width="5"/>
+    <path d="M385 351v13M357 365h57" stroke="url(#blue)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M16 405c63-44 112-59 170-51 63 8 114 33 191 42 57 7 94-7 119-35-24 34-56 54-96 59-70 9-132-14-201-31-71-18-125-12-183 16z" fill="url(#blue)"/>
+</svg>
