@@ -124,7 +124,7 @@ The committed migration creates all tables, indexes, unique constraints, and rel
 ### Vercel setup
 
 1. In Vercel, open **Storage / Marketplace Integrations** and connect the Prisma
-   Postgres resource to the **blue-home-store** project. Make sure the Production
+   Postgres resource to the **BLUE HOME Vercel project linked to this repository**. Make sure the Production
    environment is selected (and Preview too if you use preview deployments).
 2. Confirm the current Prisma Postgres integration has injected `DATABASE_URL` (direct)
    and `DATABASE_URL_POOLED` (pooled). The application uses the pooled URL for runtime
