@@ -109,7 +109,7 @@ async function fetchAll(list) {
 async function download(url) {
   const res = await fetch(url, {
     signal: AbortSignal.timeout(25000),
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; MarshallBot/1.0)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; BlueHomeBot/1.0)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = (res.headers.get("content-type") ?? "").toLowerCase();
