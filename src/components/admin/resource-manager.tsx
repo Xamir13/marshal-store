@@ -395,7 +395,7 @@ function IconPicker({
           placeholder="جستجوی آیکون..."
           aria-label="جستجوی آیکون"
         />
-        <div className="marshall-scrollbar mt-2 grid max-h-64 grid-cols-4 gap-1 overflow-y-auto">
+        <div className="blue-home-scrollbar mt-2 grid max-h-64 grid-cols-4 gap-1 overflow-y-auto">
           {filtered.map((option) => {
             const OptionIcon = getCategoryIcon(option.value);
             const selected = option.value === current;
@@ -1109,7 +1109,7 @@ export function ResourceManager({
           </span>
         );
       case "product-image":
-        // Product photos always render on the standardized MARSHALL brand
+        // Product photos always render on the standardized BLUE HOME brand
         // template — the same treatment the storefront applies.
         return (
           <span className="relative block size-10 overflow-hidden rounded-md border border-border bg-white">
@@ -1437,7 +1437,7 @@ export function ResourceManager({
           if (!open && !saving) setDialogOpen(false);
         }}
       >
-        <DialogContent className="max-h-[90dvh] overflow-y-auto marshall-scrollbar sm:max-w-2xl">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto blue-home-scrollbar sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{editingId ? `ویرایش ${singular}` : `افزودن ${singular}`}</DialogTitle>
             <DialogDescription>
