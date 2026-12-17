@@ -11,7 +11,7 @@ const DEFAULT_QUICK_LINKS: QuickLink[] = [
   { title: "محبوب‌ترین‌ها", href: "/products?flag=popular", icon: "heart" },
 ];
 
-function rebrandStoreText(value: string | null): string | null {
+export function rebrandStoreText(value: string | null): string | null {
   if (value === null) return null;
   return value
     .replace(/مارشال(?:\s*استور)?/gi, "بلو هوم")
