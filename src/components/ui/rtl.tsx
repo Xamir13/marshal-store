@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * RTL primitive for MARSHALL — Persian text direction control.
+ * RTL primitive for BLUE HOME — Persian text direction control.
  *
  * The store's rule: Persian text must read right-to-left and be right-aligned.
  * Navigation across the store (product info tabs, account menus, admin
