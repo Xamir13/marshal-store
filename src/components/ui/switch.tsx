@@ -12,12 +12,12 @@ function Switch({
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
-      className={cn("marshall-admin-switch", className)}
+      className={cn("blue-home-admin-switch", className)}
       {...props}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="marshall-admin-switch__thumb"
+        className="blue-home-admin-switch__thumb"
       />
     </SwitchPrimitive.Root>
   )
