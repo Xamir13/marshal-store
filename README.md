@@ -1,7 +1,7 @@
-# فروشگاه اینترنتی مارشال | MARSHALL E-commerce Platform
+# فروشگاه اینترنتی بلو هوم | BLUE HOME E-commerce Platform
 
 A complete, production-ready, database-driven Persian (RTL) e-commerce platform for
-**MARSHALL**, a home-appliance and electronics store. Built with Next.js 16 (App Router),
+**BLUE HOME**, a home-appliance and electronics store. Built with Next.js 16 (App Router),
 TypeScript, Tailwind CSS 4, shadcn/ui and Prisma.
 
 > The store sells through **phone price-inquiry** — no numeric prices are shown anywhere
@@ -124,7 +124,7 @@ The committed migration creates all tables, indexes, unique constraints, and rel
 ### Vercel setup
 
 1. In Vercel, open **Storage / Marketplace Integrations** and connect the Prisma
-   Postgres resource to the **marshal-store** project. Make sure the Production
+   Postgres resource to the **blue-home-store** project. Make sure the Production
    environment is selected (and Preview too if you use preview deployments).
 2. Confirm the current Prisma Postgres integration has injected `DATABASE_URL` (direct)
    and `DATABASE_URL_POOLED` (pooled). The application uses the pooled URL for runtime
