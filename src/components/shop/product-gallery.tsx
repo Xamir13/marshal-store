@@ -200,7 +200,7 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
           resetZoomOrigin();
         }}
         className={cn(
-          "group relative aspect-square cursor-zoom-in overflow-hidden rounded-xl border bg-white",
+          "group relative aspect-[2/3] cursor-zoom-in overflow-hidden rounded-xl border bg-white",
           zooming && "cursor-crosshair"
         )}
       >
@@ -329,25 +329,27 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
             }}
           >
             {viewerImage && (
-              <div
-                className="absolute inset-0 transition-transform duration-200 ease-out will-change-transform"
-                style={{
-                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomed ? ZOOM_LEVEL : 1})`,
-                }}
-                onClick={(e) => {
-                  // Single tap on desktop preview devices toggles nothing;
-                  // mobile zoom is handled by double-tap in touch handlers.
-                  e.preventDefault();
-                }}
-              >
-                <ProductImage
-                  key={viewerImage}
-                  src={viewerImage}
-                  alt={title}
-                  quality={95}
-                  sizes="100vw"
-                  fillContainer
-                />
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                <div
+                  className="relative aspect-[2/3] w-[min(94vw,58.67dvh)] max-h-[88dvh] transition-transform duration-200 ease-out will-change-transform"
+                  style={{
+                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomed ? ZOOM_LEVEL : 1})`,
+                  }}
+                  onClick={(e) => {
+                    // Single tap on desktop preview devices toggles nothing;
+                    // mobile zoom is handled by double-tap in touch handlers.
+                    e.preventDefault();
+                  }}
+                >
+                  <ProductImage
+                    key={viewerImage}
+                    src={viewerImage}
+                    alt={title}
+                    quality={95}
+                    sizes="100vw"
+                    fillContainer
+                  />
+                </div>
               </div>
             )}
 
