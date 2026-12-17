@@ -264,7 +264,7 @@ export function ComparisonSection({ product, categorySlug, categoryTitle, embedd
 
           <div
             aria-label="فهرست محصولات قابل مقایسه"
-            className="marshall-scrollbar -mx-1 max-h-80 overflow-y-auto px-1 pb-1 sm:max-h-96"
+            className="blue-home-scrollbar -mx-1 max-h-80 overflow-y-auto px-1 pb-1 sm:max-h-96"
           >
             {candidatesLoading ? (
               <div className="space-y-2" aria-hidden>
