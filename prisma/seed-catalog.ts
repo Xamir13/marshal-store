@@ -1,5 +1,5 @@
 /**
- * MARSHALL catalog expansion seed — idempotent.
+ * BLUE HOME catalog expansion seed — idempotent.
  *
  * Extends the base catalog created by prisma/seed.ts:
  *  - Organizes the 6 existing top-level categories as PARENT groups and adds
