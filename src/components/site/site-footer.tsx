@@ -41,7 +41,7 @@ export async function SiteFooter() {
             aria-label="تماس با بلو هوم"
           >
             <PhoneCall className="size-4 text-primary" />
-            {BLUE_HOME_PHONE}
+            <span dir="rtl">شماره تماس:<bdi dir="ltr">{BLUE_HOME_PHONE}</bdi></span>
           </a>
           <p className="flex items-start gap-2 text-sm leading-7 text-muted-foreground">
             <MapPin className="mt-1 size-4 shrink-0 text-primary" />
