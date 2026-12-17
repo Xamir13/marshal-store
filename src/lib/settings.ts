@@ -11,6 +11,14 @@ const DEFAULT_QUICK_LINKS: QuickLink[] = [
   { title: "محبوب‌ترین‌ها", href: "/products?flag=popular", icon: "heart" },
 ];
 
+function rebrandStoreText(value: string | null): string | null {
+  if (value === null) return null;
+  return value
+    .replace(/مارشال(?:\\s*استور)?/gi, "بلو هوم")
+    .replace(/\\bMARSHALL?(?:\\s+STORE)?\\b/gi, "BLUE HOME")
+    .replace(/marshall-store/gi, "blue-home");
+}
+
 async function ensureSettingsRow() {
   return db.siteSettings.upsert({
     where: { id: 1 },
@@ -31,11 +39,11 @@ export async function getSiteSettings(): Promise<SiteSettingsData> {
     }
   }
   return {
-    aboutUs: row.aboutUs,
+    aboutUs: rebrandStoreText(row.aboutUs),
     contactPhone: row.contactPhone,
-    address: row.address,
-    email: row.email,
-    footerText: row.footerText,
+    address: rebrandStoreText(row.address),
+    email: rebrandStoreText(row.email),
+    footerText: rebrandStoreText(row.footerText),
     quickLinks,
   };
 }
