@@ -44,7 +44,7 @@ function SupportLockState({ nextPath }: { nextPath: string }) {
       </div>
       <p className="text-sm font-bold">برای استفاده از پشتیبانی وارد حساب کاربری شوید</p>
       <p className="max-w-xs text-caption">
-        پس از ورود می‌توانید با کارشناسان مارشال گفتگوی آنلاین داشته باشید و درخواست تماس ثبت کنید.
+        پس از ورود می‌توانید با کارشناسان بلو هوم گفتگوی آنلاین داشته باشید و درخواست تماس ثبت کنید.
       </p>
       <div className="flex w-full max-w-64 flex-col gap-2">
         <Button asChild className="min-h-11">
@@ -105,7 +105,7 @@ export function SupportDrawer({ open, onOpenChange, onUnreadRefresh }: SupportDr
     variant === "sheet" ? (
       <SheetHeader className="shrink-0 space-y-1 border-b p-4 ps-12 text-start">
         <SheetTitle className="text-base font-bold text-foreground">
-          مرکز پشتیبانی مارشال
+          مرکز پشتیبانی بلو هوم
         </SheetTitle>
         <SheetDescription className="text-caption text-muted-foreground">
           گفتگوی آنلاین با کارشناسان یا ثبت درخواست تماس تلفنی
@@ -114,7 +114,7 @@ export function SupportDrawer({ open, onOpenChange, onUnreadRefresh }: SupportDr
     ) : (
       <DrawerHeader className="relative shrink-0 space-y-1 border-b p-4 text-start">
         <DrawerTitle className="text-base font-bold text-foreground">
-          مرکز پشتیبانی مارشال
+          مرکز پشتیبانی بلو هوم
         </DrawerTitle>
         <DrawerDescription className="text-caption text-muted-foreground">
           گفتگوی آنلاین با کارشناسان یا ثبت درخواست تماس تلفنی
