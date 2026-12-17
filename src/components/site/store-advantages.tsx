@@ -19,13 +19,13 @@ const ADVANTAGES = [
   {
     icon: Headset,
     title: "پشتیبانی قابل اتکا",
-    description: "تیم فروش مارشال پاسخ‌گوی سؤالات شما پیش و پس از انتخاب محصول است.",
+    description: "تیم فروش بلو هوم پاسخ‌گوی سؤالات شما پیش و پس از انتخاب محصول است.",
   },
 ];
 
 export function StoreAdvantages() {
   return (
-    <section aria-label="مزایای فروشگاه مارشال">
+    <section aria-label="مزایای فروشگاه بلو هوم">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {ADVANTAGES.map((item) => (
           <div
