@@ -89,7 +89,7 @@ export function MultiImageManager({ value, onChange }: MultiImageManagerProps) {
         {images.map((url, index) => (
           <div
             key={`${url}-${index}`}
-            className="group relative aspect-square overflow-hidden rounded-lg border border-border bg-white"
+            className="group relative aspect-[2/3] overflow-hidden rounded-lg border border-border bg-white"
           >
             <ProductImage
               src={url}
