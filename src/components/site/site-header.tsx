@@ -499,7 +499,7 @@ export function SiteHeader() {
           />
         </form>
         {showSuggestions && hasSuggestions && (
-          <div className="absolute inset-x-4 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-xl border bg-popover p-2 shadow-lg marshall-scrollbar">
+          <div className="absolute inset-x-4 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-xl border bg-popover p-2 shadow-lg blue-home-scrollbar">
             {results.products.map((p) => (
               <Link
                 key={p.id}
