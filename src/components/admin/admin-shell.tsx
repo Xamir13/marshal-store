@@ -134,7 +134,7 @@ function SidebarBrand() {
 
 function SidebarNav({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
-    <nav aria-label="منوی پنل مدیریت" className="flex-1 space-y-3 overflow-y-auto marshall-scrollbar px-3 py-2">
+    <nav aria-label="منوی پنل مدیریت" className="flex-1 space-y-3 overflow-y-auto blue-home-scrollbar px-3 py-2">
       {NAV_GROUPS.map((group) => (
         <div key={group.title}>
           <p className="px-3 pb-1 pt-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground/70">
