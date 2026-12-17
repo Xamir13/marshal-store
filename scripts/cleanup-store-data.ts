@@ -19,7 +19,7 @@
  *   - Administrator and customer accounts, sessions, auth configuration
  *   - Site settings, social links, buying guides (content, not promo media)
  *   - The BLUE HOME logo assets
- *     (public/brand/product-bg-template.png) — both live OUTSIDE uploads
+ *     (public/brand/blue-home-logo.webp) — both live OUTSIDE uploads
  *
  * Safety:
  *   1. Creates a verified PostgreSQL custom-format backup with pg_dump plus a
