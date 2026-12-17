@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Product main-image manager.
  *
  * The uploaded photo is preserved exactly as it is (no AI background
- * removal, no cutout). The MARSHALL brand template is applied automatically
+ * removal, no cutout). The BLUE HOME brand template is applied automatically
  * at display time, so the preview below shows precisely what shoppers will
  * see on the storefront.
  */
@@ -74,7 +74,7 @@ export function ProductMainImageManager({
         });
         toast({
           title: "تصویر محصول بارگذاری شد",
-          description: "تصویر روی پس‌زمینه استاندارد مارشال نمایش داده می‌شود",
+          description: "تصویر محصول روی پس‌زمینهٔ سفید همراه با نشان بلو هوم نمایش داده می‌شود",
         });
         return;
       }
@@ -112,7 +112,7 @@ export function ProductMainImageManager({
             <figcaption className="flex items-center justify-between gap-2 px-3 py-2">
               <span className="text-caption font-medium">تصویر نمایش در سایت</span>
               <Badge className="border-transparent bg-emerald-100 text-emerald-800">
-                پس‌زمینه استاندارد مارشال
+                پس‌زمینهٔ سفید بلو هوم
               </Badge>
             </figcaption>
           </figure>
@@ -133,7 +133,7 @@ export function ProductMainImageManager({
               {uploading ? "در حال بارگذاری..." : "بارگذاری تصویر محصول"}
             </span>
             <span className="text-caption text-center">
-              تصویر اصلی حفظ می‌شود و روی پس‌زمینه استاندارد فروشگاه (لوگوی مارشال) نمایش داده می‌شود
+              تصویر اصلی حفظ می‌شود و روی پس‌زمینه استاندارد فروشگاه (لوگوی بلو هوم) نمایش داده می‌شود
             </span>
           </button>
         )}
@@ -195,7 +195,7 @@ export function ProductMainImageManager({
 
       <p className="text-caption">
         JPG، PNG یا WebP تا ۴ مگابایت. تصویر اصلی محصول بدون هیچ تغییری حفظ می‌شود و به‌صورت
-        یکنواخت روی پس‌زمینه استاندارد فروشگاه (قالب برند مارشال) در سراسر سایت نمایش داده می‌شود.
+        یکنواخت روی پس‌زمینه استاندارد فروشگاه (نشان بلو هوم) در سراسر سایت نمایش داده می‌شود.
       </p>
     </div>
   );
