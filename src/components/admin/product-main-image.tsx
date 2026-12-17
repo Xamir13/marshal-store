@@ -13,9 +13,8 @@ import { cn } from "@/lib/utils";
  * Product main-image manager.
  *
  * The uploaded photo is preserved exactly as it is (no AI background
- * removal, no cutout). The BLUE HOME brand template is applied automatically
- * at display time, so the preview below shows precisely what shoppers will
- * see on the storefront.
+ * removal, no cutout). A clean white product canvas and the exact BLUE HOME logo are applied at
+ * display time, so the preview below shows precisely what shoppers will see.
  */
 
 export interface ProductImagePatch {
@@ -133,7 +132,7 @@ export function ProductMainImageManager({
               {uploading ? "در حال بارگذاری..." : "بارگذاری تصویر محصول"}
             </span>
             <span className="text-caption text-center">
-              تصویر اصلی حفظ می‌شود و روی پس‌زمینه استاندارد فروشگاه (لوگوی بلو هوم) نمایش داده می‌شود
+              تصویر اصلی حفظ می‌شود؛ نشان بلو هوم در پایین تصویر، روی پس‌زمینه سفید نمایش داده می‌شود
             </span>
           </button>
         )}
@@ -195,7 +194,7 @@ export function ProductMainImageManager({
 
       <p className="text-caption">
         JPG، PNG یا WebP تا ۴ مگابایت. تصویر اصلی محصول بدون هیچ تغییری حفظ می‌شود و به‌صورت
-        یکنواخت روی پس‌زمینه استاندارد فروشگاه (نشان بلو هوم) در سراسر سایت نمایش داده می‌شود.
+        یکنواخت روی پس‌زمینه سفید و همراه نشان بلو هوم در سراسر سایت نمایش داده می‌شود.
       </p>
     </div>
   );
