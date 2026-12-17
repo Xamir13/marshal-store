@@ -11,8 +11,8 @@ function BlueHomeMark() {
     <Image
       src="/brand/blue-home-logo.webp"
       alt="لوگوی بلو هوم"
-      width={1529}
-      height={1029}
+      width={256}
+      height={172}
       className="contact-profile-card__mark"
     />
   );
