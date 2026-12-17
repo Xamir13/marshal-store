@@ -299,206 +299,6 @@
 
 
 /* ---------------------------------------------------------------------------
-   MARSHALL initial storefront loader — dual aurora half-rings
-   Large outer arc: brand blue. Smaller inner arc: brand red.
---------------------------------------------------------------------------- */
-.marshall-initial-loader {
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 44%, rgb(26 86 219 / 4%), transparent 34%),
-    #fff;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 450ms ease;
-}
-
-.marshall-initial-loader.is-exiting {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.marshall-initial-loader__content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 2rem;
-  text-align: center;
-}
-
-.marshall-dual-ring {
-  position: relative;
-  display: grid;
-  width: 8rem;
-  height: 8rem;
-  place-items: center;
-  margin-bottom: 0.45rem;
-}
-
-.marshall-dual-ring__arc {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  -webkit-mask: radial-gradient(
-    farthest-side,
-    transparent calc(100% - var(--ring-thickness) - 1px),
-    #000 calc(100% - var(--ring-thickness))
-  );
-  mask: radial-gradient(
-    farthest-side,
-    transparent calc(100% - var(--ring-thickness) - 1px),
-    #000 calc(100% - var(--ring-thickness))
-  );
-  will-change: transform;
-}
-
-.marshall-dual-ring__arc--outer {
-  --ring-thickness: 8px;
-  inset: 0;
-  background-image: conic-gradient(
-    from 0deg,
-    transparent 0deg 90deg,
-    #1a56db 90deg 270deg,
-    transparent 270deg 360deg
-  );
-  filter: drop-shadow(0 0 7px rgb(26 86 219 / 42%));
-  animation: marshall-ring-clockwise 3.6s linear infinite;
-}
-
-.marshall-dual-ring__arc--inner {
-  --ring-thickness: 7px;
-  inset: 1.15rem;
-  background-image: conic-gradient(
-    from 0deg,
-    transparent 0deg 90deg,
-    #dc2626 90deg 270deg,
-    transparent 270deg 360deg
-  );
-  filter: drop-shadow(0 0 7px rgb(220 38 38 / 38%));
-  animation: marshall-ring-clockwise 2.8s linear infinite;
-}
-
-.marshall-dual-ring__glow {
-  position: absolute;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(26 86 219 / 16%) 0%,
-    rgb(220 38 38 / 7%) 48%,
-    transparent 74%
-  );
-  filter: blur(5px);
-}
-
-@keyframes marshall-ring-clockwise {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.marshall-initial-loader__brand {
-  color: #1c2433;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.015em;
-}
-
-.marshall-initial-loader__caption {
-  margin: 0;
-  color: #5c6b80;
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marshall-dual-ring__arc--outer,
-  .marshall-dual-ring__arc--inner {
-    animation: none;
-  }
-
-  .marshall-initial-loader {
-    transition-duration: 1ms;
-  }
-}
-
-
-/* Source-faithful, crisp vector trace of the Marshall mark. */
-.marshall-dual-ring__mark {
-  position: absolute;
-  z-index: 2;
-  display: block;
-  width: 3.2rem;
-  max-width: calc(100% - 1rem);
-  height: auto;
-  max-height: 1.9rem;
-  overflow: visible;
-  shape-rendering: geometricPrecision;
-}
-
-.marshall-dual-ring__letter {
-  fill: #0a255a;
-  opacity: 0;
-  transform: scale(0.985);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: marshall-mark-letter 850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
-}
-
-.marshall-dual-ring__swoosh {
-  fill: #d01e21;
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: marshall-mark-swoosh 1250ms cubic-bezier(0.35, 0, 0.2, 1) 0ms forwards;
-}
-
-@keyframes marshall-mark-letter {
-  0% {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes marshall-mark-swoosh {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  18% {
-    opacity: 0.82;
-  }
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marshall-dual-ring__letter,
-  .marshall-dual-ring__swoosh {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-  }
-}
-
-
-/* ---------------------------------------------------------------------------
    MARSHALL admin switches — springy squeeze track
    ON: brand blue track with a white thumb.
    OFF: clean white track with a brand-blue thumb.
@@ -644,11 +444,17 @@
 .contact-profile__scene {
   position: relative;
   min-height: 390px;
+  height: 390px;
+  min-height: 390px;
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
   transition: transform 850ms cubic-bezier(0.2, 0.78, 0.18, 1);
 }
 
 .contact-profile__scene.is-flipped {
+  -webkit-transform: rotateY(180deg);
   transform: rotateY(180deg);
 }
 
@@ -712,8 +518,11 @@
 
 .contact-profile__mark {
   display: block;
-  width: 88px;
+  width: 100%;
+  max-width: 104px;
+  max-height: 76px;
   height: auto;
+  object-fit: contain;
   filter: drop-shadow(0 2px 2px rgb(255 255 255 / 30%));
 }
 
@@ -757,6 +566,7 @@
 }
 
 .contact-profile__back {
+  -webkit-transform: rotateY(180deg);
   transform: rotateY(180deg);
   background:
     radial-gradient(ellipse at 95% 0%, rgb(255 255 255 / 65%), transparent 36%),
@@ -880,6 +690,7 @@
 @media (max-width: 640px) {
   .contact-profile__scene,
   .contact-profile__face {
+    height: 360px;
     min-height: 360px;
   }
   .contact-profile__face {
