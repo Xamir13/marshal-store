@@ -160,16 +160,16 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "article",
-      title: `${guide.title} | راهنمای خرید مارشال`,
+      title: `${guide.title} | راهنمای خرید بلو هوم`,
       description: socialDescription,
       url: absoluteUrl(canonical),
-      images: ["/brand/marshal-og.png"],
+      images: ["/brand/blue-home-logo.webp"],
     },
     twitter: {
       card: "summary_large_image",
       title: guide.title,
       description: socialDescription,
-      images: ["/brand/marshal-og.png"],
+      images: ["/brand/blue-home-logo.webp"],
     },
   };
 }
