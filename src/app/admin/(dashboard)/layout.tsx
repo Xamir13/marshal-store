@@ -5,7 +5,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { ForceChangePassword } from "@/components/admin/force-change-password";
 
 export const metadata: Metadata = {
-  title: { absolute: "پنل مدیریت | مارشال" },
+  title: { absolute: "پنل مدیریت | بلو هوم" },
   robots: { index: false, follow: false },
 };
 
