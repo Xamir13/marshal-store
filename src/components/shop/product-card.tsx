@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
   return (
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div className="relative aspect-[2/3] overflow-hidden bg-white">
         <Link
           href={`/products/${product.slug}`}
           aria-label={`مشاهده جزئیات ${product.title}`}
