@@ -22,28 +22,28 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "خرید لوازم خانگی و الکترونیکی",
   description:
-    "محصولات لوازم خانگی و الکترونیکی مارشال را بررسی کنید، دسته‌بندی‌ها و راهنمای خرید را ببینید و قیمت و موجودی را تلفنی استعلام بگیرید.",
+    "محصولات لوازم خانگی و الکترونیکی بلو هوم را بررسی کنید، دسته‌بندی‌ها و راهنمای خرید را ببینید و قیمت و موجودی را تلفنی استعلام بگیرید.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "فروشگاه مارشال | لوازم خانگی و الکترونیکی",
+    title: "فروشگاه بلو هوم | لوازم خانگی و الکترونیکی",
     description:
-      "مشاهده محصولات لوازم خانگی و الکترونیکی و راهنمای خرید در فروشگاه مارشال؛ استعلام قیمت و موجودی تلفنی.",
+      "مشاهده محصولات لوازم خانگی و الکترونیکی و راهنمای خرید در فروشگاه بلو هوم؛ استعلام قیمت و موجودی تلفنی.",
     url: "/",
     images: [
       {
-        url: "/brand/marshal-og.png",
+        url: "/brand/blue-home-logo.webp",
         width: 1200,
         height: 630,
-        alt: "فروشگاه مارشال",
+        alt: "فروشگاه بلو هوم",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "فروشگاه مارشال | لوازم خانگی و الکترونیکی",
-    description: "بررسی محصولات و راهنمای خرید؛ استعلام قیمت و موجودی از فروشگاه مارشال.",
-    images: ["/brand/marshal-og.png"],
+    title: "فروشگاه بلو هوم | لوازم خانگی و الکترونیکی",
+    description: "بررسی محصولات و راهنمای خرید؛ استعلام قیمت و موجودی از فروشگاه بلو هوم.",
+    images: ["/brand/blue-home-logo.webp"],
   },
 };
 
@@ -52,7 +52,7 @@ const websiteJsonLd = {
   "@type": "WebSite",
   "@id": absoluteUrl("/#website"),
   url: absoluteUrl("/"),
-  name: "فروشگاه مارشال",
+  name: "فروشگاه بلو هوم",
   publisher: { "@id": absoluteUrl("/#organization") },
   inLanguage: "fa-IR",
   potentialAction: {
@@ -155,7 +155,7 @@ export default async function HomePage() {
         <section aria-label="محصولات منتخب">
           <SectionHeading
             title="محصولات منتخب"
-            subtitle="انتخاب فروشگاه مارشال برای شما"
+            subtitle="انتخاب فروشگاه بلو هوم برای شما"
             href="/products"
           />
           {featuredProducts.length > 0 ? (
@@ -258,7 +258,7 @@ export default async function HomePage() {
 
         {/* Section 8: Store Advantages */}
         <section aria-label="مزایای فروشگاه" className="rounded-2xl bg-muted/60 p-4 sm:p-6">
-          <SectionHeading title="چرا فروشگاه مارشال؟" />
+          <SectionHeading title="چرا فروشگاه بلو هوم؟" />
           <StoreAdvantages />
         </section>
       </div>
