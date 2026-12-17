@@ -7,8 +7,8 @@ export function WebsiteBrandIcon({ className }: { className?: string }) {
       src="/brand/blue-home-logo.webp"
       alt=""
       aria-hidden
-      width={1529}
-      height={1029}
+      width={256}
+      height={172}
       sizes="24px"
       className={className ?? "size-5 object-contain"}
     />
