@@ -32,7 +32,12 @@ export async function getSiteSettings(): Promise<SiteSettingsData> {
   if (row.quickLinks) {
     try {
       const parsed = JSON.parse(row.quickLinks);
-      if (Array.isArray(parsed) && parsed.length > 0) quickLinks = parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        quickLinks = parsed.map((link) => ({
+          ...link,
+          title: rebrandStoreText(typeof link?.title === "string" ? link.title : null) ?? String(link?.title ?? ""),
+        })) as QuickLink[];
+      }
     } catch {
       // fall back to defaults
     }
@@ -58,7 +63,7 @@ export async function getSocialLinks(onlyActive = true): Promise<SocialLinkData[
   });
   return links.map((l) => ({
     id: l.id,
-    platform: l.platform,
+    platform: rebrandStoreText(l.platform) ?? l.platform,
     url: l.url,
     icon: l.icon,
     sortOrder: l.sortOrder,
