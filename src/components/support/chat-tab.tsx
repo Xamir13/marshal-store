@@ -285,7 +285,7 @@ export function ChatTab({ user, onUnreadRefresh }: ChatTabProps) {
           <Store className="size-5 text-accent-foreground" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold">پشتیبانی فروشگاه مارشال</p>
+          <p className="truncate text-sm font-bold">پشتیبانی فروشگاه بلو هوم</p>
           <p className="text-caption">
             {conversation
               ? `وضعیت گفتگو: ${supportStatusLabel(conversation.status)}`
@@ -297,7 +297,7 @@ export function ChatTab({ user, onUnreadRefresh }: ChatTabProps) {
       {/* Message list */}
       <div
         ref={listRef}
-        className="marshall-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"
+        className="blue-home-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"
         role="log"
         aria-label="پیام‌های گفتگوی پشتیبانی"
         aria-live="polite"
