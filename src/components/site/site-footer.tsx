@@ -4,6 +4,7 @@ import { Instagram, MessageCircle, Store } from "lucide-react";
 import { WebsiteBrandIcon } from "@/components/site/website-brand-icon";
 import { Logo } from "@/components/site/logo";
 import { getSiteSettings, getSocialLinks } from "@/lib/settings";
+import { BLUE_HOME_DESCRIPTION, BLUE_HOME_PHONE } from "@/lib/brand-copy";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   instagram: Instagram,
@@ -26,25 +27,22 @@ export async function SiteFooter() {
         <div className="space-y-4">
           <Logo />
           <p className="text-helper leading-7">
-            {settings.footerText ||
-              settings.aboutUs?.slice(0, 220) ||
-              "فروشگاه بلو هوم؛ مرجع خرید لوازم خانگی و کالاهای الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای."}
+            {BLUE_HOME_DESCRIPTION}
           </p>
         </div>
 
         {/* Center column: contact info */}
         <div className="space-y-3">
           <h2 className="text-card-title">اطلاعات تماس</h2>
-          {settings.contactPhone && (
-            <a
-              href={`tel:${settings.contactPhone}`}
-              dir="ltr"
-              className="flex items-center gap-2 text-sm hover:text-primary"
-            >
-              <PhoneCall className="size-4 text-primary" />
-              {settings.contactPhone}
-            </a>
-          )}
+          <a
+            href={`tel:${BLUE_HOME_PHONE}`}
+            dir="ltr"
+            className="flex items-center gap-2 text-sm font-medium hover:text-primary"
+            aria-label="تماس با بلو هوم"
+          >
+            <PhoneCall className="size-4 text-primary" />
+            {BLUE_HOME_PHONE}
+          </a>
           <p className="flex items-start gap-2 text-sm leading-7 text-muted-foreground">
             <MapPin className="mt-1 size-4 shrink-0 text-primary" />
             اصفهان، خیابان هاتف، کوچه یخچال، فروشگاه صالحی

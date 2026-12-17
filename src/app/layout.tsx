@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { getSiteUrl } from "@/lib/site-url";
 import { serializeJsonLd } from "@/lib/seo";
+import { BLUE_HOME_DESCRIPTION } from "@/lib/brand-copy";
 
 const siteUrl = getSiteUrl();
 
@@ -14,7 +15,7 @@ const organizationJsonLd = siteUrl
       name: "فروشگاه بلو هوم",
       url: siteUrl,
       description:
-        "فروشگاه آنلاین بلو هوم؛ معرفی و بررسی لوازم خانگی و کالاهای الکترونیکی همراه با امکان استعلام قیمت و موجودی.",
+        BLUE_HOME_DESCRIPTION,
       logo: {
         "@type": "ImageObject",
         url: `${siteUrl}/brand/blue-home-logo.webp`,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | فروشگاه بلو هوم",
   },
   description:
-    "بلو هوم؛ بررسی و مقایسه لوازم خانگی و الکترونیکی، مطالعه راهنمای خرید و استعلام قیمت و موجودی با تماس با فروشگاه.",
+    BLUE_HOME_DESCRIPTION,
   keywords: [
     "فروشگاه بلو هوم",
     "بلو هوم",
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "فروشگاه بلو هوم",
     title: "بلو هوم | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
-      "محصولات لوازم خانگی و الکترونیکی، راهنمای خرید و استعلام قیمت و موجودی از فروشگاه بلو هوم.",
+      BLUE_HOME_DESCRIPTION,
     images: [
       {
         url: "/brand/blue-home-logo.webp",
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "بلو هوم | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
-      "بررسی محصولات و راهنمای خرید لوازم خانگی؛ استعلام قیمت و موجودی از فروشگاه بلو هوم.",
+      BLUE_HOME_DESCRIPTION,
     images: ["/brand/blue-home-logo.webp"],
   },
   robots: {
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "256x172" },
+      { url: "/brand/blue-home-favicon.png", type: "image/png", sizes: "256x256" },
     ],
     apple: [{ url: "/brand/blue-home-logo.webp", sizes: "256x172" }],
   },

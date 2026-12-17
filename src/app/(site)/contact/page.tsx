@@ -13,11 +13,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { WebsiteBrandIcon } from "@/components/site/website-brand-icon";
 import { ContactProfileCard } from "@/components/site/contact-profile-card";
+import { BLUE_HOME_DESCRIPTION, BLUE_HOME_PHONE } from "@/lib/brand-copy";
 
 export const metadata: Metadata = {
   title: "تماس با ما",
-  description:
-    "راه‌های ارتباط با فروشگاه بلو هوم برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها.",
+  description: BLUE_HOME_DESCRIPTION,
   alternates: { canonical: "/contact" },
 };
 
@@ -27,8 +27,16 @@ export default function ContactPage() {
       <header className="mb-8 space-y-2">
         <h1 className="text-page-title">تماس با ما</h1>
         <p className="text-helper">
-          برای استعلام قیمت، مشاوره خرید و پیگیری درخواست‌ها با فروشگاه بلو هوم در ارتباط باشید.
+          {BLUE_HOME_DESCRIPTION}
         </p>
+        <a
+          href={`tel:${BLUE_HOME_PHONE}`}
+          dir="ltr"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <PhoneCall className="size-4" aria-hidden />
+          {BLUE_HOME_PHONE}
+        </a>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">

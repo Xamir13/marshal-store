@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowLeftRight, Check, Clock3, Copy, MapPin, Phone } from "lucide-react";
+import { BLUE_HOME_PHONE } from "@/lib/brand-copy";
 
-const PHONE = "09133941713";
+const PHONE = BLUE_HOME_PHONE;
 
 function BlueHomeMark() {
   return (
