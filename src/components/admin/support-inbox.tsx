@@ -348,7 +348,7 @@ export function SupportInbox() {
           </div>
         </div>
 
-        <div className="marshall-scrollbar min-h-0 flex-1 overflow-y-auto">
+        <div className="blue-home-scrollbar min-h-0 flex-1 overflow-y-auto">
           {listLoading && items.length === 0 ? (
             <div className="space-y-3 p-3" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
@@ -513,7 +513,7 @@ export function SupportInbox() {
             {/* Messages */}
             <div
               ref={threadScrollRef}
-              className="marshall-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto p-4 max-lg:max-h-[55dvh]"
+              className="blue-home-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto p-4 max-lg:max-h-[55dvh]"
               role="log"
               aria-label="پیام‌های گفتگو"
             >
