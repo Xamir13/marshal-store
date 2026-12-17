@@ -28,7 +28,7 @@ export async function SiteFooter() {
           <p className="text-helper leading-7">
             {settings.footerText ||
               settings.aboutUs?.slice(0, 220) ||
-              "فروشگاه مارشال؛ مرجع خرید لوازم خانگی و کالاهای الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای."}
+              "فروشگاه بلو هوم؛ مرجع خرید لوازم خانگی و کالاهای الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای."}
           </p>
         </div>
 
@@ -45,12 +45,10 @@ export async function SiteFooter() {
               {settings.contactPhone}
             </a>
           )}
-          {settings.address && (
-            <p className="flex items-start gap-2 text-sm leading-7 text-muted-foreground">
-              <MapPin className="mt-1 size-4 shrink-0 text-primary" />
-              {settings.address}
-            </p>
-          )}
+          <p className="flex items-start gap-2 text-sm leading-7 text-muted-foreground">
+            <MapPin className="mt-1 size-4 shrink-0 text-primary" />
+            اصفهان، خیابان هاتف، کوچه یخچال، فروشگاه صالحی
+          </p>
           {settings.email && (
             <a
               href={`mailto:${settings.email}`}
@@ -68,7 +66,7 @@ export async function SiteFooter() {
 
         {/* Left column: social + quick links */}
         <div className="space-y-4">
-          <h2 className="text-card-title">مارشال را دنبال کنید</h2>
+          <h2 className="text-card-title">بلو هوم را دنبال کنید</h2>
           {social.length > 0 ? (
             <ul className="flex flex-wrap gap-2">
               {social.map((link) => {
@@ -112,7 +110,7 @@ export async function SiteFooter() {
           support widget (fixed bottom-right, h-14 + bottom-4). */}
       <div className="border-t py-4 pb-20 sm:pb-4">
         <p className="mx-auto max-w-7xl px-4 text-center text-caption">
-          © {year} فروشگاه مارشال — تمامی حقوق محفوظ است.
+          © {year} فروشگاه بلو هوم — تمامی حقوق محفوظ است.
         </p>
       </div>
     </footer>
