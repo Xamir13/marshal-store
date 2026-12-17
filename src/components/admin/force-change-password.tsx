@@ -114,7 +114,7 @@ export function ForceChangePassword() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-2">
           <Logo />
-          <p className="text-caption">پنل مدیریت فروشگاه مارشال</p>
+          <p className="text-caption">پنل مدیریت فروشگاه بلو هوم</p>
         </div>
 
         <Card>
