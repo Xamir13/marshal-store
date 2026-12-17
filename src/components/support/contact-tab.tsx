@@ -131,7 +131,7 @@ export function ContactTab({ user }: ContactTabProps) {
           </span>
         </p>
         <p className="max-w-xs text-caption">
-          کارشناسان فروشگاه مارشال در سریع‌ترین زمان از طریق روش تماس انتخاب‌شده با شما در ارتباط
+          کارشناسان فروشگاه بلو هوم در سریع‌ترین زمان از طریق روش تماس انتخاب‌شده با شما در ارتباط
           خواهند بود.
         </p>
         <Button variant="outline" className="mt-2 min-h-11" onClick={() => setDone(null)}>
@@ -142,10 +142,10 @@ export function ContactTab({ user }: ContactTabProps) {
   }
 
   return (
-    <div className="marshall-scrollbar min-h-0 flex-1 overflow-y-auto">
+    <div className="blue-home-scrollbar min-h-0 flex-1 overflow-y-auto">
       <form ref={formRef} onSubmit={submit} className="space-y-4 p-4 pb-8" noValidate>
         <p className="text-caption">
-          فرم زیر را تکمیل کنید؛ کارشناسان مارشال در سریع‌ترین زمان با شما تماس می‌گیرند.
+          فرم زیر را تکمیل کنید؛ کارشناسان بلو هوم در سریع‌ترین زمان با شما تماس می‌گیرند.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
