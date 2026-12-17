@@ -186,7 +186,7 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
 
   return (
     <div className="space-y-3">
-      {/* Main stage — standardized MARSHALL template canvas */}
+      {/* Main stage — standardized BLUE HOME template canvas */}
       <div
         ref={stageRef}
         onPointerMove={handlePointerMove}
@@ -254,7 +254,7 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
         <div
           role="group"
           aria-label="تصاویر محصول"
-          className="marshall-scrollbar flex gap-2 overflow-x-auto pb-1"
+          className="blue-home-scrollbar flex gap-2 overflow-x-auto pb-1"
         >
           {gallery.map((url, index) => (
             <button
@@ -317,7 +317,7 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
             </span>
           </div>
 
-          {/* Image stage with gestures — standardized MARSHALL template canvas */}
+          {/* Image stage with gestures — standardized BLUE HOME template canvas */}
           <div
             className="flex h-full w-full touch-none select-none items-center justify-center overflow-hidden bg-white"
             onTouchStart={onTouchStart}
@@ -376,7 +376,7 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
           {/* Bottom thumbnails */}
           {gallery.length > 1 && (
             <div className="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background/90 to-transparent px-4 pb-4 pt-6">
-              <div className="marshall-scrollbar mx-auto flex max-w-full gap-2 overflow-x-auto">
+              <div className="blue-home-scrollbar mx-auto flex max-w-full gap-2 overflow-x-auto">
                 {gallery.map((url, index) => (
                   <button
                     key={`viewer-${url}-${index}`}
