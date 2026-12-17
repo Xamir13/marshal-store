@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   MARSHALL Brand Typography — IRANYekan (FaNum) local font
+   BLUE HOME Brand Typography — IRANYekan (FaNum) local font
    Only the Regular weight file was supplied by the store owner; heavier
    weights are synthesized by the browser (font-synthesis) until additional
    weight files are provided.
@@ -69,7 +69,7 @@
   --card-foreground: #1c2433;
   --popover: #ffffff;
   --popover-foreground: #1c2433;
-  /* MARSHALL brand blue */
+  /* BLUE HOME brand blue */
   --primary: #1a56db;
   --primary-foreground: #ffffff;
   --secondary: #eef2f7;
@@ -78,7 +78,7 @@
   --muted-foreground: #5c6b80;
   --accent: #eaf1fd;
   --accent-foreground: #123c8f;
-  /* MARSHALL brand red */
+  /* BLUE HOME brand red */
   --destructive: #dc2626;
   --brand-red: #dc2626;
   --brand-red-soft: #fdecec;
@@ -176,17 +176,17 @@
 .text-helper { font-size: 0.8125rem; line-height: 1.7; color: var(--muted-foreground); }
 
 /* Thin elegant scrollbar for long lists / horizontal scrollers */
-.marshall-scrollbar {
+.blue-home-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #c3cfdf transparent;
 }
-.marshall-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-.marshall-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.marshall-scrollbar::-webkit-scrollbar-thumb {
+.blue-home-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.blue-home-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.blue-home-scrollbar::-webkit-scrollbar-thumb {
   background: #c3cfdf;
   border-radius: 999px;
 }
-.marshall-scrollbar::-webkit-scrollbar-thumb:hover { background: #9fb0c6; }
+.blue-home-scrollbar::-webkit-scrollbar-thumb:hover { background: #9fb0c6; }
 
 .no-scrollbar {
   -ms-overflow-style: none;
@@ -208,15 +208,15 @@
 
 
 /* ---------------------------------------------------------------------------
-   MARSHALL Floating Labels — silky, subtle motion
+   BLUE HOME Floating Labels — silky, subtle motion
    Resting label/input color follows --foreground; focused state uses --primary.
 --------------------------------------------------------------------------- */
-.marshall-floating-field {
+.blue-home-floating-field {
   position: relative;
   isolation: isolate;
 }
 
-.marshall-floating-field > [data-slot="input"] {
+.blue-home-floating-field > [data-slot="input"] {
   box-sizing: border-box;
   height: 3.25rem;
   padding-block: 1.05rem 0.4rem;
@@ -233,12 +233,12 @@
     color 220ms ease;
 }
 
-.marshall-floating-field > [data-slot="input"]::placeholder {
+.blue-home-floating-field > [data-slot="input"]::placeholder {
   color: transparent;
   opacity: 0;
 }
 
-.marshall-floating-label {
+.blue-home-floating-label {
   position: absolute;
   z-index: 1;
   inset-inline-end: 0.75rem;
@@ -259,8 +259,8 @@
     font-size 220ms ease;
 }
 
-.marshall-floating-field > [data-slot="input"]:focus,
-.marshall-floating-field > [data-slot="input"]:focus-visible {
+.blue-home-floating-field > [data-slot="input"]:focus,
+.blue-home-floating-field > [data-slot="input"]:focus-visible {
   border-color: var(--primary);
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent),
@@ -268,42 +268,42 @@
   outline: none;
 }
 
-.marshall-floating-field > [data-slot="input"]:focus + .marshall-floating-label,
-.marshall-floating-field > [data-slot="input"]:not(:placeholder-shown) + .marshall-floating-label {
+.blue-home-floating-field > [data-slot="input"]:focus + .blue-home-floating-label,
+.blue-home-floating-field > [data-slot="input"]:not(:placeholder-shown) + .blue-home-floating-label {
   top: 0;
   transform: translateY(-50%) scale(0.84);
 }
 
-.marshall-floating-field > [data-slot="input"]:not(:placeholder-shown) + .marshall-floating-label {
+.blue-home-floating-field > [data-slot="input"]:not(:placeholder-shown) + .blue-home-floating-label {
   color: var(--foreground);
 }
 
-.marshall-floating-field > [data-slot="input"]:focus + .marshall-floating-label {
+.blue-home-floating-field > [data-slot="input"]:focus + .blue-home-floating-label {
   color: var(--primary);
 }
 
-.marshall-floating-field > [data-slot="input"][aria-invalid="true"] {
+.blue-home-floating-field > [data-slot="input"][aria-invalid="true"] {
   border-color: var(--destructive);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--destructive) 10%, transparent);
 }
 
-.marshall-floating-field > [data-slot="input"][aria-invalid="true"]:focus {
+.blue-home-floating-field > [data-slot="input"][aria-invalid="true"]:focus {
   border-color: var(--destructive);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 12%, transparent);
 }
 
-.marshall-floating-field > [data-slot="input"]:disabled {
+.blue-home-floating-field > [data-slot="input"]:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
 
 /* ---------------------------------------------------------------------------
-   MARSHALL admin switches — springy squeeze track
+   BLUE HOME admin switches — springy squeeze track
    ON: brand blue track with a white thumb.
    OFF: clean white track with a brand-blue thumb.
 --------------------------------------------------------------------------- */
-.marshall-admin-switch {
+.blue-home-admin-switch {
   position: relative;
   display: inline-flex;
   width: 46px;
@@ -329,47 +329,47 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.marshall-admin-switch[data-state="checked"] {
+.blue-home-admin-switch[data-state="checked"] {
   border-color: #1a56db;
   background: #1a56db;
   box-shadow:
     inset 0 1px 3px rgb(5 29 91 / 22%),
     0 0 0 1px rgb(26 86 219 / 8%),
     0 3px 9px rgb(26 86 219 / 17%);
-  animation: marshall-switch-track-squeeze 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blue-home-switch-track-squeeze 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.marshall-admin-switch[data-state="unchecked"] {
+.blue-home-admin-switch[data-state="unchecked"] {
   border-color: #d9e0eb;
   background: #fff;
   box-shadow:
     inset 0 1px 2px rgb(15 23 42 / 7%),
     0 1px 1px rgb(15 23 42 / 3%);
-  animation: marshall-switch-track-squeeze 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blue-home-switch-track-squeeze 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.marshall-admin-switch:focus-visible {
+.blue-home-admin-switch:focus-visible {
   box-shadow:
     0 0 0 3px rgb(26 86 219 / 17%),
     inset 0 1px 2px rgb(15 23 42 / 5%);
 }
 
-.marshall-admin-switch[data-state="checked"]:focus-visible {
+.blue-home-admin-switch[data-state="checked"]:focus-visible {
   box-shadow:
     0 0 0 3px rgb(26 86 219 / 22%),
     0 3px 9px rgb(26 86 219 / 17%);
 }
 
-.marshall-admin-switch:active {
+.blue-home-admin-switch:active {
   transform: scaleX(0.94);
 }
 
-.marshall-admin-switch:disabled {
+.blue-home-admin-switch:disabled {
   cursor: not-allowed;
   opacity: 0.48;
 }
 
-.marshall-admin-switch__thumb {
+.blue-home-admin-switch__thumb {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -390,25 +390,25 @@
   will-change: left, transform;
 }
 
-.marshall-admin-switch[data-state="checked"] .marshall-admin-switch__thumb {
+.blue-home-admin-switch[data-state="checked"] .blue-home-admin-switch__thumb {
   left: calc(100% - 21px);
   background: #fff;
   box-shadow:
     0 1px 4px rgb(5 29 91 / 24%),
     inset 0 1px 0 rgb(255 255 255 / 80%);
-  animation: marshall-switch-thumb-spring 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blue-home-switch-thumb-spring 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.marshall-admin-switch[data-state="unchecked"] .marshall-admin-switch__thumb {
+.blue-home-admin-switch[data-state="unchecked"] .blue-home-admin-switch__thumb {
   left: 3px;
   background: #1a56db;
   box-shadow:
     0 1px 3px rgb(15 23 42 / 18%),
     inset 0 1px 0 rgb(255 255 255 / 28%);
-  animation: marshall-switch-thumb-spring 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blue-home-switch-thumb-spring 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes marshall-switch-track-squeeze {
+@keyframes blue-home-switch-track-squeeze {
   0% { transform: scaleX(1); }
   28% { transform: scaleX(0.88); }
   62% { transform: scaleX(1.045); }
@@ -416,7 +416,7 @@
   100% { transform: scaleX(1); }
 }
 
-@keyframes marshall-switch-thumb-spring {
+@keyframes blue-home-switch-thumb-spring {
   0% { transform: scale(1, 1); }
   30% { transform: scale(1.18, 0.86); }
   58% { transform: scale(0.9, 1.12); }
@@ -425,8 +425,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marshall-admin-switch,
-  .marshall-admin-switch__thumb {
+  .blue-home-admin-switch,
+  .blue-home-admin-switch__thumb {
     animation: none !important;
     transition: none !important;
   }
@@ -709,7 +709,7 @@
 
 
 /* ---------------------------------------------------------------------------
-   MARSHALL homepage quick-link hover microinteractions
+   BLUE HOME homepage quick-link hover microinteractions
    One-shot hover accents inspired by IconiMotion commerce icons:
    pop, nudge-up-right, swing, tilt and beat. Kept subtle and motion-safe.
 --------------------------------------------------------------------------- */
@@ -718,37 +718,37 @@
   transform-origin: center;
 }
 
-@keyframes marshall-quick-link-pop {
+@keyframes blue-home-quick-link-pop {
   0% { transform: scale(1) rotate(0deg); }
   35% { transform: scale(1.12) rotate(-8deg); }
   70% { transform: scale(0.98) rotate(2deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
-@keyframes marshall-quick-link-rise {
+@keyframes blue-home-quick-link-rise {
   0%, 100% { transform: translate(0, 0); }
   40% { transform: translate(1.5px, -1.5px); }
 }
 
-@keyframes marshall-quick-link-swing {
+@keyframes blue-home-quick-link-swing {
   0%, 100% { transform: rotate(0deg); }
   22% { transform: rotate(11deg); }
   48% { transform: rotate(-7deg); }
   72% { transform: rotate(3deg); }
 }
 
-@keyframes marshall-quick-link-twinkle {
+@keyframes blue-home-quick-link-twinkle {
   0%, 100% { transform: rotate(0deg) scale(1); }
   32% { transform: rotate(14deg) scale(1.14); }
   68% { transform: rotate(-5deg) scale(0.98); }
 }
 
-@keyframes marshall-quick-link-tilt {
+@keyframes blue-home-quick-link-tilt {
   0%, 100% { transform: rotate(0deg); }
   40% { transform: rotate(-12deg); }
 }
 
-@keyframes marshall-quick-link-beat {
+@keyframes blue-home-quick-link-beat {
   0%, 100% { transform: scale(1); }
   22% { transform: scale(1.12); }
   42% { transform: scale(0.98); }
@@ -757,54 +757,54 @@
 
 @media (hover: hover) {
   .quick-link-card:hover .quick-link-icon--flash {
-    animation: marshall-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .quick-link-card:hover .quick-link-icon--bestseller {
-    animation: marshall-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .quick-link-card:hover .quick-link-icon--offer {
     transform-origin: 50% 0%;
-    animation: marshall-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .quick-link-card:hover .quick-link-icon--new {
-    animation: marshall-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .quick-link-card:hover .quick-link-icon--discount {
-    animation: marshall-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .quick-link-card:hover .quick-link-icon--popular {
-    animation: marshall-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: blue-home-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
 .quick-link-card:focus-visible .quick-link-icon--flash {
-  animation: marshall-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-pop 480ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-link-card:focus-visible .quick-link-icon--bestseller {
-  animation: marshall-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-rise 460ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-link-card:focus-visible .quick-link-icon--offer {
   transform-origin: 50% 0%;
-  animation: marshall-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-swing 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-link-card:focus-visible .quick-link-icon--new {
-  animation: marshall-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-twinkle 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-link-card:focus-visible .quick-link-icon--discount {
-  animation: marshall-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-tilt 460ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-link-card:focus-visible .quick-link-icon--popular {
-  animation: marshall-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: blue-home-quick-link-beat 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
