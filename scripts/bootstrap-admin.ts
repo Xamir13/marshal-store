@@ -1,5 +1,5 @@
 /**
- * MARSHALL administrator bootstrap.
+ * BLUE HOME administrator bootstrap.
  *
  * Reads ADMIN_PHONE / ADMIN_PASSWORD from the server environment and
  * upserts the initial administrator account with a securely hashed password.
