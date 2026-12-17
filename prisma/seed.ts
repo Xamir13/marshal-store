@@ -1,5 +1,5 @@
 /**
- * MARSHALL seed script — idempotent.
+ * BLUE HOME seed script — idempotent.
  * - Bootstraps the ADMIN account from ADMIN_PHONE / ADMIN_PASSWORD env vars.
  * - Creates a demo customer for testing.
  * - Fills clearly-labeled placeholder site settings.
@@ -67,12 +67,12 @@ async function seedDemoCustomer() {
 async function seedSettings() {
   const defaults = {
     aboutUs:
-      "فروشگاه مارشال فروشنده لوازم خانگی و کالاهای الکترونیک است.\nهدف ما انتخاب آسان، اطلاعات شفاف و پاسخ‌گویی سریع به شماست.\n\n(این متن نمونه است؛ از پنل مدیریت > تنظیمات سایت آن را با متن واقعی فروشگاه جایگزین کنید.)",
+      "فروشگاه بلو هوم فروشنده لوازم خانگی و کالاهای الکترونیک است.\nهدف ما انتخاب آسان، اطلاعات شفاف و پاسخ‌گویی سریع به شماست.\n\n(این متن نمونه است؛ از پنل مدیریت > تنظیمات سایت آن را با متن واقعی فروشگاه جایگزین کنید.)",
     contactPhone: "09120000000",
-    address: "آدرس فروشگاه (نمونه) — از پنل مدیریت ویرایش شود",
-    email: "info@marshall-store.example",
+    address: "اصفهان، خیابان هاتف، کوچه یخچال، فروشگاه صالحی",
+    email: "info@blue-home.example",
     footerText:
-      "فروشگاه مارشال؛ مرجع خرید لوازم خانگی و کالاهای الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
+      "فروشگاه بلو هوم؛ مرجع خرید لوازم خانگی و کالاهای الکترونیک با استعلام قیمت تلفنی و پشتیبانی حرفه‌ای.",
     quickLinks: JSON.stringify([
       { title: "پیشنهادهای شگفت‌انگیز", href: "/daily-deals", icon: "zap" },
       { title: "پرفروش‌ترین‌ها", href: "/best-sellers", icon: "trending-up" },
@@ -119,7 +119,7 @@ async function seedBuyingGuides() {
       {
         title: "چطور یخچال مناسب خانه را انتخاب کنیم؟",
         content:
-          "۱. حجم موردنیاز را بر اساس تعداد افراد خانواده تخمین بزنید؛ برای خانواده‌های ۳ تا ۴ نفره یخچال‌های ۲۰ تا ۲۵ فوت معمولاً کافی است.\n۲. نوع یخچال (ساید بای ساید، دوقلو یا تک‌درب) را با فضای آشپزخانه خود بسنجید.\n۳. به سیستم سرمایش بدون برفک، مصرف انرژی و سطح صدا دقت کنید.\n۴. برای اطلاع از قیمت و مدل‌های موجود در فروشگاه مارشال، با ما تماس بگیرید.",
+          "۱. حجم موردنیاز را بر اساس تعداد افراد خانواده تخمین بزنید؛ برای خانواده‌های ۳ تا ۴ نفره یخچال‌های ۲۰ تا ۲۵ فوت معمولاً کافی است.\n۲. نوع یخچال (ساید بای ساید، دوقلو یا تک‌درب) را با فضای آشپزخانه خود بسنجید.\n۳. به سیستم سرمایش بدون برفک، مصرف انرژی و سطح صدا دقت کنید.\n۴. برای اطلاع از قیمت و مدل‌های موجود در فروشگاه بلو هوم، با ما تماس بگیرید.",
         sortOrder: 0,
         isActive: true,
       },
@@ -133,7 +133,7 @@ async function seedBuyingGuides() {
       {
         title: "نکات مهم پیش از خرید تلویزیون",
         content:
-          "۱. اندازه تلویزیون را بر اساس فاصله نشستن انتخاب کنید؛ برای فاصله ۲.۵ متر، سایز ۵۵ تا ۶۵ اینچ پیشنهاد می‌شود.\n۲. رزولوشن 4K امروز استاندارد رایگان‌های هوشمند است.\n۳. سیستم عامل هوشمند و اپلیکیشن‌های پشتیبانی‌شده را بررسی کنید.\n۴. برای مقایسه مدل‌ها و استعلام قیمت، با فروشگاه مارشال تماس بگیرید.",
+          "۱. اندازه تلویزیون را بر اساس فاصله نشستن انتخاب کنید؛ برای فاصله ۲.۵ متر، سایز ۵۵ تا ۶۵ اینچ پیشنهاد می‌شود.\n۲. رزولوشن 4K امروز استاندارد رایگان‌های هوشمند است.\n۳. سیستم عامل هوشمند و اپلیکیشن‌های پشتیبانی‌شده را بررسی کنید.\n۴. برای مقایسه مدل‌ها و استعلام قیمت، با فروشگاه بلو هوم تماس بگیرید.",
         sortOrder: 2,
         isActive: true,
       },
@@ -224,7 +224,7 @@ async function seedProducts() {
       title: "یخچال ساید بای ساید سامسونگ مدل RS68",
       shortDescription: "یخچال ساید بای ساید بدون برفک با طراحی استیل و آبریز داخلی",
       description:
-        "یخچال ساید بای ساید سامسونگ با حجم ۶۱۷ لیتر، سیستم سرمایش Twin Cooling Plus و آبریز و یخ‌ساز داخلی، گزینه‌ای عالی برای خانواده‌های پرجمعیت است.\nطراحی استیل ضد لک و قفسه‌های شیشه‌ای مقاوم، استفاده روزمره را راحت‌تر می‌کند.\nبرای استعلام قیمت و نحوه خرید با فروشگاه مارشال تماس بگیرید.",
+        "یخچال ساید بای ساید سامسونگ با حجم ۶۱۷ لیتر، سیستم سرمایش Twin Cooling Plus و آبریز و یخ‌ساز داخلی، گزینه‌ای عالی برای خانواده‌های پرجمعیت است.\nطراحی استیل ضد لک و قفسه‌های شیشه‌ای مقاوم، استفاده روزمره را راحت‌تر می‌کند.\nبرای استعلام قیمت و نحوه خرید با فروشگاه بلو هوم تماس بگیرید.",
       mainImage: `${S}/fridge.jpg`,
       images: [`${S}/fridge.jpg`, `${S}/kitchen-story-v2.jpg`],
       categoryId: fridgeCat?.id,
@@ -519,7 +519,7 @@ async function seedBanners() {
     data: [
       {
         title: "پرفروش‌ترین لوازم خانگی سال",
-        subtitle: "انتخاب بی‌نظیر مارشال",
+        subtitle: "انتخاب بی‌نظیر بلو هوم",
         description: "از یخچال و ماشین لباسشویی تا کولر گازی؛ همه با استعلام قیمت تلفنی",
         imageUrl: `${S}/banner1-v2.jpg`,
         mobileImageUrl: `${S}/banner1-v2.jpg`,
@@ -562,7 +562,7 @@ async function seedStories() {
     data: [
       { title: "پذیرایی از مشتریان", mediaUrl: `${S}/store-story-v2.jpg`, mediaType: "IMAGE", coverImage: `${S}/store-story-v2.jpg`, sortOrder: 0, isActive: true },
       { title: "آشپزخانه رویایی شما", mediaUrl: `${S}/kitchen-story-v2.jpg`, mediaType: "IMAGE", coverImage: `${S}/kitchen-story-v2.jpg`, sortOrder: 1, isActive: true },
-      { title: "نمایشگاه مارشال", mediaUrl: `${S}/banner1-v2.jpg`, mediaType: "IMAGE", coverImage: `${S}/banner1-v2.jpg`, sortOrder: 2, isActive: true },
+      { title: "نمایشگاه بلو هوم", mediaUrl: `${S}/banner1-v2.jpg`, mediaType: "IMAGE", coverImage: `${S}/banner1-v2.jpg`, sortOrder: 2, isActive: true },
       {
         title: "تور مجازی فروشگاه (نمونه)",
         mediaUrl: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
@@ -582,7 +582,7 @@ async function seedVideos() {
   await db.video.createMany({
     data: [
       {
-        title: "معرفی فروشگاه مارشال (ویدیوی نمونه)",
+        title: "معرفی فروشگاه بلو هوم (ویدیوی نمونه)",
         description: "این ویدیوی نمونه از پنل مدیریت قابل جایگزینی با ویدیوی واقعی فروشگاه است.",
         videoUrl: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
         thumbnailUrl: `${S}/store-story-v2.jpg`,
