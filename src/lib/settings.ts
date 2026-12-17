@@ -14,9 +14,9 @@ const DEFAULT_QUICK_LINKS: QuickLink[] = [
 export function rebrandStoreText(value: string | null): string | null {
   if (value === null) return null;
   return value
+    .replace(/marshall-store/gi, "blue-home")
     .replace(/مارشال(?:\s*استور)?/gi, "بلو هوم")
-    .replace(/\bMARSHALL?(?:\s+STORE)?\b/gi, "BLUE HOME")
-    .replace(/marshall-store/gi, "blue-home");
+    .replace(/\bMARSHALL?(?:\s+STORE)?\b/gi, "BLUE HOME");
 }
 async function ensureSettingsRow() {
   return db.siteSettings.upsert({
