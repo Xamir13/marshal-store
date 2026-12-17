@@ -329,7 +329,7 @@ export function CartView() {
                     </Link>
                   </h3>
                   <p className="text-caption">
-                    {item.product.brandTitle ?? "فروشگاه مارشال"}
+                    {item.product.brandTitle ?? "فروشگاه بلو هوم"}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-2">
