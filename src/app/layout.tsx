@@ -11,35 +11,35 @@ const organizationJsonLd = siteUrl
       "@context": "https://schema.org",
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "فروشگاه مارشال",
+      name: "فروشگاه بلو هوم",
       url: siteUrl,
       description:
-        "فروشگاه آنلاین مارشال؛ معرفی و بررسی لوازم خانگی و کالاهای الکترونیکی همراه با امکان استعلام قیمت و موجودی.",
+        "فروشگاه آنلاین بلو هوم؛ معرفی و بررسی لوازم خانگی و کالاهای الکترونیکی همراه با امکان استعلام قیمت و موجودی.",
       logo: {
         "@type": "ImageObject",
         url: `${siteUrl}/brand/icon-192.png`,
         width: 192,
         height: 192,
       },
-      image: `${siteUrl}/brand/marshal-og.png`,
+      image: `${siteUrl}/brand/blue-home-logo.webp`,
       inLanguage: "fa-IR",
     }
   : null;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  applicationName: "فروشگاه مارشال",
-  creator: "فروشگاه مارشال",
-  publisher: "فروشگاه مارشال",
+  applicationName: "فروشگاه بلو هوم",
+  creator: "فروشگاه بلو هوم",
+  publisher: "فروشگاه بلو هوم",
   title: {
-    default: "مارشال | خرید لوازم خانگی و لوازم الکترونیکی",
-    template: "%s | فروشگاه مارشال",
+    default: "بلو هوم | خرید لوازم خانگی و لوازم الکترونیکی",
+    template: "%s | فروشگاه بلو هوم",
   },
   description:
-    "مارشال؛ بررسی و مقایسه لوازم خانگی و الکترونیکی، مطالعه راهنمای خرید و استعلام قیمت و موجودی با تماس با فروشگاه.",
+    "بلو هوم؛ بررسی و مقایسه لوازم خانگی و الکترونیکی، مطالعه راهنمای خرید و استعلام قیمت و موجودی با تماس با فروشگاه.",
   keywords: [
-    "فروشگاه مارشال",
-    "مارشال",
+    "فروشگاه بلو هوم",
+    "بلو هوم",
     "لوازم خانگی",
     "خرید لوازم خانگی",
     "لوازم برقی",
@@ -52,25 +52,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     ...(siteUrl ? { url: siteUrl } : {}),
-    siteName: "فروشگاه مارشال",
-    title: "مارشال | فروشگاه لوازم خانگی و لوازم الکترونیکی",
+    siteName: "فروشگاه بلو هوم",
+    title: "بلو هوم | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
-      "محصولات لوازم خانگی و الکترونیکی، راهنمای خرید و استعلام قیمت و موجودی از فروشگاه مارشال.",
+      "محصولات لوازم خانگی و الکترونیکی، راهنمای خرید و استعلام قیمت و موجودی از فروشگاه بلو هوم.",
     images: [
       {
-        url: "/brand/marshal-og.png",
-        width: 1200,
-        height: 630,
-        alt: "فروشگاه مارشال؛ لوازم خانگی و الکترونیکی",
+        url: "/brand/blue-home-logo.webp",
+        width: 1529,
+        height: 1029,
+        alt: "فروشگاه بلو هوم؛ لوازم خانگی و الکترونیکی",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "مارشال | فروشگاه لوازم خانگی و لوازم الکترونیکی",
+    title: "بلو هوم | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
-      "بررسی محصولات و راهنمای خرید لوازم خانگی؛ استعلام قیمت و موجودی از فروشگاه مارشال.",
-    images: ["/brand/marshal-og.png"],
+      "بررسی محصولات و راهنمای خرید لوازم خانگی؛ استعلام قیمت و موجودی از فروشگاه بلو هوم.",
+    images: ["/brand/blue-home-logo.webp"],
   },
   robots: {
     index: true,
@@ -85,11 +85,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/icon-48.png", type: "image/png", sizes: "48x48" },
-      { url: "/brand/icon-96.png", type: "image/png", sizes: "96x96" },
-      { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
+      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
+      { url: "/brand/blue-home-logo.webp", type: "image/webp", sizes: "1529x1029" },
     ],
-    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/brand/blue-home-logo.webp", sizes: "1529x1029" }],
   },
   manifest: "/manifest.webmanifest",
 };
