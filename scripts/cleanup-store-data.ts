@@ -1,5 +1,5 @@
 /**
- * MARSHALL — ONE-TIME controlled data cleanup (run manually, never on boot).
+ * BLUE HOME — ONE-TIME controlled data cleanup (run manually, never on boot).
  *
  *   bun scripts/cleanup-store-data.ts
  *
@@ -18,7 +18,7 @@
  *   - Categories + subcategories (+ icons), Brands (+ logos + descriptions)
  *   - Administrator and customer accounts, sessions, auth configuration
  *   - Site settings, social links, buying guides (content, not promo media)
- *   - The MARSHALL logo (public/brand/**) and the product background template
+ *   - The BLUE HOME logo assets
  *     (public/brand/product-bg-template.png) — both live OUTSIDE uploads
  *
  * Safety:
@@ -124,7 +124,7 @@ function deleteUnreferencedUploads(dir: string, urlPrefix: string, preserved: Se
 
 async function main() {
   console.log("============================================================");
-  console.log("MARSHALL one-time store data cleanup");
+  console.log("BLUE HOME one-time store data cleanup");
   console.log(`Started: ${new Date().toISOString()}`);
   console.log("============================================================");
 
