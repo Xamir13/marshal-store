@@ -21,11 +21,11 @@ export function Logo({
       <Image
         src="/brand/blue-home-logo.webp"
         alt="لوگوی بلو هوم"
-        width={1529}
-        height={1029}
+        width={256}
+        height={172}
         priority={priority}
-        sizes={compact ? "80px" : "(max-width: 768px) 90px, 112px"}
-        className={compact ? "h-9 w-auto sm:h-10" : "h-12 w-auto sm:h-14"}
+        sizes={compact ? "88px" : "(max-width: 768px) 116px, 132px"}
+        className={compact ? "h-auto w-[88px] sm:w-24" : "h-auto w-[116px] sm:w-[132px]"}
       />
     </Link>
   );
