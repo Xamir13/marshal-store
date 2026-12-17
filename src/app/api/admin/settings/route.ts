@@ -3,7 +3,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireApiAdmin, logAudit } from "@/lib/auth";
 import { assertSameOrigin, fail, ok } from "@/lib/api";
-import { getSiteSettings, getSocialLinks } from "@/lib/settings";
+import { getSiteSettings, getSocialLinks, rebrandStoreText } from "@/lib/settings";
 
 const opt = (max: number) =>
   z.preprocess(
@@ -62,7 +62,12 @@ export async function GET() {
     getSocialLinks(false),
     db.buyingGuide.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
   ]);
-  return ok({ settings, social, guides });
+  const brandedGuides = guides.map((guide) => ({
+    ...guide,
+    title: rebrandStoreText(guide.title) ?? guide.title,
+    content: rebrandStoreText(guide.content) ?? guide.content,
+  }));
+  return ok({ settings, social, guides: brandedGuides });
 }
 
 /** PUT: update settings + replace social links & buying guides wholesale. */
