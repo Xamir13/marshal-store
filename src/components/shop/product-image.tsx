@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /** Exact BLUE HOME product-poster image supplied by the store owner. */
-export const PRODUCT_BG_TEMPLATE = "/brand/blue-home-product-background.webp";
+export const PRODUCT_BG_TEMPLATE = "/brand/blue-home-product-background.svg";
 
 interface ProductImageProps {
   /** Original product photo URL; it remains unchanged in storage. */
