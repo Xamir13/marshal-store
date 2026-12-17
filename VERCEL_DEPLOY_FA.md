@@ -4,7 +4,7 @@
 
 ## ۱) اتصال دیتابیس
 
-1. در Vercel وارد پروژه `blue-home-store` شو.
+1. در Vercel پروژهٔ متصل به مخزن فروشگاه بلو هوم را باز کن.
 2. از بخش Storage / Marketplace Integrations دیتابیس Prisma Postgres را به همین پروژه وصل کن.
 3. هنگام اتصال، محیط Production را فعال کن؛ اگر Preview Deployment هم لازم داری، Preview را هم انتخاب کن.
 4. در Settings → Environment Variables بررسی کن متغیرهای `DATABASE_URL` و `DATABASE_URL_POOLED` برای محیط Production ساخته شده باشند. اتصال فعلی Marketplace آدرس مستقیم را در `DATABASE_URL` و آدرس pool را در `DATABASE_URL_POOLED` قرار می‌دهد.
