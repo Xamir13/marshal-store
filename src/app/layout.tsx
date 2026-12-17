@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/blue-home-favicon.png", type: "image/png", sizes: "256x256" },
+      { url: "/brand/blue-home-favicon.svg", type: "image/svg+xml", sizes: "any" },
     ],
     apple: [{ url: "/brand/blue-home-logo.webp", sizes: "256x172" }],
   },
