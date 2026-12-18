@@ -34,6 +34,7 @@ model User {
   notes               RequestNote[]
   auditLogs           AuditLog[]
   supportConversation SupportConversation?
+  pushSubscriptions   PushSubscription[]
 }
 
 // Server-side sessions: opaque random token in an httpOnly cookie,
@@ -294,6 +295,7 @@ model ContactRequest {
   message       String
   contactMethod String   @default("PHONE") // PHONE | MESSAGING_APP
   status        String   @default("NEW") // NEW | IN_PROGRESS | ANSWERED | CLOSED
+  sellerReply   String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -415,4 +417,19 @@ model SupportMessage {
   conversation SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId, createdAt])
+}
+
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
