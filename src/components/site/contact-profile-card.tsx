@@ -1,23 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { ArrowLeftRight, Check, Clock3, Copy, MapPin, Phone } from "lucide-react";
 import { BLUE_HOME_PHONE } from "@/lib/brand-copy";
 
 const PHONE = BLUE_HOME_PHONE;
-
-function BlueHomeMark() {
-  return (
-    <Image
-      src="/brand/blue-home-logo.webp"
-      alt="لوگوی بلو هوم"
-      width={256}
-      height={172}
-      className="contact-profile-card__mark"
-    />
-  );
-}
 
 export function ContactProfileCard() {
   const [flipped, setFlipped] = useState(false);
@@ -64,9 +51,6 @@ export function ContactProfileCard() {
         <article className="contact-profile__face contact-profile__front">
           <div className="contact-profile__front-glow" aria-hidden="true" />
           <div className="contact-profile__front-content">
-            <div className="contact-profile__logo-wrap">
-              <BlueHomeMark />
-            </div>
             <div className="contact-profile__identity">
               <h2>علی صالحی</h2>
               <p>فروشنده و پخش کننده لوازم خانگی</p>
