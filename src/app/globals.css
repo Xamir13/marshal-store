@@ -503,28 +503,6 @@
   text-align: center;
 }
 
-.contact-profile__logo-wrap {
-  display: grid;
-  width: 112px;
-  height: 88px;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 65%);
-  border-radius: 1.5rem;
-  background: rgb(255 255 255 / 40%);
-  box-shadow: 0 12px 30px rgb(41 83 150 / 12%), inset 0 1px 0 rgb(255 255 255 / 65%);
-  backdrop-filter: blur(12px);
-}
-
-.contact-profile__mark {
-  display: block;
-  width: 100%;
-  max-width: 104px;
-  max-height: 76px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 2px rgb(255 255 255 / 30%));
-}
-
 .contact-profile__identity h2 {
   margin: 0;
   color: #102b60;
