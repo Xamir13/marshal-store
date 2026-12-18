@@ -797,17 +797,72 @@
 }
 
 
-/* Compact BLUE HOME loader: house and appliances are independent SVG vectors. */
-.blue-home-loader-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#fff;animation:blue-home-loader-exit 280ms ease 2.46s both;pointer-events:auto}
-.blue-home-loader-mark{width:min(58vw,248px);aspect-ratio:1}
-.blue-home-loader-mark svg{display:block;width:100%;height:100%;overflow:visible}
-.blue-home-loader-roof,.blue-home-loader-walls{stroke-dasharray:1000;stroke-dashoffset:1000;animation:blue-home-loader-line 720ms cubic-bezier(.45,0,.25,1) both}
-.blue-home-loader-walls{animation-delay:280ms}
-.blue-home-loader-chimney,.blue-home-loader-fridge,.blue-home-loader-washer,.blue-home-loader-tv{opacity:0;transform-box:fill-box;transform-origin:center;animation:blue-home-loader-appliance 400ms cubic-bezier(.22,1,.36,1) both}
-.blue-home-loader-chimney{animation-delay:360ms}.blue-home-loader-fridge{animation-delay:620ms}.blue-home-loader-washer{animation-delay:860ms}.blue-home-loader-tv{animation-delay:1100ms}
-.blue-home-loader-underline{opacity:0;transform-box:fill-box;transform-origin:center;animation:blue-home-loader-swoosh 560ms cubic-bezier(.22,1,.36,1) 1.48s both}
-@keyframes blue-home-loader-line{to{stroke-dashoffset:0}}
-@keyframes blue-home-loader-appliance{0%{opacity:0;transform:translateY(8px) scale(.96)}72%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes blue-home-loader-swoosh{0%{opacity:0;transform:scaleX(.35) translateY(5px)}100%{opacity:1;transform:scaleX(1) translateY(0)}}
-@keyframes blue-home-loader-exit{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.blue-home-loader-screen{animation:blue-home-loader-exit 160ms ease 160ms both}.blue-home-loader-roof,.blue-home-loader-walls,.blue-home-loader-chimney,.blue-home-loader-fridge,.blue-home-loader-washer,.blue-home-loader-tv,.blue-home-loader-underline{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
+/* BLUE HOME minimal logo loader */
+.blue-home-loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  animation: blue-home-loader-fade 260ms ease 1.18s both;
+  pointer-events: auto;
+}
+.blue-home-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.5rem;
+}
+.blue-home-loader-image {
+  display: block;
+  width: min(74vw, 248px);
+  height: auto;
+  object-fit: contain;
+  transform-origin: 50% 55%;
+  animation: blue-home-logo-gentle-motion 2.2s ease-in-out infinite;
+}
+.fx-bt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 20px;
+}
+.fx-bt span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border-radius: 50%;
+  background: #1a56db;
+  animation: k-bt 0.9s ease-in-out infinite;
+}
+.fx-bt span:nth-child(2) {
+  background: #dc2626;
+  animation-delay: 0.12s;
+}
+.fx-bt span:nth-child(3) {
+  background: #1a56db;
+  animation-delay: 0.24s;
+}
+@keyframes k-bt {
+  0%, 100% { transform: translateY(0); opacity: .6; }
+  50% { transform: translateY(-19px); opacity: 1; }
+}
+@keyframes blue-home-logo-gentle-motion {
+  0%, 100% { transform: translateY(0) rotate(-0.7deg); }
+  50% { transform: translateY(-4px) rotate(0.7deg); }
+}
+@keyframes blue-home-loader-fade {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blue-home-loader-screen { animation: blue-home-loader-fade 120ms ease 120ms both; }
+  .blue-home-loader-image,
+  .fx-bt span { animation: none !important; }
+}
