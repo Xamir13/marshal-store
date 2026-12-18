@@ -1,6 +1,7 @@
 "use client";
 
 import { SiteSettingsForm } from "@/components/admin/site-settings-form";
+import { AdminChangePasswordForm } from "@/components/admin/admin-change-password-form";
 
 /** Site-wide content and settings management. */
 export default function AdminSettingsPage() {
@@ -12,6 +13,7 @@ export default function AdminSettingsPage() {
           تغییرات بلافاصله در سایت عمومی اعمال می‌شود
         </p>
       </header>
+      <AdminChangePasswordForm />
       <SiteSettingsForm />
     </div>
   );
