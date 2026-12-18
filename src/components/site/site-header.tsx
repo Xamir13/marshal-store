@@ -54,6 +54,22 @@ function isNavActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function shouldUseIconOnlyLogo(pathname: string): boolean {
+  const iconOnlySections = [
+    "/products",
+    "/categories",
+    "/offers",
+    "/brands",
+    "/buying-guide",
+    "/about",
+    "/contact",
+  ];
+
+  return pathname === "/" || iconOnlySections.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+}
+
 interface SearchResults {
   products: { id: string; slug: string; title: string; mainImage: string | null; brandTitle: string | null; categoryTitle: string | null }[];
   categories: { id: string; slug: string; title: string }[];
@@ -65,6 +81,7 @@ const EMPTY_RESULTS: SearchResults = { products: [], categories: [], brands: [] 
 export function SiteHeader() {
   const router = useRouter();
   const pathname = usePathname();
+  const iconOnlyLogo = shouldUseIconOnlyLogo(pathname);
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [cartCount, setCartCount] = useState<number>(0);
   const [query, setQuery] = useState("");
@@ -183,7 +200,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       {/* Row 1 */}
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 lg:h-20 lg:gap-6">
-        <Logo homeHeaderOnly={pathname === "/"} />
+        <Logo homeHeaderOnly={iconOnlyLogo} />
 
         {/* Desktop search */}
         <div ref={searchBoxRef} className="relative hidden flex-1 justify-center md:flex">
