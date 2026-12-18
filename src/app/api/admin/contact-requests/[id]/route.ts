@@ -10,7 +10,7 @@ const STATUS_VALUES = ["NEW", "IN_PROGRESS", "ANSWERED", "CLOSED"] as const;
 
 const patchSchema = z.object({
   status: z.enum(STATUS_VALUES).optional(),
-  sellerNote: z.string().trim().max(2000).optional(),
+  sellerReply: z.string().trim().max(2000).optional(),
 });
 
 const noteSchema = z.object({
