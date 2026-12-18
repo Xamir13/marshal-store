@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireApiAdmin, logAudit } from "@/lib/auth";
 import { assertSameOrigin, fail, ok } from "@/lib/api";
+import { notifyUser } from "@/lib/push";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -71,5 +72,16 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     },
   });
   await logAudit(admin.id, "update_purchase_inquiry", "purchaseInquiry", id, parsed.data);
+
+  if (inquiry.userId && (parsed.data.sellerNote !== undefined || parsed.data.status !== undefined)) {
+    await notifyUser(inquiry.userId, {
+      title: "پاسخ جدید فروشگاه بلو هوم",
+      body: parsed.data.sellerNote?.trim()
+        ? parsed.data.sellerNote.trim().slice(0, 150)
+        : "وضعیت درخواست خرید شما به‌روزرسانی شد.",
+      url: "/account/requests",
+    }).catch((error) => console.error("BLUE_HOME_CUSTOMER_PUSH_ERROR", error));
+  }
+
   return ok(updated);
 }
