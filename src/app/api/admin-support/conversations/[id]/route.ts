@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { logAudit, requireApiAdmin } from "@/lib/auth";
 import { assertSameOrigin, fail, firstIssueMessage, ok } from "@/lib/api";
+import { notifyUser } from "@/lib/push";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { supportMessageSchema, supportStatusSchema } from "@/lib/validations";
 import { saveAttachment, validateAttachment } from "@/lib/attachments";
@@ -105,6 +106,12 @@ export async function POST(
   });
 
   await applyAdminReply(found.conversation.id);
+
+  await notifyUser(found.conversation.userId, {
+    title: "پاسخ جدید پشتیبانی بلو هوم",
+    body: parsed.data.body.trim().slice(0, 150) || "یک فایل پیوست از پشتیبانی دریافت کردید.",
+    url: "/account",
+  }).catch((error) => console.error("BLUE_HOME_CUSTOMER_PUSH_ERROR", error));
 
   await logAudit(admin.id, "SUPPORT_ADMIN_REPLY", "SupportMessage", message.id, {
     conversationId: found.conversation.id,
