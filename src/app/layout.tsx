@@ -18,11 +18,11 @@ const organizationJsonLd = siteUrl
         BLUE_HOME_DESCRIPTION,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/brand/blue-home-logo.webp`,
+        url: `${siteUrl}/brand/blue-home-logo-transparent.png`,
         width: 256,
         height: 172,
       },
-      image: `${siteUrl}/brand/blue-home-logo.webp`,
+      image: `${siteUrl}/brand/blue-home-logo-transparent.png`,
       inLanguage: "fa-IR",
     }
   : null;
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
       BLUE_HOME_DESCRIPTION,
     images: [
       {
-        url: "/brand/blue-home-logo.webp",
+        url: "/brand/blue-home-logo-transparent.png",
         width: 256,
         height: 172,
         alt: "فروشگاه بلو هوم؛ لوازم خانگی و الکترونیکی",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "بلو هوم | فروشگاه لوازم خانگی و لوازم الکترونیکی",
     description:
       BLUE_HOME_DESCRIPTION,
-    images: ["/brand/blue-home-logo.webp"],
+    images: ["/brand/blue-home-logo-transparent.png"],
   },
   robots: {
     index: true,
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     icon: [
       { url: "/brand/blue-home-favicon.svg", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: [{ url: "/brand/blue-home-logo.webp", sizes: "256x172" }],
+    apple: [{ url: "/brand/blue-home-logo-transparent.png", sizes: "256x172" }],
   },
   manifest: "/manifest.webmanifest",
 };
