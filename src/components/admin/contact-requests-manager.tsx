@@ -9,6 +9,7 @@ import {
   RefreshCcw,
   Search,
   StickyNote,
+  Trash2,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +40,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { REQUEST_STATUS } from "@/lib/types";
@@ -274,6 +285,8 @@ export function ContactRequestsManager() {
   const [selected, setSelected] = useState<ContactRequestItem | null>(null);
   const [sellerReplyDraft, setSellerReplyDraft] = useState("");
   const [savingSellerReply, setSavingSellerReply] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ContactRequestItem | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   // Debounced search (400ms) resets to the first page.
   useEffect(() => {
@@ -312,6 +325,40 @@ export function ContactRequestsManager() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  /** Permanently delete a contact request after explicit confirmation. */
+  const deleteContactRequest = useCallback(async (request: ContactRequestItem) => {
+    setDeletingId(request.id);
+    try {
+      const res = await fetch(`/api/admin/contact-requests/${request.id}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json" },
+      });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(payload?.error ?? "حذف درخواست تماس ناموفق بود");
+
+      setData((prev) => prev ? {
+        ...prev,
+        items: prev.items.filter((item) => item.id !== request.id),
+        total: Math.max(0, prev.total - 1),
+      } : prev);
+      setSelected((prev) => prev?.id === request.id ? null : prev);
+      setDeleteTarget(null);
+      toast({ title: "درخواست تماس حذف شد", description: request.code });
+
+      const remaining = data?.items.length ?? 0;
+      if (remaining <= 1 && page > 1) setPage((current) => Math.max(1, current - 1));
+      else await load();
+    } catch (err) {
+      toast({
+        title: "خطا در حذف درخواست تماس",
+        description: err instanceof Error ? err.message : "عملیات حذف انجام نشد",
+        variant: "destructive",
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  }, [data?.items.length, load, page, toast]);
 
   /** Change status of a request (immediate PATCH from the dialog). */
   const changeStatus = useCallback(
@@ -470,18 +517,34 @@ export function ContactRequestsManager() {
                           {faDateTime(request.createdAt)}
                         </TableCell>
                         <TableCell>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-9"
-                            aria-label={`مشاهده جزئیات درخواست ${request.code}`}
-                            onClick={() => {
-                              setSelected(request);
-                              setSellerReplyDraft(request.sellerReply ?? "");
-                            }}
-                          >
-                            <Eye aria-hidden="true" />
-                          </Button>
+                          <div className="flex items-center gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-9"
+                              aria-label={`مشاهده جزئیات درخواست ${request.code}`}
+                              onClick={() => {
+                                setSelected(request);
+                                setSellerReplyDraft(request.sellerReply ?? "");
+                              }}
+                            >
+                              <Eye aria-hidden="true" />
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="size-9 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              aria-label={`حذف درخواست تماس ${request.code}`}
+                              title="حذف درخواست تماس"
+                              disabled={deletingId === request.id}
+                              onClick={() => setDeleteTarget(request)}
+                            >
+                              {deletingId === request.id
+                                ? <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                                : <Trash2 className="size-4" aria-hidden="true" />}
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -651,6 +714,36 @@ export function ContactRequestsManager() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={!!deleteTarget}
+        onOpenChange={(open) => {
+          if (!open && !deletingId) setDeleteTarget(null);
+        }}
+      >
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>حذف درخواست تماس</AlertDialogTitle>
+            <AlertDialogDescription className="leading-8">
+              آیا از حذف درخواست «{deleteTarget?.code}» از طرف {deleteTarget?.firstName} {deleteTarget?.lastName} مطمئن هستید؟
+              یادداشت‌های داخلی مرتبط نیز حذف می‌شوند. این عملیات قابل بازگشت نیست.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={!!deletingId}>انصراف</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={!!deletingId}
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={(event) => {
+                event.preventDefault();
+                if (deleteTarget && !deletingId) void deleteContactRequest(deleteTarget);
+              }}
+            >
+              {deletingId ? "در حال حذف..." : "حذف دائمی درخواست"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import {
   Package,
   RefreshCcw,
   Save,
+  Trash2,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { faDateTime, toFaDigits } from "@/lib/format";
@@ -95,6 +106,8 @@ export function PurchaseInquiriesManager() {
   const [selected, setSelected] = useState<PurchaseInquiryItem | null>(null);
   const [sellerNoteDraft, setSellerNoteDraft] = useState("");
   const [savingSellerNote, setSavingSellerNote] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<PurchaseInquiryItem | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   // Debounced search (400ms) resets to the first page.
   useEffect(() => {
@@ -135,6 +148,40 @@ export function PurchaseInquiriesManager() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  /** Permanently delete a purchase inquiry after explicit confirmation. */
+  const deleteInquiry = useCallback(async (inquiry: PurchaseInquiryItem) => {
+    setDeletingId(inquiry.id);
+    try {
+      const res = await fetch(`/api/admin/purchase-inquiries/${inquiry.id}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json" },
+      });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(payload?.error ?? "حذف درخواست خرید ناموفق بود");
+
+      setData((prev) => prev ? {
+        ...prev,
+        items: prev.items.filter((item) => item.id !== inquiry.id),
+        total: Math.max(0, prev.total - 1),
+      } : prev);
+      setSelected((prev) => prev?.id === inquiry.id ? null : prev);
+      setDeleteTarget(null);
+      toast({ title: "درخواست خرید حذف شد", description: inquiry.code });
+
+      const remaining = data?.items.length ?? 0;
+      if (remaining <= 1 && page > 1) setPage((current) => Math.max(1, current - 1));
+      else await load();
+    } catch (err) {
+      toast({
+        title: "خطا در حذف درخواست خرید",
+        description: err instanceof Error ? err.message : "عملیات حذف انجام نشد",
+        variant: "destructive",
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  }, [data?.items.length, load, page, toast]);
 
   /** Change status of an inquiry (immediate PATCH from the dialog). */
   const changeStatus = useCallback(
@@ -290,15 +337,31 @@ export function PurchaseInquiriesManager() {
                           {faDateTime(inquiry.createdAt)}
                         </TableCell>
                         <TableCell>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-9"
-                            aria-label={`مشاهده جزئیات درخواست ${inquiry.code}`}
-                            onClick={() => openDetails(inquiry)}
-                          >
-                            <Eye aria-hidden="true" />
-                          </Button>
+                          <div className="flex items-center gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-9"
+                              aria-label={`مشاهده جزئیات درخواست ${inquiry.code}`}
+                              onClick={() => openDetails(inquiry)}
+                            >
+                              <Eye aria-hidden="true" />
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="size-9 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              aria-label={`حذف درخواست خرید ${inquiry.code}`}
+                              title="حذف درخواست خرید"
+                              disabled={deletingId === inquiry.id}
+                              onClick={() => setDeleteTarget(inquiry)}
+                            >
+                              {deletingId === inquiry.id
+                                ? <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                                : <Trash2 className="size-4" aria-hidden="true" />}
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -504,6 +567,36 @@ export function PurchaseInquiriesManager() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={!!deleteTarget}
+        onOpenChange={(open) => {
+          if (!open && !deletingId) setDeleteTarget(null);
+        }}
+      >
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>حذف درخواست خرید</AlertDialogTitle>
+            <AlertDialogDescription className="leading-8">
+              آیا از حذف درخواست «{deleteTarget?.code}» متعلق به {deleteTarget?.customerName} مطمئن هستید؟
+              اقلام و یادداشت‌های داخلی مرتبط نیز حذف می‌شوند. این عملیات قابل بازگشت نیست.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={!!deletingId}>انصراف</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={!!deletingId}
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={(event) => {
+                event.preventDefault();
+                if (deleteTarget && !deletingId) void deleteInquiry(deleteTarget);
+              }}
+            >
+              {deletingId ? "در حال حذف..." : "حذف دائمی درخواست"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
