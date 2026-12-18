@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireApiAdmin, logAudit } from "@/lib/auth";
 import { assertSameOrigin, fail, ok } from "@/lib/api";
+import { notifyUser } from "@/lib/push";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -72,5 +73,16 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     include: { notes: { orderBy: { createdAt: "desc" }, take: 10 } },
   });
   await logAudit(admin.id, "update_contact_request", "contactRequest", id, parsed.data);
+
+  if (request.userId && (parsed.data.sellerReply !== undefined || parsed.data.status !== undefined)) {
+    await notifyUser(request.userId, {
+      title: "پاسخ جدید فروشگاه بلو هوم",
+      body: parsed.data.sellerReply?.trim()
+        ? parsed.data.sellerReply.trim().slice(0, 150)
+        : "وضعیت درخواست تماس شما به‌روزرسانی شد.",
+      url: "/account/requests",
+    }).catch((error) => console.error("BLUE_HOME_CUSTOMER_PUSH_ERROR", error));
+  }
+
   return ok(updated);
 }
