@@ -414,15 +414,10 @@ function canvasBlob(canvas: HTMLCanvasElement, type: string, quality?: number) {
     }, type, quality);
   });
 }
-async function createPdf(pages: HTMLCanvasElement[]) {
+async function createPdf(jpegImages: Uint8Array[]) {
   const encoder = new TextEncoder();
   const objects: Uint8Array[] = [new Uint8Array(0)];
   const pageIds: number[] = [];
-  const jpegImages: Uint8Array[] = [];
-  for (const canvas of pages) {
-    const blob = await canvasBlob(canvas, "image/jpeg", 0.94);
-    jpegImages.push(new Uint8Array(await blob.arrayBuffer()));
-  }
   objects[1] = encoder.encode("<< /Type /Catalog /Pages 2 0 R >>");
   pages.forEach((_, index) => {
     pageIds.push(3 + index * 3);
@@ -564,11 +559,15 @@ export function AuditReport() {
       await document.fonts.load('20px "IRANYekanX"');
       const result = await exportRows();
       const pageCount = Math.max(1, Math.ceil(result.items.length / 15));
-      const canvases: HTMLCanvasElement[] = [];
+      const jpegPages: Uint8Array[] = [];
       for (let index = 0; index < pageCount; index += 1) {
-        canvases.push(drawReportPage(result.items.slice(index * 15, (index + 1) * 15), index + 1, pageCount, result.pagination.total));
+        const canvas = drawReportPage(result.items.slice(index * 15, (index + 1) * 15), index + 1, pageCount, result.pagination.total);
+        const pageBlob = await canvasBlob(canvas, "image/jpeg", 0.94);
+        jpegPages.push(new Uint8Array(await pageBlob.arrayBuffer()));
+        canvas.width = 0;
+        canvas.height = 0;
       }
-      downloadBlob(await createPdf(canvases), reportFilename("pdf"));
+      downloadBlob(await createPdf(jpegPages), reportFilename("pdf"));
       setMessage("فایل PDF چندصفحه‌ای با " + toFaDigits(result.items.length) + " رویداد آماده شد.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "ساخت PDF ناموفق بود");
