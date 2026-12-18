@@ -170,6 +170,13 @@ export default async function RequestsPage() {
                       {request.message}
                     </p>
 
+                    {request.sellerReply ? (
+                      <div className="rounded-lg bg-brand-blue-soft p-3">
+                        <p className="text-sm font-bold text-accent-foreground">پاسخ فروشگاه</p>
+                        <p className="mt-1 whitespace-pre-line text-sm leading-7 text-accent-foreground">{request.sellerReply}</p>
+                      </div>
+                    ) : null}
+
                     <div className="flex flex-wrap items-center gap-2">
                       {request.productTitle && (
                         <Badge variant="outline" className="font-normal">
