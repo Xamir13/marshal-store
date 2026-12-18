@@ -92,7 +92,7 @@ export const inquiryCreateSchema = z.object({
   note: z.string().trim().max(1000).optional().nullable(),
   phone: phoneField.optional(),
   shippingAddressExtra: z.string().trim().min(5, "آدرس تکمیلی باید حداقل ۵ حرف باشد").max(500, "آدرس تکمیلی حداکثر ۵۰۰ حرف است"),
-  deliveryDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/, "تاریخ ارسال معتبر نیست"),
+  deliveryDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "تاریخ ارسال معتبر نیست"),
 });
 
 // ---------------------------------------------------------------------------
