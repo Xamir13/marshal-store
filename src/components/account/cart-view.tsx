@@ -20,6 +20,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { JalaliDatePicker } from "@/components/account/jalali-date-picker";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -58,6 +60,17 @@ interface CartData {
   count: number;
 }
 
+function getTodayIsoInTehran() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tehran",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 /** The quote cart: collect products, then submit a purchase inquiry; the seller replies by phone. */
 export function CartView() {
   const router = useRouter();
@@ -67,6 +80,8 @@ export function CartView() {
   const [loading, setLoading] = useState(true);
   const [busyItems, setBusyItems] = useState<Set<string>>(new Set());
   const [note, setNote] = useState("");
+  const [shippingAddressExtra, setShippingAddressExtra] = useState("");
+  const [deliveryDate, setDeliveryDate] = useState(getTodayIsoInTehran);
   const [submitting, setSubmitting] = useState(false);
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
 
@@ -177,7 +192,11 @@ export function CartView() {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ note: note.trim() || undefined }),
+        body: JSON.stringify({
+          note: note.trim() || undefined,
+          shippingAddressExtra: shippingAddressExtra.trim(),
+          deliveryDate,
+        }),
       });
       const data = (await res.json()) as { code?: string; error?: string };
 
@@ -209,6 +228,8 @@ export function CartView() {
       setCart({ id: null, items: [], count: 0 });
       dispatchEvent(EV_CART_UPDATED, { count: 0 });
       setNote("");
+      setShippingAddressExtra("");
+      setDeliveryDate(getTodayIsoInTehran());
       toast({ title: "درخواست خرید شما ثبت شد" });
       router.refresh();
     } catch {
@@ -442,6 +463,51 @@ export function CartView() {
               </p>
             </div>
 
+            <section className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/60 p-3 dark:border-blue-900 dark:bg-blue-950/20" aria-label="اطلاعات ارسال">
+              <div className="space-y-1">
+                <p className="text-sm font-extrabold leading-7 text-blue-950 dark:text-blue-100">
+                  ارسال با پست فقط و فقط برای استان اصفهان شهر اصفهان است.
+                </p>
+                <p className="text-sm font-bold leading-6 text-emerald-700 dark:text-emerald-400">
+                  پست درون شهر اصفهان رایگان است.
+                </p>
+                <p className="text-xs leading-6 text-muted-foreground">
+                  حداکثر زمان ارسال با پیک ۲ ساعت و حداقل زمان ارسال با پیک ۲۰ دقیقه می‌باشد. در صورت تعویق ارسال به شما اطلاع‌رسانی خواهد شد.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="shipping-main-address" className="text-sm font-semibold">آدرس اصلی</label>
+                <Input
+                  id="shipping-main-address"
+                  value="استان اصفهان، شهر اصفهان"
+                  readOnly
+                  disabled
+                  aria-label="آدرس اصلی ثابت: استان اصفهان، شهر اصفهان"
+                  className="cursor-not-allowed bg-muted text-muted-foreground opacity-100"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="shipping-extra-address" className="text-sm font-semibold">آدرس تکمیلی</label>
+                <Textarea
+                  id="shipping-extra-address"
+                  value={shippingAddressExtra}
+                  onChange={(event) => setShippingAddressExtra(event.target.value)}
+                  placeholder="خیابان، کوچه، پلاک، واحد و نشانی دقیق..."
+                  rows={2}
+                  maxLength={500}
+                  required
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-semibold">تاریخ ارسال</label>
+                <JalaliDatePicker value={deliveryDate} onChange={setDeliveryDate} />
+                <p className="text-[11px] text-muted-foreground">تاریخ امروز به‌صورت پیش‌فرض انتخاب شده است.</p>
+              </div>
+            </section>
+
             <div className="space-y-2">
               <label
                 htmlFor="cart-note"
@@ -463,7 +529,7 @@ export function CartView() {
 
             <Button
               type="button"
-              disabled={submitting || cart.items.length === 0}
+              disabled={submitting || cart.items.length === 0 || shippingAddressExtra.trim().length < 5 || !deliveryDate}
               onClick={submitInquiry}
               className="min-h-11 w-full bg-brand-red text-white hover:bg-brand-red/90"
             >
