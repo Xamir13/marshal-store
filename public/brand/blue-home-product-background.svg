@@ -6,5 +6,5 @@
   <path d="M4 0c0 110 62 198 252 252C446 198 508 110 508 0" fill="none" stroke="#fff" stroke-width="6"/>
   <text x="256" y="128" fill="#fff" font-family="IranYekan,Tahoma,Arial,sans-serif" font-size="62" font-weight="800" text-anchor="middle" direction="rtl">بلو هوم</text>
   <text x="256" y="177" fill="#fff" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="7" text-anchor="middle">BLUE HOME</text>
-  <image href="/brand/blue-home-logo.webp" xlink:href="/brand/blue-home-logo.webp" x="0" y="406" width="512" height="344" preserveAspectRatio="xMidYMid meet"/>
+  <image href="/brand/blue-home-logo-transparent.png" xlink:href="/brand/blue-home-logo-transparent.png" x="0" y="406" width="512" height="344" preserveAspectRatio="xMidYMid meet"/>
 </svg>
