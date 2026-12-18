@@ -36,8 +36,8 @@ export async function SiteFooter() {
           <h2 className="text-card-title">اطلاعات تماس</h2>
           <a
             href={`tel:${BLUE_HOME_PHONE}`}
-            dir="ltr"
-            className="flex items-center gap-2 text-sm font-medium hover:text-primary"
+            dir="rtl"
+            className="flex w-fit items-center gap-2 text-start text-sm font-medium hover:text-primary"
             aria-label="تماس با بلو هوم"
           >
             <PhoneCall className="size-4 text-primary" />
