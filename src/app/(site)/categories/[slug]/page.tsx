@@ -51,7 +51,7 @@ export async function generateMetadata({
     `مشاهده و مقایسه انواع ${category.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
   const canonical = hasSort ? `/categories/${category.slug}` : `/categories/${category.slug}${page > 1 ? `?page=${page}` : ""}`;
-  const socialImage = category.image || "/brand/blue-home-logo-transparent.png";
+  const socialImage = category.image || "/brand/blue-home-logo.webp";
 
   return {
     title,

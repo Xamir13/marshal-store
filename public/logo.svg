@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 172" role="img" aria-labelledby="title">
-  <title id="title">BLUE HOME</title>
-  <image x="0" y="0" width="256" height="172" href="/brand/blue-home-logo-transparent.png" xlink:href="/brand/blue-home-logo-transparent.png" preserveAspectRatio="xMidYMid meet" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 352">
+  <image href="/brand/blue-home-logo.svg" x="0" y="0" width="512" height="352"/>
 </svg>

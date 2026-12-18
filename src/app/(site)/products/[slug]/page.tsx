@@ -73,7 +73,7 @@ export async function generateMetadata({
     `مشاهده مشخصات و تصاویر ${product.title} در فروشگاه بلو هوم؛ برای استعلام قیمت و موجودی تماس بگیرید.`
   ).slice(0, 160);
   const canonical = `/products/${product.slug}`;
-  const socialImage = product.mainImage || "/brand/blue-home-logo-transparent.png";
+  const socialImage = product.mainImage || "/brand/blue-home-logo.webp";
 
   return {
     title: product.title,

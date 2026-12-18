@@ -163,13 +163,13 @@ export async function generateMetadata({
       title: `${guide.title} | راهنمای خرید بلو هوم`,
       description: socialDescription,
       url: absoluteUrl(canonical),
-      images: ["/brand/blue-home-logo-transparent.png"],
+      images: ["/brand/blue-home-logo.webp"],
     },
     twitter: {
       card: "summary_large_image",
       title: guide.title,
       description: socialDescription,
-      images: ["/brand/blue-home-logo-transparent.png"],
+      images: ["/brand/blue-home-logo.webp"],
     },
   };
 }

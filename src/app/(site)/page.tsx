@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/brand/blue-home-logo-transparent.png",
+        url: "/brand/blue-home-logo.webp",
         width: 1200,
         height: 630,
         alt: "فروشگاه بلو هوم",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "فروشگاه بلو هوم | لوازم خانگی و الکترونیکی",
     description: "بررسی محصولات و راهنمای خرید؛ استعلام قیمت و موجودی از فروشگاه بلو هوم.",
-    images: ["/brand/blue-home-logo-transparent.png"],
+    images: ["/brand/blue-home-logo.webp"],
   },
 };
 
