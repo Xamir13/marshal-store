@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { requireApiAdmin } from "@/lib/auth";
-import { fail, ok } from "@/lib/api";
+import { assertSameOrigin, fail, ok } from "@/lib/api";
 
 const CATEGORY_ACTIONS: Record<string, string[]> = {
   auth: ["AUTH_LOGIN", "AUTH_LOGIN_FAILED", "AUTH_LOGOUT"],
@@ -259,4 +259,16 @@ export async function GET(req: NextRequest) {
       today,
     },
   });
+}
+
+
+/** DELETE: clear every audit-log record (admin only, independent of filters). */
+export async function DELETE(req: NextRequest) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+
+  const admin = await requireApiAdmin();
+  if (!admin) return fail("دسترسی غیرمجاز", 403);
+
+  const deleted = await db.auditLog.deleteMany({});
+  return ok({ success: true, deletedCount: deleted.count });
 }
