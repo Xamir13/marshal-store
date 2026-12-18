@@ -183,7 +183,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       {/* Row 1 */}
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 lg:h-20 lg:gap-6">
-        <Logo />
+        <Logo homeHeaderOnly={pathname === "/"} />
 
         {/* Desktop search */}
         <div ref={searchBoxRef} className="relative hidden flex-1 justify-center md:flex">

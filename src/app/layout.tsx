@@ -20,7 +20,7 @@ const organizationJsonLd = siteUrl
         "@type": "ImageObject",
         url: `${siteUrl}/brand/blue-home-logo.svg`,
         width: 256,
-        height: 172,
+        height: 176,
       },
       image: `${siteUrl}/brand/blue-home-logo.svg`,
       inLanguage: "fa-IR",
