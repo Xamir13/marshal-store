@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { requirePageUser } from "@/lib/auth";
 import { AccountNav } from "@/components/account/account-nav";
+import { PushNotificationSetup } from "@/components/notifications/push-notification-setup";
 
 export const metadata: Metadata = {
   title: "حساب کاربری من",
@@ -66,6 +67,8 @@ export default async function AccountLayout({
           {user.role === "ADMIN" ? "مدیر فروشگاه" : "حساب مشتری"}
         </Badge>
       </header>
+
+      <PushNotificationSetup />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
         <aside className="min-w-0">
