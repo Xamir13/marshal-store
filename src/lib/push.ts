@@ -171,6 +171,8 @@ export async function notifyUser(userId: string, notice: PushNotice) {
 
         if (response.status === 404 || response.status === 410) {
           await db.pushSubscription.delete({ where: { id: subscription.id } }).catch(() => {});
+        } else if (!response.ok) {
+          console.warn("BLUE_HOME_PUSH_PROVIDER_REJECTED", response.status, new URL(subscription.endpoint).host);
         }
       } catch (error) {
         console.error("BLUE_HOME_PUSH_DELIVERY_ERROR", error);
