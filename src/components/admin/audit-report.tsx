@@ -665,29 +665,29 @@ export function AuditReport() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1">
             <Button
               type="button"
               variant="destructive"
               size="sm"
               onClick={() => setClearDialogOpen(true)}
               disabled={clearing || !!exporting}
-              className="bg-red-600 hover:bg-red-700"
+              className="shrink-0 bg-red-600 hover:bg-red-700"
             >
               <Trash2 className="size-4" />
               پاکسازی
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
+            <Button type="button" variant="outline" size="sm" onClick={() => void load()} disabled={loading} className="shrink-0">
               <RefreshCcw className={"size-4 " + (loading ? "animate-spin" : "")} /> تازه‌سازی
             </Button>
-            <Button type="button" size="sm" className="bg-[#17633f] hover:bg-[#125333]" onClick={() => void exportExcel()} disabled={!!exporting || !data?.pagination.total}>
+            <Button type="button" size="sm" className="shrink-0 bg-[#17633f] hover:bg-[#125333]" onClick={() => void exportExcel()} disabled={!!exporting || !data?.pagination.total}>
               <FileSpreadsheet className="size-4" /> {exporting === "excel" ? "در حال ساخت..." : "خروجی Excel"}
             </Button>
-            <Button type="button" size="sm" className="bg-[#174a82] hover:bg-[#123b69]" onClick={() => void exportPdf()} disabled={!!exporting || !data?.pagination.total}>
+            <Button type="button" size="sm" className="shrink-0 bg-[#174a82] hover:bg-[#123b69]" onClick={() => void exportPdf()} disabled={!!exporting || !data?.pagination.total}>
               <FileText className="size-4" /> {exporting === "pdf" ? "در حال ساخت..." : "خروجی PDF"}
             </Button>
-            <Button type="button" size="sm" variant="outline" className="border-slate-300 text-slate-700" onClick={() => void exportPng()} disabled={!!exporting || !data?.pagination.total}>
-              <FileImage className="size-4" /> {exporting === "png" ? "در حال ساخت..." : "تصویر باکیفیت"}
+            <Button type="button" size="sm" variant="outline" className="shrink-0 border-slate-300 text-slate-700" onClick={() => void exportPng()} disabled={!!exporting || !data?.pagination.total}>
+              <FileImage className="size-4" /> {exporting === "png" ? "در حال ساخت..." : "خروجی تصویر"}
             </Button>
           </div>
         </div>
@@ -852,7 +852,7 @@ export function AuditReport() {
         {message && <p role="status" className="rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-xs leading-6 text-sky-900">{message}</p>}
         <p className="flex items-center gap-2 text-[11px] leading-6 text-slate-400">
           <Download className="size-3.5 shrink-0" />
-          خروجی Excel و PDF حداکثر ۵۰۰۰ رویداد مطابق فیلترها را شامل می‌شود؛ تصویر باکیفیت تا ۴۰ ردیف نخست را نمایش می‌دهد.
+          خروجی Excel و PDF حداکثر ۵۰۰۰ رویداد مطابق فیلترها را شامل می‌شود؛ خروجی تصویر تا ۴۰ ردیف نخست را نمایش می‌دهد.
         </p>
       </CardContent>
 
