@@ -37,7 +37,7 @@ export async function generateMetadata({
     `مشاهده محصولات ${brand.title} در فروشگاه بلو هوم؛ استعلام قیمت تلفنی و پاسخ‌گویی سریع.`
   ).slice(0, 160);
   const canonical = hasSort ? `/brands/${brand.slug}` : `/brands/${brand.slug}${page > 1 ? `?page=${page}` : ""}`;
-  const socialImage = brand.logo || "/brand/blue-home-logo.webp";
+  const socialImage = brand.logo || "/brand/blue-home-logo-transparent.png";
 
   return {
     title,
