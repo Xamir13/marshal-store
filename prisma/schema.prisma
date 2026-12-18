@@ -250,8 +250,12 @@ model PurchaseInquiry {
   userId       String?
   customerName String
   phone        String
-  note         String?
-  status       String   @default("NEW") // NEW | IN_PROGRESS | ANSWERED | CLOSED
+  note                 String?
+  shippingProvince     String   @default("اصفهان")
+  shippingCity         String   @default("اصفهان")
+  shippingAddressExtra String?
+  deliveryDate         DateTime?
+  status               String   @default("NEW") // NEW | IN_PROGRESS | ANSWERED | CLOSED
   sellerNote   String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
