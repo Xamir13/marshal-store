@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
 import { assertSameOrigin, fail, ok } from "@/lib/api";
+import { logAudit } from "@/lib/auth";
 
 /** GET: current user's favorite product ids. */
 export async function GET() {
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
 
   const product = await db.product.findUnique({
     where: { id: productId },
-    select: { id: true, isActive: true },
+    select: { id: true, title: true, isActive: true },
   });
   if (!product || !product.isActive) return fail("محصول یافت نشد", 404);
 
@@ -41,9 +42,17 @@ export async function POST(req: NextRequest) {
 
   if (existing) {
     await db.favorite.delete({ where: { id: existing.id } });
+    await logAudit(user.id, "FAVORITE_REMOVED", "Favorite", existing.id, {
+      result: "SUCCESS", actorRole: user.role, actorName: user.firstName + " " + user.lastName,
+      productTitle: product.title,
+    });
     return ok({ favorited: false, productId });
   }
 
-  await db.favorite.create({ data: { userId: user.id, productId } });
+  const favorite = await db.favorite.create({ data: { userId: user.id, productId } });
+  await logAudit(user.id, "FAVORITE_ADDED", "Favorite", favorite.id, {
+    result: "SUCCESS", actorRole: user.role, actorName: user.firstName + " " + user.lastName,
+    productTitle: product.title,
+  });
   return ok({ favorited: true, productId });
 }

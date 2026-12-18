@@ -5,6 +5,7 @@ import { createSessionForUser } from "@/lib/session";
 import { registerSchema } from "@/lib/validations";
 import { assertSameOrigin, fail, firstIssueMessage, getClientIp, ok, fieldErrors } from "@/lib/api";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { logAudit } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
@@ -45,6 +46,11 @@ export async function POST(req: NextRequest) {
   });
 
   await createSessionForUser(user.id);
+  await logAudit(user.id, "CUSTOMER_REGISTERED", "User", user.id, {
+    result: "SUCCESS",
+    actorRole: "CUSTOMER",
+    actorName: user.firstName + " " + user.lastName,
+  });
 
   return ok(
     {

@@ -6,6 +6,7 @@ import { inquiryCreateSchema } from "@/lib/validations";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { generateRequestCode } from "@/lib/password";
 import { notifyAdmins } from "@/lib/push";
+import { logAudit } from "@/lib/auth";
 
 /** GET: the current customer's purchase inquiries (My Requests). */
 export async function GET() {
@@ -84,6 +85,14 @@ export async function POST(req: NextRequest) {
       },
     },
     include: { items: true },
+  });
+
+  await logAudit(user.id, "PURCHASE_REQUEST_SUBMITTED", "PurchaseInquiry", inquiry.id, {
+    result: "SUCCESS",
+    actorRole: user.role,
+    actorName: user.firstName + " " + user.lastName,
+    code: inquiry.code,
+    itemCount: inquiry.items.length,
   });
 
   // The cart has been converted into a request → clear it.

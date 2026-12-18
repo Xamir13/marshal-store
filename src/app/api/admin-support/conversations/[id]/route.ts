@@ -116,6 +116,9 @@ export async function POST(
   await logAudit(admin.id, "SUPPORT_ADMIN_REPLY", "SupportMessage", message.id, {
     conversationId: found.conversation.id,
     hasAttachment: Boolean(savedMeta),
+    result: "SUCCESS",
+    actorRole: "ADMIN",
+    actorName: admin.firstName + " " + admin.lastName,
   });
 
   return ok({ message, conversation: { id: found.conversation.id, status: "WAITING_FOR_CUSTOMER" } }, 201);

@@ -102,7 +102,12 @@ export async function POST(req: NextRequest) {
         action: "ACCOUNT_SELF_DELETED",
         entity: "User",
         entityId: user.id,
-        details: JSON.stringify({ anonymizedPhone: deletedPhone }),
+        details: JSON.stringify({
+          anonymizedPhone: deletedPhone,
+          result: "SUCCESS",
+          actorRole: "CUSTOMER",
+          actorName: user.firstName + " " + user.lastName,
+        }),
       },
     })
     .catch(() => {});

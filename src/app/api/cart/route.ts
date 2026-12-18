@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
 import { assertSameOrigin, fail, ok } from "@/lib/api";
+import { logAudit } from "@/lib/auth";
 
 const cartInclude = {
   items: {
@@ -104,16 +105,26 @@ export async function POST(req: NextRequest) {
     where: { cartId_productId: { cartId: cart.id, productId } },
   });
 
+  let auditItemId = existing?.id;
   if (existing) {
     await db.cartItem.update({
       where: { id: existing.id },
       data: { quantity: Math.min(existing.quantity + quantity, 99) },
     });
   } else {
-    await db.cartItem.create({
+    const createdItem = await db.cartItem.create({
       data: { cartId: cart.id, productId, quantity },
     });
+    auditItemId = createdItem.id;
   }
+
+  await logAudit(user.id, existing ? "CART_ITEM_QUANTITY_CHANGED" : "CART_ITEM_ADDED", "CartItem", auditItemId, {
+    result: "SUCCESS",
+    actorRole: user.role,
+    actorName: user.firstName + " " + user.lastName,
+    productTitle: product.title,
+    quantity: existing ? Math.min(existing.quantity + quantity, 99) : quantity,
+  });
 
   const fresh = await db.cart.findUnique({ where: { userId: user.id }, include: cartInclude });
   return ok(serializeCart(fresh!));
@@ -137,16 +148,22 @@ export async function PATCH(req: NextRequest) {
 
   const item = await db.cartItem.findUnique({
     where: { id: itemId },
-    include: { cart: true },
+    include: { cart: true, product: { select: { title: true } } },
   });
   if (!item || item.cart.userId !== user.id) return fail("آیتم سبد یافت نشد", 404);
 
   if (quantity <= 0) {
     await db.cartItem.delete({ where: { id: itemId } });
+    await logAudit(user.id, "CART_ITEM_REMOVED", "CartItem", itemId, {
+      result: "SUCCESS", actorRole: user.role, actorName: user.firstName + " " + user.lastName,
+      productTitle: item.product.title,
+    });
   } else {
-    await db.cartItem.update({
-      where: { id: itemId },
-      data: { quantity: Math.min(quantity, 99) },
+    const nextQuantity = Math.min(quantity, 99);
+    await db.cartItem.update({ where: { id: itemId }, data: { quantity: nextQuantity } });
+    await logAudit(user.id, "CART_ITEM_QUANTITY_CHANGED", "CartItem", itemId, {
+      result: "SUCCESS", actorRole: user.role, actorName: user.firstName + " " + user.lastName,
+      productTitle: item.product.title, quantity: nextQuantity,
     });
   }
 
@@ -173,11 +190,15 @@ export async function DELETE(req: NextRequest) {
 
   const item = await db.cartItem.findUnique({
     where: { id: itemId },
-    include: { cart: true },
+    include: { cart: true, product: { select: { title: true } } },
   });
   if (!item || item.cart.userId !== user.id) return fail("آیتم سبد یافت نشد", 404);
 
   await db.cartItem.delete({ where: { id: itemId } });
+  await logAudit(user.id, "CART_ITEM_REMOVED", "CartItem", itemId, {
+    result: "SUCCESS", actorRole: user.role, actorName: user.firstName + " " + user.lastName,
+    productTitle: item.product.title,
+  });
   const fresh = await db.cart.findUnique({ where: { userId: user.id }, include: cartInclude });
   return ok(serializeCart(fresh!));
 }

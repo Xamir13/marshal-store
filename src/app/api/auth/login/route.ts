@@ -5,6 +5,7 @@ import { createSessionForUser } from "@/lib/session";
 import { loginSchema } from "@/lib/validations";
 import { assertSameOrigin, fail, firstIssueMessage, getClientIp, ok, fieldErrors } from "@/lib/api";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { logAudit } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
@@ -34,11 +35,21 @@ export async function POST(req: NextRequest) {
   const user = await db.user.findUnique({ where: { phone } });
   const valid = user && !user.isDisabled && verifyPassword(password, user.passwordHash);
   if (!valid) {
-    // Generic message: never reveal whether the phone number has an account.
+    // Do not store submitted passwords or raw phone numbers in the audit log.
+    await logAudit(user?.id ?? null, "AUTH_LOGIN_FAILED", "Authentication", undefined, {
+      result: "FAILURE",
+      actorRole: user?.role ?? "GUEST",
+      actorName: user ? user.firstName + " " + user.lastName : "کاربر ناشناس",
+    });
     return fail("شماره موبایل یا رمز عبور اشتباه است", 401);
   }
 
   await createSessionForUser(user.id);
+  await logAudit(user.id, "AUTH_LOGIN", "Authentication", undefined, {
+    result: "SUCCESS",
+    actorRole: user.role,
+    actorName: user.firstName + " " + user.lastName,
+  });
 
   return ok({
     user: {

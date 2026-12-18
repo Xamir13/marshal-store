@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { REQUEST_STATUS } from "@/lib/types";
+import { AuditReport } from "@/components/admin/audit-report";
 import { faDateTime, toFaDigits } from "@/lib/format";
 
 interface StatsData {
@@ -342,6 +343,8 @@ export function OverviewDashboard() {
           </CardContent>
         </Card>
       </section>
+
+      <AuditReport />
     </div>
   );
 }

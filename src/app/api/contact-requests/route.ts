@@ -6,6 +6,7 @@ import { contactRequestSchema } from "@/lib/validations";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { generateRequestCode } from "@/lib/password";
 import { notifyAdmins } from "@/lib/push";
+import { logAudit } from "@/lib/auth";
 
 /**
  * POST: public floating-button / contact-page form.
@@ -60,6 +61,16 @@ export async function POST(req: NextRequest) {
       contactMethod: data.contactMethod,
       status: "NEW",
     },
+  });
+
+  await logAudit(user?.id ?? null, "CONTACT_REQUEST_SUBMITTED", "ContactRequest", request.id, {
+    result: "SUCCESS",
+    actorRole: user?.role ?? "GUEST",
+    actorName: user ? user.firstName + " " + user.lastName : request.firstName + " " + request.lastName,
+    code: request.code,
+    subject: request.subject,
+    title: request.subject,
+    productTitle,
   });
 
   await notifyAdmins({

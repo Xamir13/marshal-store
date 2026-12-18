@@ -92,6 +92,9 @@ export async function POST(req: NextRequest) {
   await logAudit(user.id, "SUPPORT_MESSAGE_SENT", "SupportMessage", message.id, {
     conversationId: conversation.id,
     hasAttachment: Boolean(savedMeta),
+    result: "SUCCESS",
+    actorRole: user.role,
+    actorName: user.firstName + " " + user.lastName,
   });
 
   return ok({ message }, 201);

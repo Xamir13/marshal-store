@@ -5,7 +5,6 @@ import { queryProducts } from "@/lib/products";
 import { getQuickLinks } from "@/lib/settings";
 import { absoluteUrl } from "@/lib/site-url";
 import { serializeJsonLd } from "@/lib/seo";
-import { HeroSlider } from "@/components/site/hero-slider";
 import { StoryCircle } from "@/components/site/story-circle";
 import { QuickLinksSection } from "@/components/site/quick-links";
 import { VideoGallery } from "@/components/site/video-gallery";
@@ -67,13 +66,12 @@ const websiteJsonLd = {
 
 export default async function HomePage() {
   const now = new Date();
-  const [stories, banners, quickLinks, videos] = await Promise.all([
+  const [stories, quickLinks, videos] = await Promise.all([
     db.story.findMany({
       where: { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
       orderBy: { sortOrder: "asc" },
       take: 12,
     }),
-    db.banner.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
     getQuickLinks(),
     db.video.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 6 }),
   ]);
@@ -106,17 +104,6 @@ export default async function HomePage() {
     coverImage: s.coverImage,
   }));
 
-  const bannerData = banners.map((b) => ({
-    id: b.id,
-    title: b.title,
-    subtitle: b.subtitle,
-    description: b.description,
-    imageUrl: b.imageUrl,
-    mobileImageUrl: b.mobileImageUrl,
-    linkUrl: b.linkUrl,
-    buttonText: b.buttonText,
-  }));
-
   const videoData = videos.map((v) => ({
     id: v.id,
     title: v.title,
@@ -140,11 +127,6 @@ export default async function HomePage() {
             <StoryCircle stories={storyData} />
           </section>
         )}
-
-        {/* Section 3: Large Hero Sliders */}
-        <section aria-label="بنرهای ویژه">
-          <HeroSlider banners={bannerData} />
-        </section>
 
         {/* Section 4: Quick Access Buttons (right after hero, before products) */}
         <section aria-label="دسترسی سریع">
