@@ -13,11 +13,21 @@ import {
   Search,
   ShieldCheck,
   XCircle,
+  Trash2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { toFaDigits } from "@/lib/format";
 
 type RoleState = "ADMIN" | "CUSTOMER" | "GUEST";
@@ -478,6 +488,8 @@ export function AuditReport() {
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [clearDialogOpen, setClearDialogOpen] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   const query = useMemo(() => {
     const params = new URLSearchParams({ page: String(page), limit: String(pageSize) });
@@ -594,6 +606,47 @@ export function AuditReport() {
     }
   };
 
+  const clearAllLogs = async () => {
+    if (clearing) return;
+    setClearing(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/audit-logs", {
+        method: "DELETE",
+        headers: { Accept: "application/json" },
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(payload?.error ?? "پاکسازی گزارش‌ها انجام نشد");
+      }
+
+      const deletedCount =
+        typeof payload?.deletedCount === "number" ? payload.deletedCount : 0;
+      const emptyFilters: Filters = {
+        search: "",
+        category: "all",
+        role: "all",
+        result: "all",
+        from: "",
+        to: "",
+      };
+      setDraft(emptyFilters);
+      setFilters(emptyFilters);
+      setPage(1);
+      setData({
+        items: [],
+        pagination: { page: 1, limit: pageSize, total: 0, totalPages: 1 },
+        stats: { total: 0, success: 0, failed: 0, today: 0 },
+      });
+      setClearDialogOpen(false);
+      setMessage("پاکسازی کامل انجام شد؛ " + toFaDigits(deletedCount) + " رکورد گزارش حذف شد.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "پاکسازی گزارش‌ها ناموفق بود");
+    } finally {
+      setClearing(false);
+    }
+  };
+
   const stats = data?.stats ?? { total: 0, success: 0, failed: 0, today: 0 };
   const pageCount = data?.pagination.totalPages ?? 1;
 
@@ -613,6 +666,17 @@ export function AuditReport() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              onClick={() => setClearDialogOpen(true)}
+              disabled={clearing || !!exporting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              <Trash2 className="size-4" />
+              پاکسازی
+            </Button>
             <Button type="button" variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
               <RefreshCcw className={"size-4 " + (loading ? "animate-spin" : "")} /> تازه‌سازی
             </Button>
@@ -791,6 +855,25 @@ export function AuditReport() {
           خروجی Excel و PDF حداکثر ۵۰۰۰ رویداد مطابق فیلترها را شامل می‌شود؛ تصویر باکیفیت تا ۴۰ ردیف نخست را نمایش می‌دهد.
         </p>
       </CardContent>
+
+      <AlertDialog open={clearDialogOpen} onOpenChange={(open) => !clearing && setClearDialogOpen(open)}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader className="text-right">
+            <AlertDialogTitle className="text-right">پاکسازی کامل سیاهه عملیات؟</AlertDialogTitle>
+            <AlertDialogDescription className="text-right leading-7">
+              این کار تمام گزارش‌های ثبت‌شده در سامانه را حذف می‌کند؛ شامل ورود و خروج، درخواست‌های خرید و تماس،
+              فعالیت سبد خرید، علاقه‌مندی‌ها، پیام‌های پشتیبانی و عملیات مدیر. این حذف دائمی است و قابل بازگردانی نیست.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="sm:justify-start">
+            <AlertDialogCancel disabled={clearing}>انصراف</AlertDialogCancel>
+            <Button type="button" variant="destructive" onClick={() => void clearAllLogs()} disabled={clearing}>
+              <Trash2 className="size-4" />
+              {clearing ? "در حال پاکسازی..." : "بله، همه گزارش‌ها حذف شوند"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
