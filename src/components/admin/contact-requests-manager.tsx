@@ -633,9 +633,9 @@ export function ContactRequestsManager() {
                 <Button
                   size="sm"
                   disabled={savingSellerReply}
-                  onClick={() => void saveSellerReply(selected)}
+                  onClick={() => { if (selected) void saveSellerReply(selected); }}
                 >
-                  {savingSellerReply ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
+                  {savingSellerReply ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
                   ذخیره پاسخ برای مشتری
                 </Button>
               </section>
