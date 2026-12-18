@@ -62,6 +62,10 @@ interface PurchaseInquiryItem {
   customerName: string;
   phone: string;
   note: string | null;
+  shippingProvince: string;
+  shippingCity: string;
+  shippingAddressExtra: string | null;
+  deliveryDate: string | null;
   status: string;
   sellerNote: string | null;
   createdAt: string;
@@ -387,6 +391,28 @@ export function PurchaseInquiriesManager() {
                   </div>
                 </section>
               ) : null}
+
+              <section aria-label="اطلاعات ارسال" className="rounded-lg border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-900 dark:bg-blue-950/20">
+                <h3 className="mb-3 text-sm font-bold">اطلاعات ارسال</h3>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <span className="block text-xs text-muted-foreground">آدرس اصلی</span>
+                    <p className="mt-1 text-sm font-medium">{selected.shippingProvince}، شهر {selected.shippingCity}</p>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-muted-foreground">تاریخ ارسال انتخابی</span>
+                    <p className="mt-1 text-sm font-medium">
+                      {selected.deliveryDate
+                        ? new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "full", timeZone: "Asia/Tehran" }).format(new Date(selected.deliveryDate))
+                        : "ثبت نشده"}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <span className="block text-xs text-muted-foreground">آدرس تکمیلی</span>
+                  <p className="mt-1 whitespace-pre-line text-sm leading-7">{selected.shippingAddressExtra || "ثبت نشده"}</p>
+                </div>
+              </section>
 
               <section aria-label="اقلام درخواستی">
                 <h3 className="mb-2 text-sm font-semibold">اقلام درخواستی</h3>
