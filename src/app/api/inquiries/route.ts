@@ -41,6 +41,13 @@ export async function POST(req: NextRequest) {
   }
   const parsed = inquiryCreateSchema.safeParse(body);
   if (!parsed.success) return fail(firstIssueMessage(parsed.error), 422);
+  const requestedDate = new Date(`${parsed.data.deliveryDate}T00:00:00.000Z`);
+  if (
+    Number.isNaN(requestedDate.getTime()) ||
+    requestedDate.toISOString().slice(0, 10) !== parsed.data.deliveryDate
+  ) {
+    return fail("تاریخ ارسال معتبر نیست", 422);
+  }
 
   const cart = await db.cart.findUnique({
     where: { userId: user.id },
