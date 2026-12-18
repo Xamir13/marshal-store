@@ -85,3 +85,32 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
 
   return ok(updated);
 }
+
+/** DELETE: permanently remove a purchase inquiry and its dependent items/notes. */
+export async function DELETE(req: NextRequest, ctx: Ctx) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+  const admin = await requireApiAdmin();
+  if (!admin) return fail("دسترسی غیرمجاز", 403);
+  const { id } = await ctx.params;
+
+  const inquiry = await db.purchaseInquiry.findUnique({
+    where: { id },
+    select: { id: true, code: true, userId: true },
+  });
+  if (!inquiry) return fail("درخواست خرید یافت نشد", 404);
+
+  await db.$transaction(async (tx) => {
+    await tx.auditLog.create({
+      data: {
+        userId: admin.id,
+        action: "delete_purchase_inquiry",
+        entity: "purchaseInquiry",
+        entityId: inquiry.id,
+        details: JSON.stringify({ code: inquiry.code, userId: inquiry.userId }),
+      },
+    });
+    await tx.purchaseInquiry.delete({ where: { id: inquiry.id } });
+  });
+
+  return ok({ id: inquiry.id, deleted: true });
+}

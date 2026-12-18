@@ -86,3 +86,36 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
 
   return ok(updated);
 }
+
+/** DELETE: permanently remove a contact request and its internal notes. */
+export async function DELETE(req: NextRequest, ctx: Ctx) {
+  if (!assertSameOrigin(req)) return fail("درخواست نامعتبر است", 403);
+  const admin = await requireApiAdmin();
+  if (!admin) return fail("دسترسی غیرمجاز", 403);
+  const { id } = await ctx.params;
+
+  const contactRequest = await db.contactRequest.findUnique({
+    where: { id },
+    select: { id: true, code: true, phone: true, userId: true },
+  });
+  if (!contactRequest) return fail("درخواست تماس یافت نشد", 404);
+
+  await db.$transaction(async (tx) => {
+    await tx.auditLog.create({
+      data: {
+        userId: admin.id,
+        action: "delete_contact_request",
+        entity: "contactRequest",
+        entityId: contactRequest.id,
+        details: JSON.stringify({
+          code: contactRequest.code,
+          phone: contactRequest.phone,
+          userId: contactRequest.userId,
+        }),
+      },
+    });
+    await tx.contactRequest.delete({ where: { id: contactRequest.id } });
+  });
+
+  return ok({ id: contactRequest.id, deleted: true });
+}
