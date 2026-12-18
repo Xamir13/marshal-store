@@ -46,7 +46,8 @@ function validate(values: FormState): FormErrors {
  * Mandatory first-login password change screen. Rendered instead of the
  * dashboard shell while admin.mustChangePassword is true.
  */
-export function ForceChangePassword() {
+export function ForceChangePassword({ audience = "admin" }: { audience?: "admin" | "customer" }) {
+  const isCustomer = audience === "customer";
   const router = useRouter();
   const { toast } = useToast();
   const [values, setValues] = useState<FormState>({
@@ -99,7 +100,7 @@ export function ForceChangePassword() {
 
       toast({
         title: "رمز عبور با موفقیت تغییر کرد",
-        description: "به پنل مدیریت خوش آمدید.",
+        description: isCustomer ? "رمز موقت با موفقیت جایگزین شد." : "به پنل مدیریت خوش آمدید.",
       });
       router.refresh();
     } catch {
@@ -114,19 +115,21 @@ export function ForceChangePassword() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-2">
           <Logo />
-          <p className="text-caption">پنل مدیریت فروشگاه بلو هوم</p>
+          <p className="text-caption">{isCustomer ? "حساب کاربری فروشگاه بلو هوم" : "پنل مدیریت فروشگاه بلو هوم"}</p>
         </div>
 
         <Card>
           <CardHeader className="pb-2">
-            <h1 className="text-xl font-bold">تغییر رمز عبور اولیه</h1>
+            <h1 className="text-xl font-bold">{isCustomer ? "تغییر رمز موقت" : "تغییر رمز عبور اولیه"}</h1>
           </CardHeader>
           <CardContent className="space-y-5">
             <Alert>
               <TriangleAlert aria-hidden />
               <AlertTitle>توجه</AlertTitle>
               <AlertDescription>
-                برای امنیت، لازم است رمز عبور اولیه مدیر را تغییر دهید.
+                {isCustomer
+                  ? "مدیر فروشگاه برای حساب شما رمز موقت تعیین کرده است. برای ادامه استفاده از حساب، آن را به رمز شخصی خود تغییر دهید."
+                  : "برای امنیت، لازم است رمز عبور اولیه مدیر را تغییر دهید."}
               </AlertDescription>
             </Alert>
 

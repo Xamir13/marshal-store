@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { requirePageUser } from "@/lib/auth";
 import { AccountNav } from "@/components/account/account-nav";
 import { PushNotificationSetup } from "@/components/notifications/push-notification-setup";
+import { ForceChangePassword } from "@/components/admin/force-change-password";
 
 export const metadata: Metadata = {
   title: "حساب کاربری من",
@@ -34,6 +35,10 @@ export default async function AccountLayout({
   // customer dashboard.
   if (user.role === "ADMIN") {
     redirect("/admin");
+  }
+
+  if (user.mustChangePassword) {
+    return <ForceChangePassword audience="customer" />;
   }
 
   return (

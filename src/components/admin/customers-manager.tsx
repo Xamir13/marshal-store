@@ -10,6 +10,7 @@ import {
   MessageSquareText,
   ClipboardList,
   Heart,
+  KeyRound,
   RefreshCcw,
   Search,
   Trash2,
@@ -99,6 +100,10 @@ export function CustomersManager() {
   const [detailCustomer, setDetailCustomer] = useState<CustomerRow | null>(null);
   const [detail, setDetail] = useState<CustomerDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [passwordTarget, setPasswordTarget] = useState<CustomerRow | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [savingPassword, setSavingPassword] = useState(false);
 
   // Debounced search (400ms) resets to the first page.
   useEffect(() => {
@@ -319,6 +324,52 @@ export function CustomersManager() {
     [data?.items.length, load, page, toast]
   );
 
+  const saveCustomerPassword = useCallback(async () => {
+    if (!passwordTarget || savingPassword) return;
+    if (newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+      toast({
+        title: "رمز عبور نامعتبر است",
+        description: "رمز باید حداقل ۸ نویسه و شامل حرف انگلیسی و عدد باشد.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: "تکرار رمز عبور مطابقت ندارد",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSavingPassword(true);
+    try {
+      const res = await fetch(`/api/admin/customers/${passwordTarget.id}/password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: newPassword }),
+      });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(payload?.error ?? "بازنشانی رمز عبور ناموفق بود");
+
+      toast({
+        title: "رمز موقت مشتری تنظیم شد",
+        description: "نشست‌های قبلی باطل شدند؛ مشتری باید در ورود بعدی رمز را تغییر دهد.",
+      });
+      setPasswordTarget(null);
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err) {
+      toast({
+        title: "خطا در بازنشانی رمز",
+        description: err instanceof Error ? err.message : "عملیات انجام نشد",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingPassword(false);
+    }
+  }, [confirmPassword, newPassword, passwordTarget, savingPassword, toast]);
+
   const items = data?.items ?? [];
   const totalPages = data?.totalPages ?? 1;
   const currentPage = data?.page ?? page;
@@ -386,7 +437,7 @@ export function CustomersManager() {
           ) : (
             <>
               <div className="overflow-x-auto">
-                <Table className="min-w-[680px]">
+                <Table className="min-w-[740px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="text-right">
@@ -464,6 +515,23 @@ export function CustomersManager() {
                               }}
                             >
                               <Eye aria-hidden="true" />
+                            </Button>
+
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="size-9 text-brand-blue hover:bg-brand-blue-soft hover:text-brand-blue"
+                              aria-label={`بازنشانی رمز عبور ${customer.firstName} ${customer.lastName}`}
+                              title="تعیین رمز موقت جدید"
+                              disabled={savingPassword || deletingId === customer.id}
+                              onClick={() => {
+                                setPasswordTarget(customer);
+                                setNewPassword("");
+                                setConfirmPassword("");
+                              }}
+                            >
+                              <KeyRound className="size-4" aria-hidden="true" />
                             </Button>
 
                             <Switch
@@ -852,6 +920,69 @@ export function CustomersManager() {
               اطلاعات مشتری در دسترس نیست
             </p>
           )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!passwordTarget}
+        onOpenChange={(open) => {
+          if (!open && !savingPassword) {
+            setPasswordTarget(null);
+            setNewPassword("");
+            setConfirmPassword("");
+          }
+        }}
+      >
+        <DialogContent dir="rtl" className="sm:max-w-md">
+          <DialogHeader className="text-right">
+            <DialogTitle>تعیین رمز موقت مشتری</DialogTitle>
+            <DialogDescription className="leading-7">
+              برای {passwordTarget?.firstName} {passwordTarget?.lastName} رمز تازه تعیین کنید.
+              رمز فعلی مشتری قابل مشاهده نیست. پس از ثبت، همه نشست‌های قبلی او بسته می‌شوند
+              و در ورود بعدی باید رمز موقت را به رمز شخصی خود تغییر دهد.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <label htmlFor="customer-new-password" className="text-sm font-semibold">رمز موقت جدید</label>
+              <Input
+                id="customer-new-password"
+                type="password"
+                dir="ltr"
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                maxLength={128}
+                placeholder="حداقل ۸ نویسه، شامل حرف و عدد"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="customer-confirm-password" className="text-sm font-semibold">تکرار رمز موقت</label>
+              <Input
+                id="customer-confirm-password"
+                type="password"
+                dir="ltr"
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                maxLength={128}
+                placeholder="رمز را دوباره وارد کنید"
+              />
+            </div>
+            <p className="text-xs leading-6 text-muted-foreground">
+              این رمز فقط برای تحویل امن به خود مشتری است؛ آن را در گفت‌وگوی عمومی یا یادداشت‌های درخواست ثبت نکنید.
+            </p>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline" disabled={savingPassword} onClick={() => setPasswordTarget(null)}>
+                انصراف
+              </Button>
+              <Button type="button" disabled={savingPassword || !newPassword || !confirmPassword} onClick={() => void saveCustomerPassword()}>
+                {savingPassword ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <KeyRound className="size-4" aria-hidden="true" />}
+                ثبت رمز جدید
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
