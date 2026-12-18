@@ -4,6 +4,7 @@ import { assertSameOrigin, fail, firstIssueMessage, ok } from "@/lib/api";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { supportMessageSchema } from "@/lib/validations";
 import { saveAttachment, validateAttachment } from "@/lib/attachments";
+import { notifyAdmins } from "@/lib/push";
 import {
   applyCustomerSend,
   createMessage,
@@ -81,6 +82,12 @@ export async function POST(req: NextRequest) {
 
   // Customer replied: reopen the thread (NEW / WAITING / RESOLVED / CLOSED → OPEN).
   await applyCustomerSend(conversation.id);
+
+  await notifyAdmins({
+    title: "پیام جدید پشتیبانی",
+    body: `${user.firstName} ${user.lastName} پیام جدیدی فرستاد.`,
+    url: "/admin/support",
+  }).catch((error) => console.error("BLUE_HOME_ADMIN_PUSH_ERROR", error));
 
   await logAudit(user.id, "SUPPORT_MESSAGE_SENT", "SupportMessage", message.id, {
     conversationId: conversation.id,
