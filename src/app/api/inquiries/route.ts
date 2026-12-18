@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   const rl = rateLimit(`inquiry:${user.id}`, RATE_LIMITS.inquiry.limit, RATE_LIMITS.inquiry.windowMs);
   if (!rl.ok) return fail(`درخواست‌های مکرر؛ ${rl.retryAfterSec} ثانیه دیگر تلاش کنید`, 429);
 
-  let body: { note?: string; phone?: string } = {};
+  let body: { note?: string; phone?: string; shippingAddressExtra?: string; deliveryDate?: string } = {};
   try {
     body = await req.json();
   } catch {
@@ -60,6 +60,10 @@ export async function POST(req: NextRequest) {
       customerName: `${user.firstName} ${user.lastName}`,
       phone: parsed.data.phone?.trim() || user.phone,
       note: parsed.data.note?.trim() || null,
+      shippingProvince: "اصفهان",
+      shippingCity: "اصفهان",
+      shippingAddressExtra: parsed.data.shippingAddressExtra,
+      deliveryDate: new Date(`${parsed.data.deliveryDate}T00:00:00.000Z`),
       status: "NEW",
       items: {
         create: cart.items
