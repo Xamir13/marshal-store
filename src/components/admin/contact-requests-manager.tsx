@@ -243,6 +243,7 @@ interface ContactRequestItem {
   message: string;
   contactMethod: string;
   status: string;
+  sellerReply: string | null;
   createdAt: string;
   updatedAt: string;
   notes: RequestNoteItem[];
@@ -271,6 +272,8 @@ export function ContactRequestsManager() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<ContactRequestItem | null>(null);
+  const [sellerReplyDraft, setSellerReplyDraft] = useState("");
+  const [savingSellerReply, setSavingSellerReply] = useState(false);
 
   // Debounced search (400ms) resets to the first page.
   useEffect(() => {
@@ -340,6 +343,42 @@ export function ContactRequestsManager() {
       }
     },
     [toast]
+  );
+
+  const saveSellerReply = useCallback(
+    async (item: ContactRequestItem) => {
+      const previous = item.sellerReply ?? "";
+      const next = sellerReplyDraft.trim();
+      setSavingSellerReply(true);
+      const apply = (request: ContactRequestItem) =>
+        request.id === item.id ? { ...request, sellerReply: next || null } : request;
+      setData((prev) => (prev ? { ...prev, items: prev.items.map(apply) } : prev));
+      setSelected((prev) => (prev?.id === item.id ? apply(prev) : prev));
+      try {
+        const res = await fetch(`/api/admin/contact-requests/${item.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sellerReply: next }),
+        });
+        const payload = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(payload?.error ?? "ذخیره پاسخ فروشگاه ناموفق بود");
+        toast({ title: "پاسخ فروشگاه ذخیره شد" });
+      } catch (err) {
+        const rollback = (request: ContactRequestItem) =>
+          request.id === item.id ? { ...request, sellerReply: previous || null } : request;
+        setData((prev) => (prev ? { ...prev, items: prev.items.map(rollback) } : prev));
+        setSelected((prev) => (prev?.id === item.id ? rollback(prev) : prev));
+        setSellerReplyDraft(previous);
+        toast({
+          title: "خطا",
+          description: err instanceof Error ? err.message : "ذخیره پاسخ فروشگاه ناموفق بود",
+          variant: "destructive",
+        });
+      } finally {
+        setSavingSellerReply(false);
+      }
+    },
+    [sellerReplyDraft, toast]
   );
 
   const handleNoteCreated = useCallback((note: RequestNoteItem) => {
@@ -436,7 +475,10 @@ export function ContactRequestsManager() {
                             size="icon"
                             className="size-9"
                             aria-label={`مشاهده جزئیات درخواست ${request.code}`}
-                            onClick={() => setSelected(request)}
+                            onClick={() => {
+                              setSelected(request);
+                              setSellerReplyDraft(request.sellerReply ?? "");
+                            }}
                           >
                             <Eye aria-hidden="true" />
                           </Button>
@@ -577,6 +619,26 @@ export function ContactRequestsManager() {
                   </SelectContent>
                 </Select>
               </div>
+
+              <section aria-label="پاسخ فروشگاه" className="space-y-2 rounded-lg border border-blue-200 bg-blue-50/50 p-3 dark:border-blue-900 dark:bg-blue-950/20">
+                <h3 className="text-sm font-bold">پاسخ قابل مشاهده برای مشتری</h3>
+                <Textarea
+                  value={sellerReplyDraft}
+                  onChange={(event) => setSellerReplyDraft(event.target.value)}
+                  rows={3}
+                  maxLength={2000}
+                  placeholder="پاسخ نهایی فروشگاه را برای مشتری بنویسید..."
+                  aria-label="پاسخ فروشگاه به مشتری"
+                />
+                <Button
+                  size="sm"
+                  disabled={savingSellerReply}
+                  onClick={() => void saveSellerReply(selected)}
+                >
+                  {savingSellerReply ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
+                  ذخیره پاسخ برای مشتری
+                </Button>
+              </section>
 
               <Separator />
 
