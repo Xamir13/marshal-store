@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 
 import { Logo } from "@/components/site/logo";
+import { PushNotificationSetup } from "@/components/notifications/push-notification-setup";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -215,6 +216,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
+        <div className="px-4 pt-3 md:px-6">
+          <PushNotificationSetup />
+        </div>
         <main className="flex-1">{children}</main>
       </div>
     </div>
