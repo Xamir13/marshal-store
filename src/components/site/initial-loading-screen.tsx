@@ -8,11 +8,11 @@ export function InitialLoadingScreen() {
 
   useEffect(() => {
     let finishTimer: ReturnType<typeof setTimeout> | null = null;
-    const fallbackTimer = window.setTimeout(() => setVisible(false), 1500);
+    const fallbackTimer = window.setTimeout(() => setVisible(false), 2200);
 
     const finish = () => {
       window.clearTimeout(fallbackTimer);
-      finishTimer = window.setTimeout(() => setVisible(false), 380);
+      finishTimer = window.setTimeout(() => setVisible(false), 1450);
     };
 
     if (document.readyState === "complete") {
