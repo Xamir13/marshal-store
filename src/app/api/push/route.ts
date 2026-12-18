@@ -41,10 +41,28 @@ export async function POST(req: NextRequest) {
     return fail("اطلاعات اشتراک اعلان ناقص یا نامعتبر است", 422);
   }
 
+  let endpointUrl: URL;
   try {
-    new URL(endpoint);
+    endpointUrl = new URL(endpoint);
   } catch {
     return fail("نشانی سرویس اعلان معتبر نیست", 422);
+  }
+
+  const host = endpointUrl.hostname.toLowerCase();
+  const allowedPushHost =
+    host === "fcm.googleapis.com" ||
+    host === "android.googleapis.com" ||
+    host.endsWith(".push.services.mozilla.com") ||
+    host.endsWith(".push.apple.com") ||
+    host === "notify.windows.com" ||
+    host.endsWith(".notify.windows.com");
+  if (
+    !allowedPushHost ||
+    endpointUrl.protocol !== "https:" ||
+    Boolean(endpointUrl.username || endpointUrl.password) ||
+    (endpointUrl.port !== "" && endpointUrl.port !== "443")
+  ) {
+    return fail("سرویس اعلان این مرورگر پشتیبانی نمی‌شود", 422);
   }
 
   await db.pushSubscription.upsert({
