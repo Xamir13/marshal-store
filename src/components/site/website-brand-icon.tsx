@@ -4,7 +4,7 @@ import Image from "next/image";
 export function WebsiteBrandIcon({ className }: { className?: string }) {
   return (
     <Image
-      src="/brand/blue-home-logo.webp"
+      src="/brand/blue-home-logo-transparent.png"
       alt=""
       aria-hidden
       width={256}
