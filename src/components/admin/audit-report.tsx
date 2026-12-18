@@ -9,7 +9,6 @@ import {
   FileImage,
   FileSpreadsheet,
   FileText,
-  RefreshCcw,
   Search,
   ShieldCheck,
   XCircle,
@@ -676,9 +675,6 @@ export function AuditReport() {
             >
               <Trash2 className="size-4" />
               پاکسازی
-            </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => void load()} disabled={loading} className="shrink-0">
-              <RefreshCcw className={"size-4 " + (loading ? "animate-spin" : "")} /> تازه‌سازی
             </Button>
             <Button type="button" size="sm" className="shrink-0 bg-[#17633f] hover:bg-[#125333]" onClick={() => void exportExcel()} disabled={!!exporting || !data?.pagination.total}>
               <FileSpreadsheet className="size-4" /> {exporting === "excel" ? "در حال ساخت..." : "خروجی Excel"}
