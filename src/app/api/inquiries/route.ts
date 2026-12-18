@@ -5,6 +5,7 @@ import { assertSameOrigin, fail, firstIssueMessage, ok } from "@/lib/api";
 import { inquiryCreateSchema } from "@/lib/validations";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { generateRequestCode } from "@/lib/password";
+import { notifyAdmins } from "@/lib/push";
 
 /** GET: the current customer's purchase inquiries (My Requests). */
 export async function GET() {
@@ -80,6 +81,12 @@ export async function POST(req: NextRequest) {
 
   // The cart has been converted into a request → clear it.
   await db.cartItem.deleteMany({ where: { cartId: cart.id } });
+
+  await notifyAdmins({
+    title: "درخواست خرید جدید",
+    body: `${inquiry.customerName} یک درخواست خرید جدید ثبت کرد.`,
+    url: "/admin/purchase-inquiries",
+  }).catch((error) => console.error("BLUE_HOME_ADMIN_PUSH_ERROR", error));
 
   return ok({ code: inquiry.code, id: inquiry.id }, 201);
 }
