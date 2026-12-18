@@ -5,6 +5,7 @@ import { assertSameOrigin, fail, firstIssueMessage, ok } from "@/lib/api";
 import { contactRequestSchema } from "@/lib/validations";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { generateRequestCode } from "@/lib/password";
+import { notifyAdmins } from "@/lib/push";
 
 /**
  * POST: public floating-button / contact-page form.
@@ -60,6 +61,12 @@ export async function POST(req: NextRequest) {
       status: "NEW",
     },
   });
+
+  await notifyAdmins({
+    title: "درخواست تماس جدید",
+    body: `${request.firstName} ${request.lastName}: ${request.subject}`,
+    url: "/admin/contact-requests",
+  }).catch((error) => console.error("BLUE_HOME_ADMIN_PUSH_ERROR", error));
 
   return ok({ code: request.code, id: request.id }, 201);
 }
