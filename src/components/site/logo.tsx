@@ -22,7 +22,7 @@ export function Logo({
         src="/brand/blue-home-logo.svg"
         alt="لوگوی بلو هوم"
         width={256}
-        height={172}
+        height={176}
         priority={priority}
         sizes={compact ? "88px" : "(max-width: 768px) 116px, 132px"}
         className={compact ? "h-auto w-[88px] sm:w-24" : "h-auto w-[116px] sm:w-[132px]"}
