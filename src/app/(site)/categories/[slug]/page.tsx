@@ -199,7 +199,7 @@ export default async function CategoryPage({
                 fill
                 sizes="(max-width: 640px) 100vw, 224px"
                 className="object-cover"
-              />
+               unoptimized />
             ) : (
               <span className="grid size-full place-items-center bg-brand-blue-soft/60">
                 <span className="grid size-16 place-items-center rounded-2xl bg-brand-blue-soft text-brand-blue">

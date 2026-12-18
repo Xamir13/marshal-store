@@ -115,7 +115,7 @@ export function MediaUpload({
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
                 className="object-cover"
-              />
+               unoptimized />
             )}
           </div>
           <div className="flex items-center gap-2">

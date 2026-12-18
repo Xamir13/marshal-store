@@ -52,7 +52,7 @@ export function ProductImage({
             quality={quality}
             sizes={sizes}
             className={cn("object-contain p-1", productClassName)}
-          />
+           unoptimized />
         ) : (
           <span className="absolute inset-0 grid place-items-center px-1 text-center text-[10px] leading-4 text-muted-foreground">
             {emptyLabel}
@@ -67,7 +67,7 @@ export function ProductImage({
             priority={priority}
             sizes={sizes ?? "(max-width: 640px) 50vw, 25vw"}
             className="pointer-events-none select-none object-fill"
-          />
+           unoptimized />
 
           {hasImage ? (
             <span className="absolute left-[3.5%] top-[35.1%] h-[18.1%] w-[93%]">
@@ -79,7 +79,7 @@ export function ProductImage({
                 quality={quality}
                 sizes={sizes}
                 className={cn("object-contain", productClassName)}
-              />
+               unoptimized />
             </span>
           ) : (
             <span className="absolute left-[8%] top-[42%] grid h-[8%] w-[84%] place-items-center text-center text-xs text-muted-foreground">

@@ -1098,7 +1098,7 @@ export function ResourceManager({
               fill
               sizes="40px"
               className="object-cover"
-            />
+             unoptimized />
           </span>
         ) : (
           <span

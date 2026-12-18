@@ -74,7 +74,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                     priority={index === 0}
                     sizes="100vw"
                     className="object-cover md:hidden"
-                  />
+                   unoptimized />
                   {/* Desktop image */}
                   <Image
                     src={slide.imageUrl}
@@ -83,7 +83,7 @@ export function HeroSlider({ banners }: { banners: BannerData[] }) {
                     priority={index === 0}
                     sizes="(max-width: 1280px) 100vw, 1280px"
                     className="hidden object-cover md:block"
-                  />
+                   unoptimized />
                 </>
               ) : (
                 <div className="size-full bg-primary" aria-hidden />

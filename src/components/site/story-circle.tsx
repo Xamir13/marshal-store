@@ -37,7 +37,7 @@ export function StoryCircle({ stories }: { stories: StoryData[] }) {
                   fill
                   sizes="80px"
                   className="object-cover"
-                />
+                 unoptimized />
               </span>
             </span>
             <span className="w-full truncate text-center text-xs font-medium">{story.title}</span>
@@ -211,7 +211,7 @@ function StoryViewer({
             sizes="(max-width: 768px) 92vw, 420px"
             className="object-contain"
             priority
-          />
+           unoptimized />
         ) : (
           <video
             ref={videoRef}
