@@ -28,34 +28,37 @@ export async function POST(req: NextRequest) {
     return fail("اطلاعات اشتراک اعلان معتبر نیست", 400);
   }
 
+  const endpoint = body.endpoint;
+  const p256dh = body.keys?.p256dh;
+  const auth = body.keys?.auth;
   if (
-    typeof body.endpoint !== "string" ||
-    body.endpoint.length > 2048 ||
-    !body.endpoint.startsWith("https://") ||
-    typeof body.keys?.p256dh !== "string" ||
-    typeof body.keys?.auth !== "string"
+    typeof endpoint !== "string" ||
+    endpoint.length > 2048 ||
+    !endpoint.startsWith("https://") ||
+    typeof p256dh !== "string" ||
+    typeof auth !== "string"
   ) {
     return fail("اطلاعات اشتراک اعلان ناقص یا نامعتبر است", 422);
   }
 
   try {
-    new URL(body.endpoint);
+    new URL(endpoint);
   } catch {
     return fail("نشانی سرویس اعلان معتبر نیست", 422);
   }
 
   await db.pushSubscription.upsert({
-    where: { endpoint: body.endpoint },
+    where: { endpoint },
     create: {
       userId: user.id,
-      endpoint: body.endpoint,
-      p256dh: body.keys.p256dh,
-      auth: body.keys.auth,
+      endpoint,
+      p256dh,
+      auth,
     },
     update: {
       userId: user.id,
-      p256dh: body.keys.p256dh,
-      auth: body.keys.auth,
+      p256dh,
+      auth,
     },
   });
 
