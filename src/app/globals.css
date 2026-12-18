@@ -797,81 +797,17 @@
 }
 
 
-/* ---------------------------------------------------------------------------
-   BLUE HOME first-load animation — house outline, appliances, underline.
---------------------------------------------------------------------------- */
-.blue-home-loader-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #fff;
-  animation: blue-home-loader-exit 420ms ease 3.78s both;
-  pointer-events: auto;
-}
-
-.blue-home-loader-mark {
-  width: min(78vw, 390px);
-  aspect-ratio: 1;
-}
-
-.blue-home-loader-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.blue-home-loader-house,
-.blue-home-loader-underline {
-  clip-path: inset(0 100% 0 0);
-  animation: blue-home-loader-draw 1.18s cubic-bezier(0.45, 0, 0.25, 1) both;
-}
-
-.blue-home-loader-fridge,
-.blue-home-loader-washer,
-.blue-home-loader-tv {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blue-home-loader-appliance 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.blue-home-loader-fridge { animation-delay: 1.08s; }
-.blue-home-loader-washer { animation-delay: 1.74s; }
-.blue-home-loader-tv { animation-delay: 2.4s; }
-.blue-home-loader-underline { animation-delay: 3.0s; }
-
-@keyframes blue-home-loader-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-@keyframes blue-home-loader-appliance {
-  0% { opacity: 0; transform: translateY(9px) scale(0.965); }
-  70% { opacity: 1; transform: translateY(-1px) scale(1.012); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes blue-home-loader-exit {
-  from { opacity: 1; visibility: visible; }
-  to { opacity: 0; visibility: hidden; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blue-home-loader-screen {
-    animation: blue-home-loader-exit 180ms ease 180ms both;
-  }
-  .blue-home-loader-house,
-  .blue-home-loader-underline,
-  .blue-home-loader-fridge,
-  .blue-home-loader-washer,
-  .blue-home-loader-tv {
-    animation: none !important;
-    clip-path: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
+/* Compact BLUE HOME loader: house and appliances are independent SVG vectors. */
+.blue-home-loader-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#fff;animation:blue-home-loader-exit 280ms ease 2.46s both;pointer-events:auto}
+.blue-home-loader-mark{width:min(58vw,248px);aspect-ratio:1}
+.blue-home-loader-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.blue-home-loader-roof,.blue-home-loader-walls{stroke-dasharray:1000;stroke-dashoffset:1000;animation:blue-home-loader-line 720ms cubic-bezier(.45,0,.25,1) both}
+.blue-home-loader-walls{animation-delay:280ms}
+.blue-home-loader-chimney,.blue-home-loader-fridge,.blue-home-loader-washer,.blue-home-loader-tv{opacity:0;transform-box:fill-box;transform-origin:center;animation:blue-home-loader-appliance 400ms cubic-bezier(.22,1,.36,1) both}
+.blue-home-loader-chimney{animation-delay:360ms}.blue-home-loader-fridge{animation-delay:620ms}.blue-home-loader-washer{animation-delay:860ms}.blue-home-loader-tv{animation-delay:1100ms}
+.blue-home-loader-underline{opacity:0;transform-box:fill-box;transform-origin:center;animation:blue-home-loader-swoosh 560ms cubic-bezier(.22,1,.36,1) 1.48s both}
+@keyframes blue-home-loader-line{to{stroke-dashoffset:0}}
+@keyframes blue-home-loader-appliance{0%{opacity:0;transform:translateY(8px) scale(.96)}72%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes blue-home-loader-swoosh{0%{opacity:0;transform:scaleX(.35) translateY(5px)}100%{opacity:1;transform:scaleX(1) translateY(0)}}
+@keyframes blue-home-loader-exit{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.blue-home-loader-screen{animation:blue-home-loader-exit 160ms ease 160ms both}.blue-home-loader-roof,.blue-home-loader-walls,.blue-home-loader-chimney,.blue-home-loader-fridge,.blue-home-loader-washer,.blue-home-loader-tv,.blue-home-loader-underline{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}

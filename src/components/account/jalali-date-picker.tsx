@@ -75,6 +75,7 @@ function getTodayIsoInTehran() {
 
 export function JalaliDatePicker({ value, onChange, disabled }: Props) {
   const selectedDate = value ? new Date(`${value}T12:00:00.000Z`) : new Date();
+  const selectedParts = jalaliParts(selectedDate);
   const [open, setOpen] = useState(false);
   const [year, setYear] = useState(selectedParts.year);
   const [month, setMonth] = useState(selectedParts.month);

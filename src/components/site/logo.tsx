@@ -19,7 +19,7 @@ export function Logo({
       className={cn("relative flex shrink-0 items-center", className)}
     >
       <Image
-        src="/brand/blue-home-logo-transparent.png"
+        src="/brand/blue-home-logo.svg"
         alt="لوگوی بلو هوم"
         width={256}
         height={172}
